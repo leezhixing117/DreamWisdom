@@ -99,6 +99,7 @@ export default function DreamDeepAnalyze() {
     setLoading(true);
     try {
       const payload = {
+        dreamContent: dreamText,
         dream_content: dreamText,
         simple_analysis: simpleResult,
         q1: answers.q1,
@@ -106,7 +107,8 @@ export default function DreamDeepAnalyze() {
         q3: answers.q3,
         past_records: `夢境類型：${dreamType}，選取意象標籤：${selectedTags.join(',')}`
       }
-      const analysisText = await getDeepDreamAnalysis(payload);
+      const analysisRes = await getDeepDreamAnalysis(payload);
+      const analysisText = analysisRes?.report || analysisRes?.deepReport || analysisRes;
       setDeepResult(analysisText);
 
       // 登入用戶自動儲存夢境紀錄
@@ -114,6 +116,7 @@ export default function DreamDeepAnalyze() {
         await saveDreamRecord({
           userId: userId,
           dreamContent: dreamText,
+          analysis: analysisText,
           analysisResult: analysisText,
           createAt: new Date()
         });

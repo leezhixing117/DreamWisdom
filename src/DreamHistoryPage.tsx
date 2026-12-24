@@ -10,7 +10,7 @@ interface DreamRecord {
 }
 
 const DreamHistoryPage = () => {
-  const { user } = useAuth();
+  const { user, userId } = useAuth();
   const [records, setRecords] = useState<DreamRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -18,14 +18,18 @@ const DreamHistoryPage = () => {
 
   useEffect(() => {
     const fetchHistory = async () => {
-      if (!user?._id) {
+      if (!user?._id && !userId) {
         setLoading(false);
         return;
       }
       try {
         setLoading(true);
-        const data = await getDreamHistory(user._id);
-        setRecords(data.records || []);
+        const data = await getDreamHistory();
+        const records = (Array.isArray(data) ? data : (data?.records || [])).map((record: any) => ({
+          ...record,
+          analysisResult: record.analysisResult || record.analysis || '',
+        }));
+        setRecords(records);
       } catch (err) {
         setError('載入夢境紀錄失敗，請稍後再試');
         console.error(err);

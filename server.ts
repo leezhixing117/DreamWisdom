@@ -27,6 +27,7 @@ import {
   clearAuditLogs,
   getSettings,
   saveSettings,
+  getBooks,
 } from './server/db';
 import {
   preprocessDreamText,
@@ -53,6 +54,16 @@ const PORT = 3000;
 const serverStartTime = Date.now();
 
 app.use(express.json({ limit: '10mb' }));
+
+function sanitizeUserRecord(user: any) {
+  if (!user || typeof user !== 'object') return user;
+  const { password, password_hash, passwordHash, ...safe } = user;
+  return safe;
+}
+
+function sanitizeUserList(users: any[]) {
+  return (Array.isArray(users) ? users : []).map(sanitizeUserRecord);
+}
 
 // Helper to run with timeout
 function withTimeout<T>(promise: Promise<T>, ms: number, fallbackValue: T): Promise<T> {
@@ -619,7 +630,7 @@ app.post('/api/mystery', async (req, res) => {
 // Database API Routes: Users & RBAC
 app.get('/api/users', async (req, res) => {
   try {
-    const users = await getUsers();
+    const users = sanitizeUserList(await getUsers());
     res.json({ users });
   } catch (err: any) {
     res.status(500).json({ error: 'Failed to fetch users', details: err.message });
@@ -628,11 +639,11 @@ app.get('/api/users', async (req, res) => {
 
 app.post('/api/users', async (req, res) => {
   try {
-    const user = req.body;
+    const user = sanitizeUserRecord(req.body);
     if (!user || !user.id || !user.email) {
       return res.status(400).json({ error: 'Invalid user payload' });
     }
-    const synced = await upsertUser(user);
+    const synced = sanitizeUserRecord(await upsertUser(user));
     res.json({ success: true, user: synced });
   } catch (err: any) {
     res.status(500).json({ error: 'Failed to sync user', details: err.message });
@@ -641,11 +652,11 @@ app.post('/api/users', async (req, res) => {
 
 app.post('/api/users/sync', async (req, res) => {
   try {
-    const user = req.body;
+    const user = sanitizeUserRecord(req.body);
     if (!user || !user.id || !user.email) {
       return res.status(400).json({ error: 'Invalid user payload' });
     }
-    const synced = await upsertUser(user);
+    const synced = sanitizeUserRecord(await upsertUser(user));
     res.json({ success: true, user: synced });
   } catch (err: any) {
     res.status(500).json({ error: 'Failed to sync user', details: err.message });
@@ -656,7 +667,7 @@ app.put('/api/users/:id/stars', async (req, res) => {
   try {
     const { id } = req.params;
     const { stars } = req.body;
-    const updated = await updateUserStars(id, typeof stars === 'number' ? stars : 0);
+    const updated = sanitizeUserRecord(await updateUserStars(id, typeof stars === 'number' ? stars : 0));
     res.json({ success: true, user: updated });
   } catch (err: any) {
     res.status(500).json({ error: 'Failed to update user stars', details: err.message });
@@ -730,7 +741,7 @@ app.post('/api/auth/verify-code', async (req, res) => {
       user = await upsertUser(newUser);
     }
 
-    res.json({ success: true, user, message: 'E-mail 認證成功！正式成為會員' });
+    res.json({ success: true, user: sanitizeUserRecord(user), message: 'E-mail 認證成功！正式成為會員' });
   } catch (err: any) {
     res.status(500).json({ error: '驗證過程出錯', details: err.message });
   }
@@ -739,6 +750,15 @@ app.post('/api/auth/verify-code', async (req, res) => {
 // ============================================================
 // AI 引擎個性參數配置 API (Settings)
 // ============================================================
+app.get('/api/books', async (req, res) => {
+  try {
+    const books = await getBooks();
+    res.json({ books });
+  } catch (err: any) {
+    res.status(500).json({ error: 'Failed to fetch books', details: err.message });
+  }
+});
+
 app.get('/api/settings', async (req, res) => {
   try {
     const settings = await getSettings();
@@ -1617,6 +1637,11 @@ ${combinedText}
       },
     });
   }
+});
+
+// Unknown API routes must return JSON, never the SPA HTML shell.
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Not found', path: req.originalUrl });
 });
 
 // Vite integration or static file serving

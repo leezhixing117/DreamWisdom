@@ -1,38 +1,47 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { getMe, normalizeUser } from './services/dreamApi';
 
 const AuthContext = createContext();
 
-export function AuthProvider({ children }) {
-  // 從 localStorage 讀取上次登入資訊
-  const [authData, setAuthData] = useState(() => {
-    const saved = localStorage.getItem("dream_auth");
-    if(saved) {
-      try {
-        return JSON.parse(saved);
-      }catch(e){
-        return null;
-      }
-    }
-    return null;
-  });
+function readStoredAuth() {
+  try {
+    const saved = localStorage.getItem('dream_auth');
+    if (saved) return normalizeUser(JSON.parse(saved));
+  } catch {}
+  return null;
+}
 
-  // 登入成功，存入資料同 localStorage
+export function AuthProvider({ children }) {
+  const [authData, setAuthData] = useState(() => readStoredAuth());
+
   const login = (userInfo) => {
-    setAuthData(userInfo);
-    localStorage.setItem("dream_auth", JSON.stringify(userInfo));
+    const normalized = normalizeUser(userInfo);
+    setAuthData(normalized);
+    if (normalized) {
+      localStorage.setItem('dream_auth', JSON.stringify(normalized));
+    }
   };
 
-  // 登出，清除狀態同 localStorage
   const logout = () => {
     setAuthData(null);
-    localStorage.removeItem("dream_auth");
+    localStorage.removeItem('dream_auth');
+    localStorage.removeItem('token');
   };
 
-  // 提取常用變數
-  const userId = authData?._id || null;
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    getMe()
+      .then((res) => {
+        if (res?.user) login(res.user);
+      })
+      .catch(() => {});
+  }, []);
+
+  const userId = authData?._id || authData?.id || null;
   const email = authData?.email || null;
-  const starCoins = authData?.starCoins || 0;
-  const isLogin = !!authData;
+  const starCoins = authData?.star_coins ?? authData?.starCoins ?? authData?.stars ?? 0;
+  const isLogin = !!authData || !!localStorage.getItem('token');
 
   return (
     <AuthContext.Provider value={{
@@ -40,13 +49,13 @@ export function AuthProvider({ children }) {
       email,
       starCoins,
       isLogin,
+      user: authData,
       login,
       logout
     }}>
       {children}
     </AuthContext.Provider>
-  )
+  );
 }
 
-// 自訂Hook，組件直接 import 使用
 export const useAuth = () => useContext(AuthContext);

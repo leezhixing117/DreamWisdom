@@ -242,7 +242,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
       <div className="card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[#102A4E] flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#ffd27a]" />
               <span>夢境手冊與檢索管理</span>
             </h3>
@@ -348,7 +348,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
       <div className="space-y-3">
         <div className="flex items-center justify-between text-xs text-slate-500 px-1">
           <span>
-            共檢索到 <span className="text-white font-mono font-bold">{filteredEntries.length}</span> 篇夢境記錄
+            共檢索到 <span className="text-[#1D4ED8] font-mono font-bold">{filteredEntries.length}</span> 篇夢境記錄
             {selectedTag !== '全部' && `（標籤：${selectedTag}）`}
             {searchQuery && `（包含「${searchQuery}」）`}
           </span>
@@ -414,7 +414,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                           </span>
                         )}
                       </div>
-                      <h4 className="text-sm sm:text-base font-bold text-white mt-1 group-hover:text-[#ffd27a] transition-colors">
+                      <h4 className="text-sm sm:text-base font-bold text-[#102A4E] mt-1 group-hover:text-[#1D4ED8] transition-colors">
                         {entry.title || '未命名夢境'}
                       </h4>
                     </div>

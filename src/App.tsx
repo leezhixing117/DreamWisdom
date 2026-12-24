@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { User, BookBrainItem, EngineSettings, DreamEntry, AdVideoItem, TherapistItem, ProductItem, BannedRecord, normalizeRole, getRoleDisplayName } from './types';
-import { INITIAL_USERS, INITIAL_BOOKS, INITIAL_SETTINGS, INITIAL_DREAMS, INITIAL_AD_VIDEOS } from './data';
+import { INITIAL_USERS, INITIAL_BOOKS, INITIAL_SETTINGS, INITIAL_AD_VIDEOS } from './data';
 import { INITIAL_THERAPISTS } from './data/therapists';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
@@ -27,6 +27,7 @@ import { trackLoginEvent } from './utils/auditLogger';
 import DreamDeepAnalyze from './DreamDeepAnalyze';
 // ✅ 新增 import 我哋新建嘅解夢主頁 DreamPage
 import DreamPage from './components/DreamPage';
+import { dreamRecordToEntry, getDreamHistory, getMe, normalizeUser } from './services/dreamApi';
 
 export default function App() {
   // Load or initialize state from localStorage
@@ -114,10 +115,13 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
         const existingIds = new Set(parsed.map((u) => u.id));
         const merged: User[] = parsed
           .filter((u) => !deletedIds.has(u.id))
-          .map((u) => ({
-            ...u,
-            password: u.password || 'Abc123',
-          }));
+          .map((u) => {
+            const { password, password_hash, passwordHash, ...safeUser } = u as User & {
+              password_hash?: string;
+              passwordHash?: string;
+            };
+            return safeUser;
+          });
         for (const initialU of INITIAL_USERS) {
           if (!existingIds.has(initialU.id) && !deletedIds.has(initialU.id)) {
             merged.push(initialU);
@@ -136,6 +140,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
       const saved = localStorage.getItem('dreamwisdom_current_user');
       if (saved) {
         const parsed: User = JSON.parse(saved);
+        delete parsed.password;
         const norm = normalizeRole(parsed.role);
         // STRICT SECURITY ENHANCEMENT:
         // Prevent unauthorized auto-login as Super Admin (Mystic Blaza) or Admin.
@@ -183,9 +188,9 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
   const [history, setHistory] = useState<DreamEntry[]>(() => {
     try {
       const saved = localStorage.getItem('dreamwisdom_history');
-      return saved ? JSON.parse(saved) : INITIAL_DREAMS;
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      return INITIAL_DREAMS;
+      return [];
     }
   });
 
@@ -193,27 +198,26 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
   useEffect(() => {
     async function loadDataFromDb() {
       try {
-        const dreamsRes = await fetch('/api/dreams');
-        if (dreamsRes.ok) {
-          const dreamsData = await dreamsRes.json();
-          if (Array.isArray(dreamsData.dreams) && dreamsData.dreams.length > 0) {
-            setHistory(dreamsData.dreams);
+        const token = localStorage.getItem('token');
+        if (token) {
+          const me = await getMe();
+          if (me?.user) {
+            const restored = normalizeUser(me.user) as User;
+            delete restored.password;
+            try {
+              const savedAuth = JSON.parse(localStorage.getItem('dream_auth') || 'null');
+              if (savedAuth?.email === restored.email && (savedAuth.display_name || savedAuth.displayName)) {
+                restored.display_name = savedAuth.display_name || savedAuth.displayName;
+              }
+            } catch {}
+            setCurrentUser(restored);
           }
+          const records = await getDreamHistory();
+          const mapped = (records || []).map(dreamRecordToEntry).filter(Boolean);
+          setHistory(mapped as DreamEntry[]);
         }
       } catch (err) {
-        console.warn('Could not fetch dreams from db, using local fallback', err);
-      }
-
-      try {
-        const usersRes = await fetch('/api/users');
-        if (usersRes.ok) {
-          const usersData = await usersRes.json();
-          if (Array.isArray(usersData.users) && usersData.users.length > 0) {
-            setUsers(usersData.users);
-          }
-        }
-      } catch (err) {
-        console.warn('Could not fetch users from db', err);
+        console.warn('Could not restore Flask session or dream history', err);
       }
 
       try {
@@ -250,7 +254,10 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
 
   // Save changes to localStorage as offline safety
   useEffect(() => {
-    localStorage.setItem('dreamwisdom_users', JSON.stringify(users));
+    localStorage.setItem(
+      'dreamwisdom_users',
+      JSON.stringify(users.map(({ password, ...safeUser }) => safeUser))
+    );
   }, [users]);
 
   useEffect(() => {
@@ -290,8 +297,16 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     const raw = (hashStr || window.location.hash || '').replace(/^#/, '').toLowerCase().trim();
     if (!raw) return;
 
-    if (raw === 'recorddream' || raw === 'record-dream' || raw === 'record' || raw === 'dream') {
-      setCurrentView('dream'); // ✅ 修改：#dream 對應去我哋新嘅 DreamPage
+    if (raw === 'recorddream' || raw === 'record-dream' || raw === 'record') {
+      setCurrentView('app');
+      setActiveSection('workspace');
+      setTimeout(() => {
+        const el = document.getElementById('recorddream') || document.getElementById('dream-input-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 80);
+    } else if (raw === 'dream') {
+      setCurrentView('dream');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (raw === 'pricing' || raw === 'plan' || raw === 'plans') {
       setCurrentView('pricing');
@@ -425,9 +440,10 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
 
   const handleStartWithDream = (dreamText: string) => {
     setPrefilledDream(dreamText);
-    setCurrentView('dream'); // ✅ 直接跳去新解夢頁
+    setActiveSection('workspace');
+    setCurrentView('app');
     try {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#dream`);
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#recorddream`);
     } catch {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -443,24 +459,6 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
       return updated;
     });
 
-    try {
-      await fetch('/api/dreams', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: entry.id,
-          title: entry.title,
-          dream_text: entry.dream_text,
-          category: entry.category,
-          report_json: entry.report_json,
-          tags: entry.tags || [],
-          rawCantoneseTranscription: entry.rawCantoneseTranscription,
-          created_at: entry.created_at,
-        }),
-      });
-    } catch (e) {
-      console.warn('Failed to sync new dream to Postgres', e);
-    }
   };
 
   const handleUpdateSettings = async (newSettings: EngineSettings) => {
@@ -536,30 +534,6 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     const updatedUser: User = { ...currentUser, stars: newStars };
     setCurrentUser(updatedUser);
     setUsers((prev) => prev.map((u) => (u.id === currentUser.id ? updatedUser : u)));
-  };
-
-  const handleResetPassword = (email: string, newPass: string): boolean => {
-    const targetEmail = email.trim().toLowerCase();
-    const userExists = users.some((u) => u.email.toLowerCase() === targetEmail);
-    if (!userExists) {
-      return false;
-    }
-    const updatedUsers = users.map((u) =>
-      u.email.toLowerCase() === targetEmail ? { ...u, password: newPass } : u
-    );
-    setUsers(updatedUsers);
-    try {
-      localStorage.setItem('dreamwisdom_users', JSON.stringify(updatedUsers));
-    } catch {}
-
-    if (currentUser && currentUser.email.toLowerCase() === targetEmail) {
-      const updatedSelf = { ...currentUser, password: newPass };
-      setCurrentUser(updatedSelf);
-      try {
-        localStorage.setItem('dreamwisdom_current_user', JSON.stringify(updatedSelf));
-      } catch {}
-    }
-    return true;
   };
 
   // Quota exchange with Star Coins (free users)
@@ -643,8 +617,14 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
       sessionStorage.removeItem('dreamwisdom_admin_auth_token');
       localStorage.removeItem('dreamwisdom_admin_auth_token');
       localStorage.removeItem('dreamwisdom_current_user');
+      localStorage.removeItem('token');
+      localStorage.removeItem('dream_auth');
     } catch {}
     setCurrentUser(null);
+    setHistory([]);
+    try {
+      localStorage.removeItem('dreamwisdom_history');
+    } catch {}
     setCurrentView('home');
   };
 
@@ -774,7 +754,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
       {/* ✅ 重點修改：currentView='dream' 渲染新嘅 DreamPage */}
       {currentView === 'dream' && (
         <main className="page shell flex-1">
-          <DreamPage />
+          <DreamPage initialDream={prefilledDream} />
         </main>
       )}
 
@@ -828,7 +808,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                 key={activeSection}
                 initialHistory={history}
                 settings={settings}
-                demo={!process.env.GEMINI_API_KEY}
+                demo={false}
                 prefilledDream={prefilledDream}
                 initialTab={activeSection === 'patterns' ? 'history' : activeSection}
                 currentUser={currentUser}
@@ -902,18 +882,26 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
         isOpen={isLoginOpen}
         onClose={() => setIsLoginOpen(false)}
         onLogin={(user) => {
-          handleSwitchUser(user);
-          const norm = normalizeRole(user.role);
+          const mapped = normalizeUser(user) as User;
+          delete mapped.password;
+          handleSwitchUser(mapped);
+          getDreamHistory()
+            .then((records) => {
+              const mappedHistory = (records || []).map(dreamRecordToEntry).filter(Boolean);
+              setHistory(mappedHistory as DreamEntry[]);
+            })
+            .catch(() => {
+              setHistory([]);
+            });
+          const norm = normalizeRole(mapped.role);
           if (norm === 'admin' || norm === 'super_admin') {
             setCurrentView('admin');
           } else {
             setCurrentView('app');
+            setActiveSection('workspace');
           }
         }}
-        availableUsers={users}
         bannedRecords={bannedRecords}
-        onResetPassword={handleResetPassword}
-        onOpenAdminSecurity={() => setIsAdminSecurityOpen(true)}
       />
 
       {/* Admin Passkey Verification Security Modal */}
