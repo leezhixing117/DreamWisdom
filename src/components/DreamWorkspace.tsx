@@ -37,6 +37,7 @@ import { DreamJournalManager } from './DreamJournalManager';
 import { NightmareCareModal } from './NightmareCareModal';
 import { AnonymizedShareModal } from './AnonymizedShareModal';
 import { CelestialRotatingAstrolabe } from './CelestialRotatingAstrolabe';
+import { deleteDreamRecord, extractAnalysisText, getDreamAnalysis, saveDreamRecord } from '../services/dreamApi';
 import {
   Sparkles,
   Brain,
@@ -260,27 +261,56 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/dream/master-analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          user_dream: dream.trim(),
-          include_astrolabe: includeAstrolabe,
-          category: selectedCategory,
-          user_context: {
-            tags: [...customSymbolTags, ...customMoodTags],
-            moodTags: customMoodTags,
-            symbolTags: customSymbolTags,
-            category: selectedCategory,
-          },
-        }),
-      });
+      let data: DreamMasterAnalysisResult | null = null;
 
-      if (!response.ok) {
-        throw new Error('504');
+      try {
+        const flaskResult = await getDreamAnalysis({ dreamContent: dream.trim() });
+        const flaskText = extractAnalysisText(flaskResult);
+        if (flaskText) {
+          data = {
+            analysis_text: flaskText,
+            cleaned_dream: dream.trim(),
+          } as DreamMasterAnalysisResult;
+          if (localStorage.getItem('token')) {
+            try {
+              await saveDreamRecord({
+                dreamContent: dream.trim(),
+                analysis: flaskText,
+                tags: [...customSymbolTags, ...customMoodTags],
+              });
+            } catch (saveErr) {
+              console.warn('Flask dream record save skipped', saveErr);
+            }
+          }
+        }
+      } catch (flaskErr) {
+        console.warn('Flask analyze unavailable, falling back to site analyzer', flaskErr);
       }
 
-      const data: DreamMasterAnalysisResult = await response.json();
+      if (!data) {
+        const response = await fetch('/api/dream/master-analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_dream: dream.trim(),
+            include_astrolabe: includeAstrolabe,
+            category: selectedCategory,
+            user_context: {
+              tags: [...customSymbolTags, ...customMoodTags],
+              moodTags: customMoodTags,
+              symbolTags: customSymbolTags,
+              category: selectedCategory,
+            },
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error('504');
+        }
+
+        data = await response.json();
+      }
+
       setMasterAnalysis(data);
 
       // 固定結構解析：【潛意識訊息】、【情緒反思建議】、（可選星圖）
@@ -388,7 +418,9 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
     }
 
     try {
-      await fetch(`/api/dreams/${id}`, { method: 'DELETE' });
+      if (localStorage.getItem('token')) {
+        await deleteDreamRecord(id);
+      }
     } catch (e) {
       console.warn('Backend delete sync fallback', e);
     }

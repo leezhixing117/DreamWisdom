@@ -26,7 +26,7 @@ export interface User {
   email: string;
   display_name?: string;
   role: UserRole;
-  password?: string; // 預設密碼 Abc123，可經 Email 重設
+  password?: string; // 不再使用；密碼只存在 Flask 後端的 password_hash
   stars?: number; // 一般會員透過隨機彈出片儲備之星星數
   storage_quota?: number; // 免費預設 3 條，星星幣可兌換至上限 10 條，付費版為無限
   privacy_local_only?: boolean; // 本地模式概念：數據只留存瀏覽器 LocalStorage

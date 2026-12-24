@@ -1,11 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { loginUser, sendRegisterCode, verifyRegister } from '../services/dreamApi';
+import {
+  loginUser,
+  sendRegisterCode,
+  verifyRegister,
+  sendResetCode,
+  resetPassword,
+  normalizeUser,
+  rememberDisplayName,
+} from '../services/dreamApi';
 
 type User = {
-  _id: string;
+  id: string;
+  _id?: string;
   email: string;
-  displayName: string;
-  role: 'admin' | 'user';
+  display_name?: string;
+  displayName?: string;
+  role: 'admin' | 'user' | 'free' | 'paid' | 'super_admin';
+  stars?: number;
 };
 
 type BannedRecord = {
@@ -25,10 +36,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   onLogin,
   bannedRecords = [],
 }) => {
-  // mode: login / register / verifyCode
-  const [mode, setMode] = useState<'login' | 'register' | 'verifyCode'>('login');
+  const [mode, setMode] = useState<'login' | 'register' | 'verifyCode' | 'forgot' | 'reset'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
   const [code, setCode] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [busy, setBusy] = useState(false);
@@ -40,6 +51,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       setMode('login');
       setEmail('');
       setPassword('');
+      setNewPassword('');
       setCode('');
       setDisplayName('');
       setErrMsg(null);
@@ -51,7 +63,20 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     return bannedRecords.some(b => b.email.toLowerCase() === targetEmail.toLowerCase());
   };
 
-  // 登入
+  const finishLogin = (user: any) => {
+    const normalized = normalizeUser(user);
+    if (!normalized) {
+      throw { message: '登入成功，但未能讀取用戶資料' };
+    }
+    const emailPrefix = (normalized.email || '').split('@')[0];
+    if (normalized.display_name && normalized.display_name !== emailPrefix) {
+      rememberDisplayName(normalized.email, normalized.display_name);
+    }
+    localStorage.setItem('dream_auth', JSON.stringify(normalized));
+    onLogin(normalized as User);
+    onClose();
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrMsg(null);
@@ -64,9 +89,16 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     setBusy(true);
     try {
       const res = await loginUser({ email: trimEmail, password });
-      localStorage.setItem('token', res.token);
-      onLogin(res.user);
-      onClose();
+      let display = res.user?.display_name || res.user?.displayName;
+      try {
+        const saved = JSON.parse(localStorage.getItem('dream_auth') || 'null');
+        if (saved?.email === trimEmail) display = saved.display_name || saved.displayName || display;
+      } catch {}
+      finishLogin({
+        ...(res.user || { email: trimEmail, star_coins: res.star_coins }),
+        display_name: display,
+        displayName: display,
+      });
     } catch (err: any) {
       setErrMsg(err.message || '電郵或密碼錯誤');
     } finally {
@@ -74,7 +106,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     }
   };
 
-  // 註冊第一步：發送驗證碼
   const handleSendCode = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrMsg(null);
@@ -86,6 +117,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     }
     if (!displayName.trim()) {
       setErrMsg('請輸入顯示名稱');
+      return;
+    }
+    if (password.length < 6) {
+      setErrMsg('密碼最少6位');
       return;
     }
     setBusy(true);
@@ -100,22 +135,30 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     }
   };
 
-  // 註冊第二步：提交驗證碼完成註冊
   const handleVerifyRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrMsg(null);
     setSuccessMsg(null);
     setBusy(true);
     try {
+      const trimEmail = email.trim().toLowerCase();
       const res = await verifyRegister({
-        email: email.trim().toLowerCase(),
+        email: trimEmail,
         code,
         displayName: displayName.trim(),
         password
       });
-      localStorage.setItem('token', res.token);
-      onLogin(res.user);
-      onClose();
+      if (res.token && res.user) {
+        finishLogin(res.user);
+        return;
+      }
+      const loginRes = await loginUser({ email: trimEmail, password });
+      finishLogin({
+        ...(loginRes.user || {}),
+        email: trimEmail,
+        display_name: displayName.trim(),
+        displayName: displayName.trim(),
+      });
     } catch (err: any) {
       setErrMsg(err.message || '驗證碼錯誤或已過期');
     } finally {
@@ -123,14 +166,65 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     }
   };
 
+  const handleSendReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrMsg(null);
+    setSuccessMsg(null);
+    const trimEmail = email.trim().toLowerCase();
+    if (!trimEmail) {
+      setErrMsg('請輸入電郵');
+      return;
+    }
+    setBusy(true);
+    try {
+      await sendResetCode({ email: trimEmail });
+      setSuccessMsg('重設密碼驗證碼已發送到你的電郵');
+      setMode('reset');
+    } catch (err: any) {
+      setErrMsg(err.message || '發送重設密碼驗證碼失敗');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrMsg(null);
+    setSuccessMsg(null);
+    if (newPassword.length < 6) {
+      setErrMsg('密碼最少6位');
+      return;
+    }
+    setBusy(true);
+    try {
+      await resetPassword({
+        email: email.trim().toLowerCase(),
+        code: code.trim(),
+        newPassword,
+      });
+      setSuccessMsg('密碼已重設，請用新密碼登入');
+      setPassword('');
+      setMode('login');
+    } catch (err: any) {
+      setErrMsg(err.message || '重設密碼失敗');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   if (!isOpen) return null;
+
+  const title =
+    mode === 'login' ? '帳號登入'
+    : mode === 'register' ? '新用戶註冊'
+    : mode === 'verifyCode' ? '輸入驗證碼'
+    : mode === 'forgot' ? '忘記密碼'
+    : '重設密碼';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
       <div className="bg-white dark:bg-slate-800 p-6 rounded-xl w-full max-w-md shadow-xl">
-        <h2 className="text-xl font-bold mb-4">
-          {mode === 'login' ? '帳號登入' : mode === 'register' ? '新用戶註冊' : '輸入驗證碼'}
-        </h2>
+        <h2 className="text-xl font-bold mb-4">{title}</h2>
         <p style={{color:'#5a5a68',fontSize:'14px',marginBottom:'18px'}}>
           💡 溫馨通知：現階段支援電郵註冊登入
         </p>
@@ -162,6 +256,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
             >
               {busy ? '處理中...' : '登入'}
+            </button>
+            <button
+              type="button"
+              onClick={()=>setMode('forgot')}
+              className="w-full text-blue-600 py-1"
+            >
+              忘記密碼？
             </button>
             <button
               type="button"
@@ -260,6 +361,68 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               className="w-full border py-2 rounded mt-1"
             >
               關閉
+            </button>
+          </form>
+        )}
+
+        {mode === 'forgot' && (
+          <form onSubmit={handleSendReset} className="space-y-3">
+            <input
+              className="w-full border p-2 rounded dark:bg-slate-700 dark:text-white"
+              type="email"
+              placeholder="註冊電郵 Email"
+              value={email}
+              onChange={e=>setEmail(e.target.value)}
+              required
+            />
+            <button
+              type="submit"
+              disabled={busy}
+              className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
+            >
+              {busy ? '發送中...' : '發送重設驗證碼'}
+            </button>
+            <button
+              type="button"
+              onClick={()=>setMode('login')}
+              className="w-full text-blue-600 py-1"
+            >
+              返回登入
+            </button>
+          </form>
+        )}
+
+        {mode === 'reset' && (
+          <form onSubmit={handleResetPassword} className="space-y-3">
+            <input
+              className="w-full border p-2 rounded dark:bg-slate-700 dark:text-white"
+              type="text"
+              placeholder="輸入6位數驗證碼"
+              value={code}
+              onChange={e=>setCode(e.target.value)}
+              required
+            />
+            <input
+              className="w-full border p-2 rounded dark:bg-slate-700 dark:text-white"
+              type="password"
+              placeholder="新密碼（最少6位）"
+              value={newPassword}
+              onChange={e=>setNewPassword(e.target.value)}
+              required
+            />
+            <button
+              type="submit"
+              disabled={busy}
+              className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
+            >
+              {busy ? '處理中...' : '確認重設密碼'}
+            </button>
+            <button
+              type="button"
+              onClick={()=>setMode('forgot')}
+              className="w-full text-blue-600 py-1"
+            >
+              重新發送驗證碼
             </button>
           </form>
         )}

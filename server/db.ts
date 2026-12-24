@@ -265,7 +265,22 @@ export async function getUsers() {
       console.warn('DB read error for users, falling back to memory:', err);
     }
   }
-  return memoryStore.users;
+  return memoryStore.users.map((user: any) => {
+    const { password, password_hash, passwordHash, ...safe } = user || {};
+    return safe;
+  });
+}
+
+export async function getBooks() {
+  if (pool && isPostgresReady) {
+    try {
+      const res = await pool.query('SELECT * FROM dw_books ORDER BY created_at DESC');
+      if (res.rows.length > 0) return res.rows;
+    } catch (err) {
+      console.warn('DB read error for books, falling back to memory:', err);
+    }
+  }
+  return memoryStore.books;
 }
 
 export async function upsertUser(user: { id: string; email: string; display_name?: string; role?: string; stars?: number }) {
