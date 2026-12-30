@@ -1175,7 +1175,7 @@ textarea::placeholder {
 .shop-dark-panel .text-amber-200\/80,
 .keep-light-text .text-amber-200\/80,
 .shop-dark-panel .text-amber-200\/90,
-.keep-light-text .text-amber-200\/90,
+.keep-light-text .text-amber-200\/90 { color: #fcd34d !important; }
 .shop-dark-panel .text-rose-300,
 .keep-light-text .text-rose-300,
 .shop-dark-panel .text-\[\#ff8b9d\],
