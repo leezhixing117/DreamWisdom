@@ -94,6 +94,7 @@ interface DreamWorkspaceProps {
   onOpenEarnStars?: () => void;
   onGoToPricing?: () => void;
   onGoToStore?: (productId?: string) => void;
+  onTabChange?: (tab: 'workspace' | 'dna' | 'constellation' | 'mystery' | 'history') => void;
   therapists?: TherapistItem[];
 }
 
@@ -109,6 +110,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
   onOpenEarnStars,
   onGoToPricing,
   onGoToStore,
+  onTabChange,
   therapists,
 }) => {
   /* =========================================================================
@@ -123,6 +125,11 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
       setActiveTab(initialTab);
     }
   }, [initialTab]);
+
+  const switchTab = (tab: 'workspace' | 'dna' | 'constellation' | 'mystery' | 'history') => {
+    setActiveTab(tab);
+    onTabChange?.(tab);
+  };
 
   /* =========================================================================
      模塊 3：夢境文字輸入與 LocalStorage 草稿即時儲存 (30-200字約束)
@@ -649,14 +656,14 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-16 text-slate-800">
       {/* 頂部次導航選單切換 */}
-      <nav aria-label="工作台分頁導航" className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+      <nav aria-label="工作台分頁導航" className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/85 border border-sky-200 shadow-sm backdrop-blur-md">
         <button
           type="button"
-          onClick={() => setActiveTab('workspace')}
+          onClick={() => switchTab('workspace')}
           className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
             activeTab === 'workspace'
-              ? 'bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              ? 'bg-[#0369A1] text-white shadow-xs'
+              : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50'
           }`}
           id="workspace-tab-write"
         >
@@ -666,11 +673,11 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
 
         <button
           type="button"
-          onClick={() => setActiveTab('history')}
+          onClick={() => switchTab('history')}
           className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
             activeTab === 'history'
-              ? 'bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              ? 'bg-[#0369A1] text-white shadow-xs'
+              : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50'
           }`}
           id="workspace-tab-history"
         >
@@ -680,11 +687,11 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
 
         <button
           type="button"
-          onClick={() => setActiveTab('dna')}
+          onClick={() => switchTab('dna')}
           className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
             activeTab === 'dna'
-              ? 'bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              ? 'bg-[#0369A1] text-white shadow-xs'
+              : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50'
           }`}
           id="workspace-tab-dna"
         >
@@ -694,11 +701,11 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
 
         <button
           type="button"
-          onClick={() => setActiveTab('mystery')}
+          onClick={() => switchTab('mystery')}
           className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
             activeTab === 'mystery'
-              ? 'bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              ? 'bg-[#0369A1] text-white shadow-xs'
+              : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50'
           }`}
           id="workspace-tab-mystery"
         >
@@ -708,11 +715,11 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
 
         <button
           type="button"
-          onClick={() => setActiveTab('constellation')}
+          onClick={() => switchTab('constellation')}
           className={`py-2 px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
             activeTab === 'constellation'
-              ? 'bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              ? 'bg-[#0369A1] text-white shadow-xs'
+              : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50'
           }`}
           id="workspace-tab-constellation"
         >
@@ -1369,7 +1376,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
           <ThirtyNightsMysteryView
             journey={initialThirtyNightsJourney}
             onUnlockNightClue={() => {}}
-            onStartDreamTonight={() => setActiveTab('workspace')}
+            onStartDreamTonight={() => switchTab('workspace')}
           />
         </div>
       )}

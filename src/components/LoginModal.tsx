@@ -222,10 +222,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     : '重設密碼';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-      <div className="bg-white dark:bg-slate-800 p-6 rounded-xl w-full max-w-md shadow-xl text-slate-900">
-        <h2 className="text-xl font-bold mb-4">{title}</h2>
-        <p style={{color:'#5a5a68',fontSize:'14px',marginBottom:'18px'}}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C4A6E]/45 backdrop-blur-sm">
+      <div className="dream-glass-card p-6 w-full max-w-md text-[#12344D]">
+        <h2 className="text-xl font-bold mb-4 text-[#0B3A5B]">{title}</h2>
+        <p style={{color:'#1E4A6D',fontSize:'14px',marginBottom:'18px'}}>
           💡 溫馨通知：現階段支援電郵註冊登入
         </p>
 

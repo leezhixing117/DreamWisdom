@@ -151,22 +151,22 @@ export const CelestialLogo: React.FC<CelestialLogoProps> = ({
       {showText && (
         <span className="flex items-center gap-1.5 sm:gap-2">
           <span
-            className={`font-brand italic tracking-tight font-bold bg-gradient-to-r from-[#1E40AF] via-[#0284C7] to-[#38BDF8] bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] ${
+            className={`font-script tracking-tight text-[#075985] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] ${
               size === 'sm'
-                ? 'text-lg sm:text-xl'
+                ? 'text-[22px] sm:text-[30px] leading-none'
                 : size === 'md'
-                ? 'text-2xl'
+                ? 'text-4xl leading-none'
                 : size === 'lg'
-                ? 'text-3xl'
+                ? 'text-5xl leading-none'
                 : size === 'xl'
-                ? 'text-4xl'
-                : 'text-5xl'
+                ? 'text-6xl leading-none'
+                : 'text-7xl leading-none'
             } ${textClassName}`}
           >
             DreamWisdom
           </span>
           {showSubtitle && subtitle && (
-            <span className="text-xs sm:text-sm font-celestial-serif font-black text-slate-800 tracking-wider border-l border-slate-300 pl-1.5 sm:pl-2">
+            <span className="text-xs sm:text-sm font-celestial-serif font-black text-[#0C4A6E] tracking-wider border-l border-sky-300 pl-1.5 sm:pl-2">
               {subtitle}
             </span>
           )}

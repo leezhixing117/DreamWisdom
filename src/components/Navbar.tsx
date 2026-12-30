@@ -47,6 +47,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
     if (target === 'store') {
       setCurrentView('store');
+      try {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#store`);
+      } catch {}
       return;
     }
 
@@ -108,20 +111,23 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <nav className="nav sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-xs" id="main-navbar">
-      <div className="shell flex items-center justify-between h-16 px-4 max-w-7xl mx-auto">
+    <nav className="nav sticky top-0 z-50" id="main-navbar">
+      <div className="shell flex items-center justify-between min-h-16 py-1.5 px-4 max-w-7xl mx-auto gap-2">
         {/* LOGO */}
         <button
           type="button"
           onClick={() => {
             setMobileMenuOpen(false);
             setCurrentView('home');
+            try {
+              window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+            } catch {}
           }}
           className="brand bg-transparent border-0 text-left p-0 cursor-pointer flex items-center hover:opacity-90 transition-opacity"
           id="nav-brand-btn"
           title="DreamWisdom 首頁"
         >
-          <CelestialLogo size="sm" showText={true} />
+          <CelestialLogo size="sm" showText={true} showSubtitle={false} />
         </button>
 
         {/* 9. 電腦版導航欄：記錄夢境｜我的夢庫｜DREAM DNA｜30晚潛意識檔案｜解夢選物店｜FAQ */}
@@ -132,8 +138,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => handleNav('workspace')}
             className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
               (currentView === 'app' && activeSection === 'workspace') || currentView === 'home'
-                ? 'text-sky-700 bg-sky-50/80 font-bold'
-                : 'text-slate-700 hover:text-sky-700 hover:bg-sky-50/50'
+                ? 'text-[#075985] bg-sky-100/90 font-bold'
+                : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
             }`}
             id="nav-link-record"
           >
@@ -147,8 +153,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => handleNav('history')}
             className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
               currentView === 'app' && activeSection === 'history'
-                ? 'text-sky-700 bg-sky-50/80 font-bold'
-                : 'text-slate-700 hover:text-sky-700 hover:bg-sky-50/50'
+                ? 'text-[#075985] bg-sky-100/90 font-bold'
+                : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
             }`}
             id="nav-link-history"
           >
@@ -162,8 +168,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => handleNav('dna')}
             className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
               currentView === 'app' && activeSection === 'dna'
-                ? 'text-sky-700 bg-sky-50/80 font-bold'
-                : 'text-slate-700 hover:text-sky-700 hover:bg-sky-50/50'
+                ? 'text-[#075985] bg-sky-100/90 font-bold'
+                : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
             }`}
             id="nav-link-dna"
           >
@@ -177,8 +183,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => handleNav('mystery')}
             className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
               currentView === 'app' && activeSection === 'mystery'
-                ? 'text-sky-700 bg-sky-50/80 font-bold'
-                : 'text-slate-700 hover:text-sky-700 hover:bg-sky-50/50'
+                ? 'text-[#075985] bg-sky-100/90 font-bold'
+                : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
             }`}
             id="nav-link-30nights"
           >
@@ -208,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNav('faq')}
-            className="min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold text-slate-700 hover:text-sky-700 hover:bg-sky-50/50 cursor-pointer flex items-center gap-1.5 transition-colors"
+            className="min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80 cursor-pointer flex items-center gap-1.5 transition-colors"
             id="nav-link-faq"
           >
             <HelpCircle className="w-4 h-4 text-sky-600" />
@@ -275,10 +281,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenLogin}
-              className="keep-light-text min-h-[44px] px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-98 text-white text-xs sm:text-sm font-bold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+              className="nav-login-pill cursor-pointer"
               id="nav-login-btn"
             >
-              <LogIn className="w-4 h-4 text-white" />
+              <LogIn className="hidden sm:block w-4 h-4 text-[#075985]" />
               <span>登入</span>
             </button>
           )}
@@ -287,7 +293,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl border border-sky-200 text-slate-700 hover:bg-sky-50 hover:text-sky-800 flex items-center justify-center cursor-pointer transition-colors"
+            className="lg:hidden min-h-[44px] min-w-[44px] p-2.5 rounded-full border border-sky-300 text-[#075985] hover:bg-sky-50 flex items-center justify-center cursor-pointer transition-colors bg-white/80"
             id="nav-mobile-toggle-btn"
             aria-label="打開選單"
           >
@@ -300,7 +306,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div
           id="nav-mobile-drawer"
-          className="lg:hidden border-t border-sky-100 bg-white/98 backdrop-blur-lg px-4 pt-3 pb-6 space-y-1.5 shadow-lg animate-fadeIn"
+          className="lg:hidden border-t border-sky-200 bg-[#F4FBFF]/98 backdrop-blur-lg px-4 pt-3 pb-6 space-y-1.5 shadow-lg animate-fadeIn"
         >
           <div className="text-[11px] font-bold text-sky-800 px-3 py-1 uppercase tracking-wider font-mono">
             選單導航
