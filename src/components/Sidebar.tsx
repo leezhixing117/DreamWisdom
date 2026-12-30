@@ -144,7 +144,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <Compass className="w-4 h-4 text-[#0284C7]" />
           <div className="text-left leading-tight">
-            <div className="font-semibold">🌌 星圖 CONSTELLATION™️</div>
+            <div className="font-semibold whitespace-nowrap text-[13px]">🌌 星圖 CONSTELLATION™️</div>
             <div className="text-[10px] text-slate-700 font-normal">夢境連線</div>
           </div>
         </button>

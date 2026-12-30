@@ -641,7 +641,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
       {/* 🌟 藍銀白眼天體透亮背景層 (Celestial Ice-Blue & Porcelain-White Dreamscape) 🌟 */}
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden" id="celestial-dreamscape-bg">
         {/* 天體藍銀主漸層底色 */}
-        <div className="absolute inset-0 bg-[radial-gradient(130%_90%_at_50%_-10%,#CDE7FE_0%,#E3F1FD_35%,#EDF6FF_70%,#F7FAFE_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(130%_90%_at_50%_-10%,#B9E4FB_0%,#D7EEFC_32%,#EAF6FD_68%,#F7FCFF_100%)]" />
 
         {/* 頂部月華光芒與柔和大光暈 */}
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-[#BAE6FD]/40 via-[#E0F2FE]/25 to-transparent rounded-full blur-[90px]" />
@@ -788,7 +788,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                   <button
                     type="button"
                     onClick={() => setIsLoginOpen(true)}
-                    className="btn dark text-xs cursor-pointer"
+                    className="btn dark text-xs cursor-pointer whitespace-nowrap"
                   >
                     EMAIL 登入以同步記錄
                   </button>
@@ -821,6 +821,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                   handleNavigate('store');
                 }}
                 therapists={therapists}
+                onTabChange={(tab) => handleNavigate('app', tab)}
               />
             </div>
           </div>
