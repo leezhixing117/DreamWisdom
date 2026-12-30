@@ -529,7 +529,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
             onClick={() => setStoreViewMode('public')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               storeViewMode === 'public'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                ? 'bg-emerald-600 text-black shadow-md shadow-emerald-600/20'
                 : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
             }`}
           >
@@ -599,7 +599,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               onClick={() => setSelectedCategory('all')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-emerald-600 text-white font-bold shadow-md shadow-emerald-600/20'
+                  ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
                   : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
               }`}
             >
@@ -610,7 +610,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('purify')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'purify'
-              ? 'bg-emerald-600 text-white font-bold shadow-md shadow-emerald-600/20'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
               : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
@@ -621,7 +621,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('sleep')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'sleep'
-              ? 'bg-emerald-600 text-white font-bold shadow-md shadow-emerald-600/20'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
               : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
@@ -632,7 +632,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('herb')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'herb'
-              ? 'bg-emerald-600 text-white font-bold shadow-md shadow-emerald-600/20'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
               : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
@@ -643,7 +643,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('incense')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'incense'
-              ? 'bg-emerald-600 text-white font-bold shadow-md shadow-emerald-600/20'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
               : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
@@ -654,7 +654,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('crystal')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'crystal'
-              ? 'bg-emerald-600 text-white font-bold shadow-md shadow-emerald-600/20'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
               : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
@@ -718,7 +718,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {/* Status Badge on Image */}
                     {isAvailable ? (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white shadow-md flex items-center gap-1">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-black shadow-md flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                         現貨供應
                       </span>
@@ -815,14 +815,14 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                 </div>
 
                 {/* Pricing & Actions */}
-                <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-baseline gap-1.5">
                       <span className={`text-lg font-black ${isAvailable ? 'text-slate-900' : 'text-slate-700'}`}>
                         HK${product.priceHKD}
                       </span>
                       {product.originalPriceHKD && (
-                        <span className="text-xs text-slate-500 line-through">
+                        <span className="text-xs text-slate-600 line-through">
                           HK${product.originalPriceHKD}
                         </span>
                       )}
@@ -838,7 +838,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveDetailProduct(product)}
-                      className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs text-slate-800 hover:text-slate-950 font-semibold transition-all cursor-pointer"
+                      className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs text-slate-800 hover:text-slate-950 font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0"
                     >
                       詳情
                     </button>
@@ -846,7 +846,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleStartCheckout(product)}
-                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
                         立即選購
@@ -855,7 +855,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleNonStockAction(product, status)}
-                        className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-slate-950 font-semibold text-xs flex items-center gap-1.5 border border-slate-300 transition-all cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-slate-950 font-semibold text-xs flex items-center gap-1.5 border border-slate-300 transition-all cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <span>{getStatusButtonLabel(status)}</span>
                       </button>
@@ -1267,7 +1267,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       {/* Product Detail Modal */}
       {activeDetailProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveDetailProduct(null);
           }}
@@ -1509,7 +1509,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       {/* Checkout Modal */}
       {checkoutProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
           onClick={(e) => {
             if (e.target === e.currentTarget) setCheckoutProduct(null);
           }}
