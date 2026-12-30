@@ -627,6 +627,38 @@ app.post('/api/mystery', async (req, res) => {
   }
 });
 
+const FLASK_API_BASE = 'https://dream-api-gfrb.onrender.com/api';
+
+async function proxyFlaskAdmin(req: express.Request, res: express.Response) {
+  try {
+    const flaskPath = req.originalUrl.replace(/^\/api/, '');
+    const headers: Record<string, string> = {};
+    if (req.headers.authorization) {
+      headers.Authorization = String(req.headers.authorization);
+    }
+    if (req.headers['content-type']) {
+      headers['Content-Type'] = String(req.headers['content-type']);
+    }
+    const upstream = await fetch(`${FLASK_API_BASE}${flaskPath}`, {
+      method: req.method,
+      headers,
+      body: req.method === 'GET' || req.method === 'HEAD' ? undefined : JSON.stringify(req.body ?? {}),
+    });
+    const text = await upstream.text();
+    res.status(upstream.status);
+    const contentType = upstream.headers.get('content-type');
+    if (contentType) res.setHeader('Content-Type', contentType);
+    res.send(text);
+  } catch (err: any) {
+    res.status(502).json({ message: '無法連接會員資料庫', details: err?.message });
+  }
+}
+
+app.get('/api/admin/users', proxyFlaskAdmin);
+app.put('/api/admin/users/:id/role', proxyFlaskAdmin);
+app.patch('/api/admin/users/:id/role', proxyFlaskAdmin);
+app.delete('/api/admin/users/:id', proxyFlaskAdmin);
+
 // Database API Routes: Users & RBAC
 app.get('/api/users', async (req, res) => {
   try {

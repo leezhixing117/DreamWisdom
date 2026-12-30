@@ -1541,3 +1541,14 @@ textarea::placeholder {
   border: 1px solid #7DD3FC;
   color: #0B3A5B;
 }
+
+#main-navbar button,
+#nav-links-group button,
+#nav-user-profile button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#nav-links-group {
+  flex-wrap: nowrap;
+}

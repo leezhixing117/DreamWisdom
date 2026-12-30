@@ -24,12 +24,66 @@ export function isProtectedSuperAdminEmail(email) {
   return SUPER_ADMIN_EMAILS.has(String(email || '').trim().toLowerCase());
 }
 
-export function getStoredLoginToken() {
+function readTokenCandidate(value) {
+  const token = String(value || '').trim();
+  if (!token || token === 'verified' || token === 'null' || token === 'undefined') return '';
+  return token;
+}
+
+function readTokenFromAuthBlob(raw) {
+  if (!raw) return '';
   try {
-    return localStorage.getItem('token') || '';
+    const parsed = JSON.parse(raw);
+    return readTokenCandidate(
+      parsed?.token ||
+        parsed?.access_token ||
+        parsed?.accessToken ||
+        parsed?.user?.token ||
+        parsed?.data?.token
+    );
   } catch {
     return '';
   }
+}
+
+export function getStoredLoginToken() {
+  try {
+    const direct = readTokenCandidate(
+      localStorage.getItem('token') ||
+        localStorage.getItem('access_token') ||
+        localStorage.getItem('dream_token') ||
+        sessionStorage.getItem('token') ||
+        ''
+    );
+    if (direct) return direct;
+
+    const fromAuth =
+      readTokenFromAuthBlob(localStorage.getItem('dream_auth')) ||
+      readTokenFromAuthBlob(sessionStorage.getItem('dream_auth'));
+    if (fromAuth) {
+      localStorage.setItem('token', fromAuth);
+      return fromAuth;
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+function persistLoginToken(data) {
+  const token = readTokenCandidate(
+    data?.token || data?.access_token || data?.accessToken || data?.data?.token
+  );
+  if (token) {
+    localStorage.setItem('token', token);
+    try {
+      const saved = JSON.parse(localStorage.getItem('dream_auth') || 'null');
+      if (saved && typeof saved === 'object') {
+        localStorage.setItem('dream_auth', JSON.stringify({ ...saved, token }));
+      }
+    } catch {}
+  }
+  return token;
 }
 
 function getAuthHeader() {
@@ -75,53 +129,75 @@ function requireLoginToken(fallback) {
   return token;
 }
 
-export async function getAdminUsers() {
-  const token = requireLoginToken('尚未登入或登入憑證已失效，請重新登入後再管理會員。');
+async function adminApiRequest(method, flaskPath, data, fallback) {
+  const token = requireLoginToken(fallback);
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json',
+  };
   try {
-    const res = await axios.get(`${API_BASE_URL}/admin/users`, {
-      headers: { Authorization: `Bearer ${token}` },
+    return await axios({
+      method,
+      url: `${API_BASE_URL}${flaskPath}`,
+      data,
+      headers,
     });
+  } catch (err) {
+    // Local or preview origins may be blocked by Flask CORS. Retry through the
+    // same-origin Node proxy, still sending the stored login Bearer token.
+    if (!err?.response && typeof window !== 'undefined') {
+      return await axios({
+        method,
+        url: `/api${flaskPath}`,
+        data,
+        headers,
+      });
+    }
+    throw err;
+  }
+}
+
+export async function getAdminUsers() {
+  try {
+    const res = await adminApiRequest(
+      'get',
+      '/admin/users',
+      undefined,
+      '找不到登入憑證。請用電郵及密碼重新登入後再管理會員。'
+    );
     const raw = Array.isArray(res.data)
       ? res.data
       : (res.data?.users || res.data?.data || []);
     return raw.map(mapAdminUser).filter(Boolean);
   } catch (err) {
     const parsed = apiError(err, '讀取真實會員名單失敗');
-    if (parsed.status === 404) {
-      parsed.message = '會員管理 API 尚未部署或路徑不存在，未能載入真實會員名單。';
-    } else if (parsed.status === 401 || parsed.status === 403) {
+    if (parsed.status === 401) {
+      parsed.message = parsed.message || '登入憑證無效或已失效，請用電郵及密碼重新登入後再管理會員。';
+    } else if (parsed.status === 403) {
       parsed.message = parsed.message || '只有高級管理員可以讀取真實會員名單。';
+    } else if (parsed.status === 404) {
+      parsed.message = parsed.message || '未能載入真實會員名單。';
     }
     throw parsed;
   }
 }
 
 export async function updateAdminUserRole(userId, role) {
-  const token = requireLoginToken('尚未登入或登入憑證已失效，請重新登入後再更改會員等級。');
-  const url = `${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}/role`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    'Content-Type': 'application/json',
-  };
+  const path = `/admin/users/${encodeURIComponent(userId)}/role`;
   const payload = { role };
-
-  const send = (method) => axios({ method, url, data: payload, headers });
+  const fallback = '找不到登入憑證。請用電郵及密碼重新登入後再更改會員等級。';
 
   try {
-    const res = await send('patch');
+    const res = await adminApiRequest('patch', path, payload, fallback);
     return res.data;
   } catch (err) {
-    const status = err?.response?.status;
+    const status = err?.response?.status || err?.status;
     if (status === 404 || status === 405) {
       try {
-        const res = await send('put');
+        const res = await adminApiRequest('put', path, payload, fallback);
         return res.data;
       } catch (putErr) {
-        const parsed = apiError(putErr, '更改會員等級失敗，伺服器未儲存變更。');
-        if (parsed.status === 404 && (!putErr?.response?.data || typeof putErr.response.data !== 'object')) {
-          parsed.message = '會員等級 API 尚未部署，變更未儲存。';
-        }
-        throw parsed;
+        throw apiError(putErr, '更改會員等級失敗，伺服器未儲存變更。');
       }
     }
     throw apiError(err, '更改會員等級失敗，伺服器未儲存變更。');
@@ -129,18 +205,16 @@ export async function updateAdminUserRole(userId, role) {
 }
 
 export async function deleteAdminUser(userId) {
-  const token = requireLoginToken('尚未登入或登入憑證已失效，請重新登入後再刪除會員。');
   try {
-    const res = await axios.delete(`${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const res = await adminApiRequest(
+      'delete',
+      `/admin/users/${encodeURIComponent(userId)}`,
+      undefined,
+      '找不到登入憑證。請用電郵及密碼重新登入後再刪除會員。'
+    );
     return res.data;
   } catch (err) {
-    const parsed = apiError(err, '刪除會員失敗，伺服器未刪除該帳號。');
-    if (parsed.status === 404 && (!err?.response?.data || typeof err.response.data !== 'object')) {
-      parsed.message = '刪除會員 API 尚未部署，帳號未被刪除。';
-    }
-    throw parsed;
+    throw apiError(err, '刪除會員失敗，伺服器未刪除該帳號。');
   }
 }
 
@@ -333,9 +407,7 @@ export async function verifyRegister(payload) {
   try {
     const res = await axios.post(`${API_BASE_URL}/verify-register`, payload);
     const data = res.data || {};
-    if (data.token) {
-      localStorage.setItem('token', data.token);
-    }
+    persistLoginToken(data);
     if (data.user) {
       data.user = normalizeUser(data.user, payload);
     }
@@ -349,11 +421,9 @@ export async function loginUser(payload) {
   try {
     const res = await axios.post(`${API_BASE_URL}/login`, payload);
     const data = res.data || {};
-    if (data.token) {
-      localStorage.setItem('token', data.token);
-    }
+    persistLoginToken(data);
     let user = data.user ? normalizeUser(data.user, data) : null;
-    if (!user && data.token) {
+    if (!user && getStoredLoginToken()) {
       try {
         const me = await getMe();
         user = me.user;

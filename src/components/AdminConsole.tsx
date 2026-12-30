@@ -309,7 +309,10 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       if (onUpdateUsers) onUpdateUsers(realUsers);
       setNotice(`✓ 已從會員資料庫載入 ${realUsers.length} 名真實會員。`);
     } catch (err) {
-      const message = getAdminActionErrorMessage(err, '無法載入真實會員名單');
+      const message = getAdminActionErrorMessage(
+        err,
+        '無法載入真實會員名單。請確認已用電郵及密碼登入，並帶上有效登入憑證。'
+      );
       realUsersLoadedRef.current = false;
       setUsers([]);
       setUsersLoadError(message);
