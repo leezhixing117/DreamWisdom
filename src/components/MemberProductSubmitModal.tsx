@@ -147,7 +147,7 @@ export const MemberProductSubmitModal: React.FC<MemberProductSubmitModalProps> =
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
       id="member-product-submit-modal"
     >
-      <div className="relative w-full max-w-2xl bg-[#0f111a] border border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 my-8 max-h-[90vh] overflow-y-auto">
+      <div className="shop-dark-panel relative w-full max-w-2xl bg-[#0f111a] border border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 my-8 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-start justify-between border-b border-white/10 pb-4">
           <div>

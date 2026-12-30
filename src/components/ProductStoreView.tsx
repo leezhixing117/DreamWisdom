@@ -363,30 +363,30 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
   return (
     <div className="shell py-8 space-y-8 min-h-screen" id="product-store-view">
       {/* Header Banner */}
-      <div className="card p-6 sm:p-8 bg-gradient-to-r from-emerald-950/40 via-purple-950/30 to-amber-950/30 border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="card p-6 sm:p-8 bg-white border border-emerald-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-3xl space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="badge bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
+            <span className="badge bg-emerald-100 text-emerald-900 border-emerald-300">
               🌿 夢後療癒與氣場轉化產品庫
             </span>
-            <span className="text-xs text-amber-300 flex items-center gap-1 font-mono">
-              <Star className="w-3.5 h-3.5 fill-amber-300" />
+            <span className="text-xs text-amber-800 flex items-center gap-1 font-mono font-bold">
+              <Star className="w-3.5 h-3.5 fill-amber-600 text-amber-700" />
               支援星星幣抵扣
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             解夢選物店 · 身心能量調校與心靈療癒
           </h1>
-          <p className="text-xs sm:text-sm text-[#cbd2ef] leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
             夢境是潛意識的呼喚，清醒後更是轉化能量的契機。為你精選助眠草本香氛、空間煙燻淨化、守護水晶原石與身心調校等不同類型療癒產品，配合你的夢境診斷，為生活注入好運與安寧。
           </p>
 
           {currentDreamSummary && (
-            <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-white">
-                <span className="text-[#aa9cff]">💭 最近解夢關聯：</span>
-                <span className="truncate max-w-[280px] sm:max-w-md text-amber-200">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-slate-900">
+                <span className="text-violet-800 font-semibold">💭 最近解夢關聯：</span>
+                <span className="truncate max-w-[280px] sm:max-w-md text-amber-900 font-medium">
                   「{currentDreamSummary}」
                 </span>
               </div>
@@ -394,7 +394,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                 <button
                   type="button"
                   onClick={onNavigateToWorkspace}
-                  className="text-[11px] text-[#78e1b5] hover:underline shrink-0"
+                  className="text-[11px] text-emerald-800 hover:underline shrink-0 font-semibold"
                 >
                   查看報告 →
                 </button>
@@ -447,7 +447,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
             onClick={handleOpenSubmitModal}
             className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
               isAdminOrSuperAdmin
-                ? 'bg-white/10 hover:bg-white/15 text-white border border-white/10'
+                ? 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-300'
                 : 'bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold shadow-lg shadow-emerald-500/25'
             }`}
           >
@@ -458,14 +458,14 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           <button
             type="button"
             onClick={() => setShowOrderHistory(true)}
-            className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-xs flex items-center justify-center gap-2 border border-white/15 shadow-sm transition-all cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs flex items-center justify-center gap-2 border border-slate-300 shadow-sm transition-all cursor-pointer"
           >
-            <PackageCheck className="w-4 h-4 text-emerald-400" />
+            <PackageCheck className="w-4 h-4 text-emerald-700" />
             <span>我的訂單記錄 ({savedOrdersList.length})</span>
           </button>
           {currentUser && (
-            <div className="text-[11px] text-[#aab3d2] text-center sm:text-left md:text-center">
-              持星：<span className="text-amber-300 font-bold font-mono">{currentUser.stars ?? 0}</span> 顆星可抵扣
+            <div className="text-[11px] text-slate-700 text-center sm:text-left md:text-center font-medium">
+              持星：<span className="text-amber-800 font-bold font-mono">{currentUser.stars ?? 0}</span> 顆星可抵扣
             </div>
           )}
         </div>
@@ -473,15 +473,15 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
 
       {/* Submission Feedback Toast / Notice */}
       {submissionFeedback && (
-        <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/50 flex items-start justify-between gap-3 text-xs shadow-lg shadow-emerald-950/30">
-          <div className="flex items-start gap-2.5 text-white leading-relaxed whitespace-pre-line">
-            <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 flex items-start justify-between gap-3 text-xs shadow-sm">
+          <div className="flex items-start gap-2.5 text-slate-900 leading-relaxed whitespace-pre-line">
+            <CheckCircle className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
             <span>{submissionFeedback}</span>
           </div>
           <button
             type="button"
             onClick={() => setSubmissionFeedback(null)}
-            className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white/70 hover:text-white cursor-pointer shrink-0"
+            className="p-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer shrink-0 border border-slate-200"
           >
             <X className="w-4 h-4" />
           </button>
@@ -490,13 +490,13 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
 
       {/* Senior Admin Pending Notification Banner */}
       {isSuperAdmin && pendingAdminProducts.length > 0 && (
-        <div className="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-lg shadow-amber-950/20">
-          <div className="flex items-center gap-2.5 text-amber-200">
-            <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
+        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
+          <div className="flex items-center gap-2.5 text-amber-950">
+            <ShieldCheck className="w-5 h-5 text-amber-700 shrink-0" />
             <div>
-              <strong className="text-white">👑 高級管理員審批提醒：</strong>
+              <strong className="text-slate-900">👑 高級管理員審批提醒：</strong>
               <span>
-                目前有 <strong className="text-amber-300 font-bold">{pendingAdminProducts.length}</strong> 件會員提交的選物產品正等待審批核准！
+                目前有 <strong className="text-amber-800 font-bold">{pendingAdminProducts.length}</strong> 件會員提交的選物產品正等待審批核准！
               </span>
             </div>
           </div>
@@ -512,7 +512,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               <button
                 type="button"
                 onClick={onNavigateToAdmin}
-                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs border border-white/20 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs border border-slate-300 cursor-pointer font-semibold"
               >
                 前往控制室 →
               </button>
@@ -522,15 +522,15 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       )}
 
       {/* Store View Mode Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setStoreViewMode('public')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               storeViewMode === 'public'
-                ? 'bg-emerald-500 text-black shadow-md shadow-emerald-500/20'
-                : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/5'
+                ? 'bg-emerald-600 text-black shadow-md shadow-emerald-600/20'
+                : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
             }`}
           >
             <ShoppingBag className="w-3.5 h-3.5" />
@@ -550,7 +550,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               storeViewMode === 'my_submissions'
                 ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
-                : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/5'
+                : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -567,7 +567,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 storeViewMode === 'pending_admin'
                   ? 'bg-amber-400 text-black shadow-md shadow-amber-400/30'
-                  : 'bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 border border-amber-500/30'
+                  : 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-300'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -582,7 +582,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
         <button
           type="button"
           onClick={handleOpenSubmitModal}
-          className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 cursor-pointer font-medium"
+          className="text-xs text-emerald-800 hover:text-emerald-950 flex items-center gap-1 cursor-pointer font-bold"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>申請上架新產品（需審批）</span>
@@ -599,8 +599,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               onClick={() => setSelectedCategory('all')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-emerald-500 text-black font-bold shadow-md shadow-emerald-500/20'
-                  : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/10'
+                  ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
+                  : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
               }`}
             >
               全部公開產品 ({approvedProducts.length})
@@ -610,8 +610,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('purify')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'purify'
-              ? 'bg-emerald-500 text-black font-bold shadow-md shadow-emerald-500/20'
-              : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/10'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
+              : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
           🍃 淨化開運 · 氣場轉化
@@ -621,8 +621,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('sleep')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'sleep'
-              ? 'bg-emerald-500 text-black font-bold shadow-md shadow-emerald-500/20'
-              : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/10'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
+              : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
           🌙 深眠安神 · 枕頭噴霧
@@ -632,8 +632,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('herb')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'herb'
-              ? 'bg-emerald-500 text-black font-bold shadow-md shadow-emerald-500/20'
-              : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/10'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
+              : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
           ☕ 草本調校 · 晚安舒緩茶
@@ -643,8 +643,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('incense')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'incense'
-              ? 'bg-emerald-500 text-black font-bold shadow-md shadow-emerald-500/20'
-              : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/10'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
+              : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
           🌿 空間結界 · 煙燻淨化
@@ -654,8 +654,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           onClick={() => setSelectedCategory('crystal')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             selectedCategory === 'crystal'
-              ? 'bg-emerald-500 text-black font-bold shadow-md shadow-emerald-500/20'
-              : 'bg-white/5 text-[#cbd2ef] hover:bg-white/10 border border-white/10'
+              ? 'bg-emerald-600 text-black font-bold shadow-md shadow-emerald-600/20'
+              : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-300'
           }`}
         >
           💎 靈性直覺 · 守護水晶
@@ -663,19 +663,19 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       </div>
 
       {/* Status Legend Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/[0.02] border border-white/5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold text-[#8d97b5]">供應狀態說明：</span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+          <span className="text-[11px] font-bold text-slate-700">供應狀態說明：</span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[11px] font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse shrink-0" />
             現貨供應 (亮色·即刻下單)
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 text-white/50 border border-white/10 text-[11px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-white/30 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0" />
             淺色識別：已售罄補貨中 / 活動結束 / 等待活動 / 候補中 (可登記優先通知)
           </span>
         </div>
-        <div className="text-[11px] text-[#8d97b5]">
+        <div className="text-[11px] text-slate-700 font-medium">
           現貨商品 {approvedProducts.filter((p) => getProductStatus(p) === '現貨供應').length} 件 · 
           其他狀態 {approvedProducts.filter((p) => getProductStatus(p) !== '現貨供應').length} 件
         </div>
@@ -693,8 +693,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               key={product.id}
               className={`rounded-2xl transition-all flex flex-col justify-between overflow-hidden group ${
                 isAvailable
-                  ? 'bg-white/[0.03] border border-white/10 hover:border-emerald-500/40 hover:bg-white/[0.05]'
-                  : 'bg-white/[0.012] border border-white/5 opacity-70 hover:opacity-85'
+                  ? 'bg-white border border-slate-200 hover:border-emerald-400 hover:bg-white shadow-sm'
+                  : 'bg-slate-50 border border-slate-200 opacity-90 hover:opacity-100'
               } ${
                 isRecommended
                   ? 'border-emerald-500/70 shadow-lg shadow-emerald-950/50 relative'
@@ -718,18 +718,18 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {/* Status Badge on Image */}
                     {isAvailable ? (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-black shadow-md flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-black animate-pulse" />
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-black shadow-md flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                         現貨供應
                       </span>
                     ) : (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/70 text-white/50 border border-white/10 backdrop-blur-sm truncate max-w-[130px]">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/80 text-white border border-white/20 backdrop-blur-sm truncate max-w-[130px] font-medium">
                         {status}
                       </span>
                     )}
 
                     {product.badge && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-700 text-white border border-emerald-800 shadow-md">
                         {product.badge}
                       </span>
                     )}
@@ -742,7 +742,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                         解夢推薦
                       </span>
                     )}
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/60 text-white/80 backdrop-blur-sm">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/75 text-white backdrop-blur-sm font-medium">
                       {product.volumeOrSpec}
                     </span>
                   </div>
@@ -751,7 +751,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                 {/* Scent notes pill if applicable */}
                 {product.scentNotes && (
                   <div className="absolute bottom-2.5 left-3 right-3">
-                    <div className="text-[10px] text-amber-200 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg border border-amber-500/30 truncate">
+                    <div className="text-[10px] text-amber-50 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-amber-300/50 truncate font-medium">
                       🍊 {product.scentNotes.top.split('(')[0]}
                     </div>
                   </div>
@@ -761,18 +761,18 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               {/* Product Info Body */}
               <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] text-[#8d97b5]">
+                  <div className="flex items-center justify-between text-[11px] text-slate-600 font-medium">
                     <span>{product.brand}</span>
-                    <span className={isAvailable ? 'text-emerald-400' : 'text-[#8d97b5]'}>{product.categoryLabel}</span>
+                    <span className={isAvailable ? 'text-emerald-800 font-semibold' : 'text-slate-600'}>{product.categoryLabel}</span>
                   </div>
 
                   <h3 className={`text-base font-bold transition-colors ${
-                    isAvailable ? 'text-white group-hover:text-emerald-300' : 'text-white/65 group-hover:text-white/85'
+                    isAvailable ? 'text-slate-900 group-hover:text-emerald-800' : 'text-slate-700 group-hover:text-slate-900'
                   }`}>
                     {product.name}
                   </h3>
                   <p className={`text-xs line-clamp-2 leading-relaxed ${
-                    isAvailable ? 'text-[#aab3d2]' : 'text-[#8d97b5]/70'
+                    isAvailable ? 'text-slate-700' : 'text-slate-600'
                   }`}>
                     {product.subTitle}
                   </p>
@@ -780,13 +780,13 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                   {/* Dedicated Availability Status Display Area */}
                   <div className="pt-1.5 pb-0.5">
                     {isAvailable ? (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold shadow-sm">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold shadow-sm">
+                        <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0" />
                         <span>現貨供應</span>
                       </div>
                     ) : (
-                      <div className="inline-flex items-start gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-white/50 text-[11px] font-normal leading-snug">
-                        <span className="w-1.5 h-1.5 rounded-full bg-white/30 shrink-0 mt-1" />
+                      <div className="inline-flex items-start gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-medium leading-snug">
+                        <span className="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0 mt-1" />
                         <span className="line-clamp-2">{status}</span>
                       </div>
                     )}
@@ -796,11 +796,11 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                 {/* Why recommended for dreams */}
                 <div className={`p-3 rounded-xl border text-xs space-y-1 ${
                   isAvailable
-                    ? 'bg-emerald-950/30 border-emerald-500/20 text-[#cbd2ef]'
-                    : 'bg-white/[0.02] border-white/5 text-[#8d97b5]'
+                    ? 'bg-emerald-50 border-emerald-200 text-slate-800'
+                    : 'bg-slate-50 border-slate-200 text-slate-700'
                 }`}>
-                  <span className={`font-medium text-[11px] flex items-center gap-1 ${
-                    isAvailable ? 'text-emerald-300' : 'text-[#8d97b5]'
+                  <span className={`font-semibold text-[11px] flex items-center gap-1 ${
+                    isAvailable ? 'text-emerald-800' : 'text-slate-700'
                   }`}>
                     <Sparkles className="w-3 h-3" /> 解夢對應功效：
                   </span>
@@ -810,25 +810,25 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                 </div>
 
                 {/* Mandatory Disclaimer for each product (Rule 4) */}
-                <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed font-medium">
+                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-950 leading-relaxed font-medium">
                   ⚠️ 強制免責聲明：產品只係生活儀式輔助，唔等同心理治療，不能醫治失眠或情緒病。
                 </div>
 
                 {/* Pricing & Actions */}
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-baseline gap-1.5">
-                      <span className={`text-lg font-black ${isAvailable ? 'text-white' : 'text-white/60'}`}>
+                      <span className={`text-lg font-black ${isAvailable ? 'text-slate-900' : 'text-slate-700'}`}>
                         HK${product.priceHKD}
                       </span>
                       {product.originalPriceHKD && (
-                        <span className="text-xs text-[#8d97b5] line-through">
+                        <span className="text-xs text-slate-600 line-through">
                           HK${product.originalPriceHKD}
                         </span>
                       )}
                     </div>
                     {product.starsRedeemCost && (
-                      <span className={`text-[10px] font-mono block ${isAvailable ? 'text-amber-300' : 'text-amber-300/50'}`}>
+                      <span className={`text-[10px] font-mono block font-semibold ${isAvailable ? 'text-amber-800' : 'text-amber-700'}`}>
                         可扣減 {product.starsRedeemCost} 粒星折抵 $20
                       </span>
                     )}
@@ -838,7 +838,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveDetailProduct(product)}
-                      className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white/80 hover:text-white transition-all cursor-pointer"
+                      className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs text-slate-800 hover:text-slate-950 font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0"
                     >
                       詳情
                     </button>
@@ -846,7 +846,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleStartCheckout(product)}
-                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
                         立即選購
@@ -855,7 +855,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleNonStockAction(product, status)}
-                        className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white/60 hover:text-white/85 font-medium text-xs flex items-center gap-1.5 border border-white/10 transition-all cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-slate-950 font-semibold text-xs flex items-center gap-1.5 border border-slate-300 transition-all cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <span>{getStatusButtonLabel(status)}</span>
                       </button>
@@ -865,20 +865,20 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
 
                 {/* Admin, Senior Admin & Submitter Quick Edit / Delete Toolbar */}
                 {canUserEditProduct(product, currentUser) && (
-                  <div className="pt-2.5 mt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] bg-white/[0.03] -mx-5 -mb-5 px-5 py-2.5 rounded-b-2xl">
+                  <div className="pt-2.5 mt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] bg-slate-50 -mx-5 -mb-5 px-5 py-2.5 rounded-b-2xl">
                     <span className="font-bold flex items-center gap-1">
                       {isSuperAdmin ? (
-                        <span className="text-amber-300 flex items-center gap-1">
+                        <span className="text-amber-800 flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5" />
                           <span>👑 高級管理員</span>
                         </span>
                       ) : isAdmin ? (
-                        <span className="text-emerald-400 flex items-center gap-1">
+                        <span className="text-emerald-800 flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5" />
                           <span>🛡️ 管理員</span>
                         </span>
                       ) : (
-                        <span className="text-purple-300 flex items-center gap-1">
+                        <span className="text-purple-800 flex items-center gap-1">
                           <Sparkles className="w-3.5 h-3.5" />
                           <span>✨ 上架會員本人</span>
                         </span>
@@ -891,10 +891,10 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                           e.stopPropagation();
                           setProductToEdit(product);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-emerald-500/20 text-white hover:text-emerald-300 flex items-center gap-1 font-medium cursor-pointer transition-all border border-white/10 text-xs"
+                        className="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-900 flex items-center gap-1 font-semibold cursor-pointer transition-all border border-slate-300 text-xs"
                         title="更改此商品的專屬狀態及詳細資料"
                       >
-                        <Edit3 className="w-3 h-3 text-emerald-400" />
+                        <Edit3 className="w-3 h-3 text-emerald-700" />
                         <span>更改詳情與狀態</span>
                       </button>
                       {(isAdminOrSuperAdmin || isProductSubmitter(product, currentUser)) && (
@@ -904,7 +904,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                             e.stopPropagation();
                             setProductToDelete(product);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 flex items-center gap-1 font-medium cursor-pointer transition-all border border-red-500/20 text-xs"
+                          className="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 flex items-center gap-1 font-semibold cursor-pointer transition-all border border-red-200 text-xs"
                           title="刪除此商品"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -925,21 +925,21 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       {/* TAB 2: MEMBER'S OWN SUBMISSIONS & APPROVAL TRACKER */}
       {storeViewMode === 'my_submissions' && (
         <div className="space-y-6">
-          <div className="p-6 rounded-3xl bg-purple-950/20 border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-6 rounded-3xl bg-purple-50 border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="badge bg-purple-500/20 text-purple-300 border-purple-500/40">
-                  <FileText className="w-3 h-3 text-purple-400" />
+                <span className="badge bg-purple-100 text-purple-900 border-purple-300">
+                  <FileText className="w-3 h-3 text-purple-700" />
                   MEMBER SUBMISSION STATUS
                 </span>
-                <span className="text-xs text-[#cbd2ef]">
-                  登入帳號：<strong className="text-white">{currentUser?.display_name || currentUser?.email}</strong>
+                <span className="text-xs text-slate-700">
+                  登入帳號：<strong className="text-slate-900">{currentUser?.display_name || currentUser?.email}</strong>
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-white mt-1.5">
+              <h2 className="text-xl font-bold text-slate-900 mt-1.5">
                 我的產品上架申請進度 ({mySubmissions.length})
               </h2>
-              <p className="text-xs text-[#aab3d2] mt-1">
+              <p className="text-xs text-slate-700 mt-1">
                 解夢選物店落實品質保證：所有會員申請之選品均需經由高級管理員審批通過後，才會正式公開於選物店展示。
               </p>
             </div>
@@ -955,10 +955,10 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           </div>
 
           {mySubmissions.length === 0 ? (
-            <div className="p-16 text-center rounded-3xl bg-white/[0.02] border border-white/10 space-y-3">
-              <PackageCheck className="w-12 h-12 text-purple-400 mx-auto opacity-50" />
-              <h3 className="text-base font-bold text-white">你目前尚未提交任何選物產品上架申請</h3>
-              <p className="text-xs text-[#8d97b5] max-w-md mx-auto leading-relaxed">
+            <div className="p-16 text-center rounded-3xl bg-white border border-slate-200 space-y-3">
+              <PackageCheck className="w-12 h-12 text-purple-600 mx-auto" />
+              <h3 className="text-base font-bold text-slate-900">你目前尚未提交任何選物產品上架申請</h3>
+              <p className="text-xs text-slate-700 max-w-md mx-auto leading-relaxed">
                 你有自製安眠枕頭香氛、天然手工皂、空間聖木草杖、靜心水晶或草本舒緩茶嗎？歡迎提交給解夢選物店，經高級管理員審批後即可公開展示！
               </p>
               <button
@@ -982,10 +982,10 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                     key={p.id}
                     className={`p-5 rounded-3xl border transition-all flex flex-col justify-between gap-4 ${
                       isPending
-                        ? 'bg-amber-950/15 border-amber-500/40 shadow-lg shadow-amber-950/20'
+                        ? 'bg-amber-50 border-amber-300 shadow-sm'
                         : isApproved
-                        ? 'bg-emerald-950/15 border-emerald-500/40 shadow-lg shadow-emerald-950/20'
-                        : 'bg-red-950/15 border-red-500/30'
+                        ? 'bg-emerald-50 border-emerald-300 shadow-sm'
+                        : 'bg-red-50 border-red-200'
                     }`}
                   >
                     <div className="flex items-start gap-4">
@@ -993,58 +993,58 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                         src={p.imageUrl}
                         alt={p.name}
                         referrerPolicy="no-referrer"
-                        className="w-24 h-24 rounded-2xl object-cover bg-black/40 shrink-0 border border-white/10"
+                        className="w-24 h-24 rounded-2xl object-cover bg-slate-200 shrink-0 border border-slate-200"
                       />
 
                       <div className="flex-1 min-w-0 space-y-1.5">
                         {/* Status Tag */}
                         <div className="flex items-center justify-between gap-2">
                           {isPending && (
-                            <span className="px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold flex items-center gap-1.5">
+                            <span className="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold flex items-center gap-1.5">
                               <Clock className="w-3.5 h-3.5 animate-spin" />
                               <span>⏳ 待高級管理員審批中</span>
                             </span>
                           )}
                           {isApproved && (
-                            <span className="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold flex items-center gap-1.5">
+                            <span className="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 text-[11px] font-bold flex items-center gap-1.5">
                               <CheckCircle className="w-3.5 h-3.5" />
                               <span>✅ 已核准公開上架</span>
                             </span>
                           )}
                           {isRejected && (
-                            <span className="px-2.5 py-1 rounded-xl bg-red-500/20 text-red-300 border border-red-500/40 text-[11px] font-bold flex items-center gap-1.5">
+                            <span className="px-2.5 py-1 rounded-xl bg-red-100 text-red-900 border border-red-300 text-[11px] font-bold flex items-center gap-1.5">
                               <X className="w-3.5 h-3.5" />
                               <span>❌ 上架申請已退回</span>
                             </span>
                           )}
 
-                          <span className="text-sm font-black text-white font-mono">
+                          <span className="text-sm font-black text-slate-900 font-mono">
                             HK${p.priceHKD}
                           </span>
                         </div>
 
-                        <h4 className="text-sm font-bold text-white truncate">{p.name}</h4>
-                        <p className="text-xs text-[#aab3d2] line-clamp-1">{p.subTitle}</p>
+                        <h4 className="text-sm font-bold text-slate-900 truncate">{p.name}</h4>
+                        <p className="text-xs text-slate-700 line-clamp-1">{p.subTitle}</p>
 
-                        <div className="text-[11px] text-[#8d97b5]">
+                        <div className="text-[11px] text-slate-600">
                           分類：{p.categoryLabel} · 規格：{p.volumeOrSpec}
                         </div>
 
-                        <div className="text-[10px] text-[#8d97b5]">
+                        <div className="text-[10px] text-slate-600">
                           申請時間：{p.submittedAt ? new Date(p.submittedAt).toLocaleDateString('zh-HK') : '近期'}
                         </div>
                       </div>
                     </div>
 
                     {/* Explanatory status card */}
-                    <div className="p-3 rounded-2xl bg-black/40 border border-white/5 space-y-1.5 text-xs">
+                    <div className="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5 text-xs">
                       {isPending && (
-                        <p className="text-amber-200/90 text-[11px] leading-relaxed">
+                        <p className="text-amber-900 text-[11px] leading-relaxed">
                           🛡️ 產品審核中：已送交進駐佇列，等待高級管理員 (Super Admin) 審閱身心調校規格。審核通過後，該產品將自動公開於選物店展示。
                         </p>
                       )}
                       {isApproved && (
-                        <div className="flex items-center justify-between text-[11px] text-emerald-300">
+                        <div className="flex items-center justify-between text-[11px] text-emerald-800">
                           <span>🎉 恭喜！產品已通過高級管理員審批，正式在選物店公開展示。</span>
                           <button
                             type="button"
@@ -1053,7 +1053,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                               setStoreViewMode('public');
                               setActiveDetailProduct(p);
                             }}
-                            className="text-white hover:underline shrink-0 font-medium ml-2 cursor-pointer"
+                            className="text-slate-900 hover:underline shrink-0 font-semibold ml-2 cursor-pointer"
                           >
                             前往商品頁 →
                           </button>
@@ -1061,10 +1061,10 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                       )}
                       {isRejected && (
                         <div className="space-y-1">
-                          <p className="text-red-300 text-[11px]">
+                          <p className="text-red-800 text-[11px]">
                             ⚠️ 審批退回原因：{p.rejectionReason || '暫不符合選品標準'}
                           </p>
-                          <p className="text-[10px] text-[#aab3d2]">
+                          <p className="text-[10px] text-slate-700">
                             提示：你可以點擊右上方「申請上架新產品」補充成分或調整說明後重新送出。
                           </p>
                         </div>
@@ -1073,8 +1073,8 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
 
                     {/* Admin or Submitter Action Controls */}
                     {canUserEditProduct(p, currentUser) && (
-                      <div className="pt-2.5 flex items-center justify-between border-t border-white/10 text-xs">
-                        <span className="text-[11px] text-[#8d97b5]">
+                      <div className="pt-2.5 flex items-center justify-between border-t border-slate-200 text-xs">
+                        <span className="text-[11px] text-slate-700">
                           {isAdminOrSuperAdmin
                             ? '管理員具備隨時更改或移除此產品之權限'
                             : '身為申請上架會員，您有資格隨時更改專屬狀態與產品詳情'}
@@ -1083,16 +1083,16 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                           <button
                             type="button"
                             onClick={() => setProductToEdit(p)}
-                            className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-emerald-500/20 text-white hover:text-emerald-300 text-xs flex items-center gap-1 cursor-pointer border border-white/10 transition-all"
+                            className="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-900 text-xs flex items-center gap-1 cursor-pointer border border-slate-300 transition-all font-semibold"
                             title="更改專屬狀態及產品詳情"
                           >
-                            <Edit3 className="w-3 h-3 text-emerald-400" />
+                            <Edit3 className="w-3 h-3 text-emerald-700" />
                             <span>更改狀態與詳情</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => setProductToDelete(p)}
-                            className="px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 text-xs flex items-center gap-1 cursor-pointer border border-red-500/20 transition-all"
+                            className="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 text-xs flex items-center gap-1 cursor-pointer border border-red-200 transition-all font-semibold"
                             title="刪除此商品"
                           >
                             <Trash2 className="w-3 h-3" />
@@ -1112,21 +1112,21 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       {/* TAB 3: SENIOR ADMIN REVIEW QUEUE (SUPER ADMIN ONLY) */}
       {storeViewMode === 'pending_admin' && isSuperAdmin && (
         <div className="space-y-6">
-          <div className="p-6 rounded-3xl bg-amber-950/20 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-6 rounded-3xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="badge bg-amber-500/20 text-amber-300 border-amber-500/40">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                <span className="badge bg-amber-100 text-amber-900 border-amber-300">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
                   SUPER ADMIN APPROVAL QUEUE
                 </span>
-                <span className="text-xs text-amber-200 font-bold">
+                <span className="text-xs text-amber-900 font-bold">
                   👑 高級管理員專屬權限
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-white mt-1.5">
+              <h2 className="text-xl font-bold text-slate-900 mt-1.5">
                 會員提交產品審批佇列 ({pendingAdminProducts.length})
               </h2>
-              <p className="text-xs text-[#aab3d2] mt-1">
+              <p className="text-xs text-slate-700 mt-1">
                 會員登入後提交的選物產品在此匯集。審批通過後，產品將立即向全體客人公開展示；高級管理員亦可隨時修改產品規格或直接刪除。
               </p>
             </div>
@@ -1135,7 +1135,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               <button
                 type="button"
                 onClick={onNavigateToAdmin}
-                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs border border-white/20 cursor-pointer self-start sm:self-auto shrink-0 transition-all"
+                className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs border border-slate-300 cursor-pointer self-start sm:self-auto shrink-0 transition-all font-semibold"
               >
                 前往完整 Admin 控制室 →
               </button>
@@ -1143,10 +1143,10 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           </div>
 
           {pendingAdminProducts.length === 0 ? (
-            <div className="p-16 text-center rounded-3xl bg-white/[0.02] border border-white/10 space-y-3">
-              <CheckCircle className="w-12 h-12 text-emerald-400 mx-auto opacity-70" />
-              <h3 className="text-base font-bold text-white">目前無等待審批之產品！</h3>
-              <p className="text-xs text-[#8d97b5] max-w-sm mx-auto">
+            <div className="p-16 text-center rounded-3xl bg-white border border-slate-200 space-y-3">
+              <CheckCircle className="w-12 h-12 text-emerald-700 mx-auto" />
+              <h3 className="text-base font-bold text-slate-900">目前無等待審批之產品！</h3>
+              <p className="text-xs text-slate-700 max-w-sm mx-auto">
                 所有會員申請項目皆已完成審批處理。
               </p>
             </div>
@@ -1155,35 +1155,35 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
               {pendingAdminProducts.map((p) => (
                 <div
                   key={p.id}
-                  className="p-5 rounded-3xl bg-amber-950/15 border-2 border-amber-500/50 flex flex-col justify-between gap-4 shadow-xl shadow-amber-950/30"
+                  className="p-5 rounded-3xl bg-amber-50 border-2 border-amber-300 flex flex-col justify-between gap-4 shadow-sm"
                 >
                   <div className="flex items-start gap-4">
                     <img
                       src={p.imageUrl}
                       alt={p.name}
                       referrerPolicy="no-referrer"
-                      className="w-28 h-28 rounded-2xl object-cover bg-black/40 shrink-0 border border-white/10"
+                      className="w-28 h-28 rounded-2xl object-cover bg-slate-200 shrink-0 border border-slate-200"
                     />
 
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] text-emerald-400 font-medium">
+                        <span className="text-[10px] text-emerald-800 font-semibold">
                           {p.categoryLabel}
                         </span>
-                        <span className="text-base font-black text-white font-mono">
+                        <span className="text-base font-black text-slate-900 font-mono">
                           HK${p.priceHKD}
                         </span>
                       </div>
 
-                      <h4 className="text-sm font-bold text-white">{p.name}</h4>
-                      <p className="text-xs text-[#cbd2ef] line-clamp-2">{p.subTitle}</p>
+                      <h4 className="text-sm font-bold text-slate-900">{p.name}</h4>
+                      <p className="text-xs text-slate-700 line-clamp-2">{p.subTitle}</p>
 
-                      <div className="text-[11px] text-[#aab3d2]">
+                      <div className="text-[11px] text-slate-600">
                         品牌：{p.brand} · 規格：{p.volumeOrSpec}
                       </div>
 
-                      <div className="text-[10px] text-amber-200 bg-amber-500/10 px-2 py-1 rounded-lg border border-amber-500/20">
-                        👤 提交會員：<strong className="text-white">{p.submittedByUserName}</strong>
+                      <div className="text-[10px] text-amber-950 bg-amber-100 px-2 py-1 rounded-lg border border-amber-300">
+                        👤 提交會員：<strong className="text-slate-900">{p.submittedByUserName}</strong>
                         {p.submittedByUserEmail ? ` (${p.submittedByUserEmail})` : ''} ·{' '}
                         {p.submittedAt ? new Date(p.submittedAt).toLocaleDateString('zh-HK') : '近期'}
                       </div>
@@ -1191,45 +1191,45 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                   </div>
 
                   {/* Product Details for Approval Verification */}
-                  <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-2 text-xs">
+                  <div className="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2 text-xs">
                     <div>
-                      <span className="text-[#8d97b5] block text-[10px]">成分 / 原料：</span>
-                      <span className="text-white text-[11px]">
+                      <span className="text-slate-600 block text-[10px] font-semibold">成分 / 原料：</span>
+                      <span className="text-slate-900 text-[11px]">
                         {p.ingredients?.join('、') || '天然草本'}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-[#8d97b5] block text-[10px]">核心功效：</span>
-                      <span className="text-emerald-300 text-[11px]">
+                      <span className="text-slate-600 block text-[10px] font-semibold">核心功效：</span>
+                      <span className="text-emerald-800 text-[11px] font-medium">
                         {p.keyBenefits?.join(' · ') || '舒緩放鬆'}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-[#8d97b5] block text-[10px]">推薦理由 / 創作心意：</span>
-                      <span className="text-[#cbd2ef] text-[11px]">
+                      <span className="text-slate-600 block text-[10px] font-semibold">推薦理由 / 創作心意：</span>
+                      <span className="text-slate-800 text-[11px]">
                         {p.recommendationReason || '無'}
                       </span>
                     </div>
                   </div>
 
                   {/* Action Controls for Senior Admin */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-500/20">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200">
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => setProductToEdit(p)}
-                        className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1 cursor-pointer border border-white/10"
+                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold flex items-center gap-1 cursor-pointer border border-slate-300"
                         title="更改產品規格"
                       >
-                        <Edit3 className="w-3.5 h-3.5 text-emerald-400" />
+                        <Edit3 className="w-3.5 h-3.5 text-emerald-700" />
                         <span>更改</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setProductToDelete(p)}
-                        className="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold flex items-center gap-1 cursor-pointer border border-red-500/30"
+                        className="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 text-xs font-bold flex items-center gap-1 cursor-pointer border border-red-200"
                         title="刪除此商品"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1241,7 +1241,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleQuickReject(p.id)}
-                        className="px-3.5 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/30 text-xs flex items-center gap-1 cursor-pointer transition-all"
+                        className="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 text-xs flex items-center gap-1 cursor-pointer transition-all font-semibold"
                       >
                         <X className="w-3.5 h-3.5" />
                         <span>退回</span>
@@ -1267,13 +1267,13 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       {/* Product Detail Modal */}
       {activeDetailProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveDetailProduct(null);
           }}
         >
           <div
-            className="w-full max-w-2xl bg-[#0f1422] border border-white/20 rounded-3xl p-5 sm:p-8 space-y-5 my-8 relative cursor-default shadow-2xl"
+            className="shop-dark-panel w-full max-w-2xl bg-[#0f1422] border border-white/20 rounded-3xl p-5 sm:p-8 space-y-5 my-8 relative cursor-default shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Highly visible top-right close button */}
@@ -1509,13 +1509,13 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
       {/* Checkout Modal */}
       {checkoutProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto cursor-pointer"
           onClick={(e) => {
             if (e.target === e.currentTarget) setCheckoutProduct(null);
           }}
         >
           <div
-            className="w-full max-w-lg bg-[#0f1422] border border-emerald-500/30 rounded-3xl p-5 sm:p-8 space-y-5 my-8 relative cursor-default shadow-2xl"
+            className="shop-dark-panel w-full max-w-lg bg-[#0f1422] border border-emerald-500/30 rounded-3xl p-5 sm:p-8 space-y-5 my-8 relative cursor-default shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1791,7 +1791,7 @@ export const ProductStoreView: React.FC<ProductStoreViewProps> = ({
           }}
         >
           <div
-            className="bg-[#0b0f1e] border border-white/20 rounded-3xl p-6 max-w-xl w-full max-h-[85vh] overflow-y-auto space-y-4 shadow-2xl relative cursor-default"
+            className="shop-dark-panel bg-[#0b0f1e] border border-white/20 rounded-3xl p-6 max-w-xl w-full max-h-[85vh] overflow-y-auto space-y-4 shadow-2xl relative cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
             <button
