@@ -507,7 +507,7 @@ button, input, textarea, select {
 
 input::placeholder,
 textarea::placeholder {
-  color: #475569;
+  color: #334155;
   opacity: 1;
 }
 
@@ -625,7 +625,7 @@ textarea::placeholder {
 }
 
 .card p {
-  color: #334155;
+  color: #1E293B;
   margin: 0;
   line-height: 1.6;
 }
@@ -712,6 +712,11 @@ textarea::placeholder {
   }
 }
 
+.sideitem .text-slate-700,
+.sideitem .text-slate-800 {
+  color: #1E293B;
+}
+
 .content h1 {
   font-size: 34px;
   letter-spacing: -1px;
@@ -796,7 +801,7 @@ textarea::placeholder {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  color: #5C7A9E;
+  color: #334155;
   font-size: 12px;
 }
 
@@ -1099,8 +1104,37 @@ textarea::placeholder {
 .text-\[\#d8ddf0\],
 .text-\[\#c3b9ff\],
 .text-\[\#8e98b7\] {
-  color: #334155 !important;
+  color: #1E293B !important;
 }
+
+/* Secondary labels on the light theme stay dark enough to read. */
+.text-slate-400,
+.text-slate-500,
+.text-slate-600,
+.text-gray-400,
+.text-gray-500,
+.text-blue-400,
+.text-purple-400,
+.text-red-400 {
+  color: #1E293B !important;
+}
+.text-blue-400 { color: #1E3A8A !important; }
+.text-purple-400 { color: #6B21A8 !important; }
+.text-red-400 { color: #9F1239 !important; }
+.keep-light-text .text-slate-400,
+.keep-light-text .text-slate-500,
+.keep-light-text .text-slate-600,
+.shop-dark-panel .text-slate-400,
+.shop-dark-panel .text-slate-500,
+.shop-dark-panel .text-slate-600 {
+  color: #E2E8F0 !important;
+}
+.keep-light-text .text-blue-400,
+.shop-dark-panel .text-blue-400 { color: #93C5FD !important; }
+.keep-light-text .text-purple-400,
+.shop-dark-panel .text-purple-400 { color: #D8B4FE !important; }
+.keep-light-text .text-red-400,
+.shop-dark-panel .text-red-400 { color: #FDA4AF !important; }
 .text-\[\#78e1b5\] { color: #065f46 !important; }
 .text-\[\#71d9ff\] { color: #075985 !important; }
 .text-\[\#aa9cff\] { color: #5b21b6 !important; }
@@ -1153,7 +1187,7 @@ textarea::placeholder {
 .shop-dark-panel .text-amber-200\/80,
 .keep-light-text .text-amber-200\/80,
 .shop-dark-panel .text-amber-200\/90,
-.keep-light-text .text-amber-200\/90,
+.keep-light-text .text-amber-200\/90 { color: #fcd34d !important; }
 .shop-dark-panel .text-rose-300,
 .keep-light-text .text-rose-300,
 .shop-dark-panel .text-\[\#ff8b9d\],

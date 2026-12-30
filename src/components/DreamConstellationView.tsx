@@ -339,7 +339,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
           <div className="flex items-center gap-2">
             <span className="badge">DREAM CONSTELLATION™️</span>
             <span className="text-xs text-[#71d9ff] font-mono flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#78e1b5]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-800" />
               星圖連線功能已全面啟用
             </span>
           </div>
@@ -349,7 +349,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
           <p className="text-xs text-[#71d9ff] font-medium mt-1">
             👉簡單講：將唔同夢境嘅人、地方、情緒連成星座網絡，睇清夢境之間嘅神秘關聯。
           </p>
-          <p className="text-xs sm:text-sm text-[#aab3d2] mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-800 mt-1 max-w-2xl leading-relaxed">
             每一顆星代表一場真實夢境。節點代表核心象徵與心靈場域，引力線串聯相同情緒與情結演變。
             點擊星辰可即時查看心理報告與轉變軌跡。
           </p>
@@ -394,7 +394,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
             className="btn2 text-xs flex items-center gap-1.5 px-3 py-2 rounded-xl cursor-pointer"
             title="重新微調星辰宇宙軌道"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#78e1b5]" />
+            <RotateCcw className="w-3.5 h-3.5 text-emerald-800" />
             <span>重新排列</span>
           </button>
 
@@ -421,7 +421,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
           <button
             type="button"
             onClick={() => setConnectionNotice(null)}
-            className="text-[#71d9ff] hover:text-white px-2 cursor-pointer font-bold"
+            className="text-sky-800 hover:text-sky-950 px-2 cursor-pointer font-bold"
           >
             ✕
           </button>
@@ -430,9 +430,9 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
 
       {/* State Change Transformation Trajectory Cards */}
       <div className="relative z-10 space-y-2">
-        <div className="flex items-center justify-between text-xs text-[#8d97b5]">
+        <div className="flex items-center justify-between text-xs text-slate-700">
           <span className="flex items-center gap-1.5 text-slate-900 font-medium">
-            <Compass className="w-3.5 h-3.5 text-[#78e1b5]" />
+            <Compass className="w-3.5 h-3.5 text-emerald-800" />
             心境演化軌跡聚焦 (State-Change Trajectories)：
           </span>
           <span>點擊快速高亮對應星辰群</span>
@@ -465,7 +465,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
 
       {/* Symbol Filter Pills */}
       <div className="flex flex-wrap items-center gap-1.5 relative z-10 pt-1">
-        <span className="text-xs text-[#8d97b5] mr-1 flex items-center gap-1">
+        <span className="text-xs text-slate-700 mr-1 flex items-center gap-1">
           <Search className="w-3 h-3 text-[#aa9cff]" />
           象徵快速篩選：
         </span>
@@ -475,7 +475,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
           className={`text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
             !activeSymbolFilter
               ? 'bg-[#aa9cff] text-white border-[#aa9cff] shadow-md shadow-[#aa9cff]/20 font-medium'
-              : 'bg-white/5 border-white/10 text-[#aab3d2] hover:bg-white/10 hover:text-white'
+              : 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:text-slate-950'
           }`}
         >
           全部星辰 ({nodes.length})
@@ -498,7 +498,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
               className={`text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
                 isActive
                   ? 'bg-[#71d9ff] text-[#090c1a] font-bold border-[#71d9ff] shadow-md shadow-[#71d9ff]/30'
-                  : 'bg-white/5 border-white/10 text-[#cbd2ef] hover:bg-white/10 hover:text-white'
+                  : 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:text-slate-950'
               }`}
             >
               {sym} ({count})
@@ -790,12 +790,12 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
                 </button>
               ) : (
                 <div className="text-center pt-2">
-                  <span className="text-[11px] text-[#8d97b5]">此星辰為經典原型錨點示範星</span>
+                  <span className="text-[11px] text-slate-700">此星辰為經典原型錨點示範星</span>
                 </div>
               )}
             </div>
           ) : (
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 text-center text-xs text-[#8d97b5]">
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 text-center text-xs text-slate-700">
               點擊左側星圖中的任一顆星辰以展開解析
             </div>
           )}
@@ -807,11 +807,11 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
                 <Compass className="w-3.5 h-3.5" />
                 象徵演變觀察
               </span>
-              <span className="text-[10px] text-[#78e1b5] font-mono">潛意識成長</span>
+              <span className="text-[10px] text-emerald-800 font-mono">潛意識成長</span>
             </div>
 
             <h4 className="text-sm font-bold text-slate-900">「水」的角色正在改變</h4>
-            <p className="text-xs text-[#aab3d2] leading-relaxed">
+            <p className="text-xs text-slate-800 leading-relaxed">
               回顧星圖連線：水從暴漲的洪水、涉水渡海的試煉，漸漸變為岸邊的晨浪。這反映出你的自我防衛機制度已逐步轉化為接納與放鬆。
             </p>
 
@@ -822,7 +822,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
               </div>
               <div>
                 <span className="font-semibold text-slate-900">後期：</span>
-                <span className="text-[#78e1b5]"> 風平浪靜靜立岸邊（自性整合接納）</span>
+                <span className="text-emerald-800"> 風平浪靜靜立岸邊（自性整合接納）</span>
               </div>
             </div>
 
@@ -833,7 +833,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
                   onClick={onRecordNewDream}
                   className="btn2 w-full text-xs py-2 flex items-center justify-center gap-1.5 rounded-xl cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#78e1b5]" />
+                  <Plus className="w-3.5 h-3.5 text-emerald-800" />
                   <span>記錄今晨夢境加入星圖</span>
                 </button>
               )}

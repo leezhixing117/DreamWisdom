@@ -132,7 +132,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
               你的個人夢境指紋
             </h2>
-            <p className="text-xs text-slate-500 font-medium mt-1">
+            <p className="text-xs text-slate-800 font-medium mt-1">
               系統統計你反覆夢見嘅畫面同情緒，歸納潛意識最常關心嘅議題與成長軌跡。
             </p>
           </div>
@@ -147,7 +147,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium ${
                 timeRange === 'this_week'
                   ? 'bg-blue-700 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-800 hover:text-slate-950'
               }`}
             >
               本週
@@ -158,7 +158,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium ${
                 timeRange === 'all_time'
                   ? 'bg-blue-700 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-800 hover:text-slate-950'
               }`}
             >
               全部時間
@@ -190,7 +190,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
             <p className="text-sm sm:text-base text-slate-800 font-semibold leading-relaxed">
               「{narrativeFingerprint}」
             </p>
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-slate-800">
               系統不只分析單一晚上的隨機意象，而是從長時記憶池中辨識你的核心生命課題與情緒修復進程。
             </div>
           </div>
@@ -203,7 +203,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
           <div className="flex items-center gap-2 text-xs text-slate-900 font-bold">
             <Activity className="w-4 h-4 text-sky-600" />
             <span>情緒時間曲線 (Emotional Time-Series Wave)</span>
-            <span className="text-slate-500 font-normal text-[11px]">· 觀察恐懼、焦慮與平靜的波動軌跡</span>
+            <span className="text-slate-800 font-normal text-[11px]">· 觀察恐懼、焦慮與平靜的波動軌跡</span>
           </div>
 
           <div className="flex items-center gap-3 text-[11px]">
@@ -328,7 +328,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
             <Cloud className="w-4 h-4 text-sky-600" />
             <span>潛意識核心關鍵詞雲 (Subconscious Keyword Cloud)</span>
           </div>
-          <span className="text-[11px] text-slate-500">點擊關鍵詞可直接定位演化軌跡</span>
+          <span className="text-[11px] text-slate-800">點擊關鍵詞可直接定位演化軌跡</span>
         </div>
 
         <div className="flex flex-wrap gap-2.5 items-center py-2">

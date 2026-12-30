@@ -101,14 +101,14 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
     <div className="shell py-8 sm:py-14 max-w-4xl mx-auto" id="privacy-policy-root">
       {/* Header */}
       <div className="text-center mb-8 sm:mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#78e1b5]/10 border border-[#78e1b5]/25 text-[#78e1b5] text-xs font-semibold mb-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#78e1b5]/10 border border-[#78e1b5]/25 text-emerald-800 text-xs font-semibold mb-3">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>香港用戶私隱與數據承諾 · DATA PRIVACY & TRUST</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight leading-tight">
           香港用戶私隱承諾與產品邊界政策
         </h1>
-        <p className="text-xs sm:text-sm text-[#cbd2ef] mt-3 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-800 mt-3 max-w-2xl mx-auto leading-relaxed">
           夢境係人最私密嘅潛意識世界。我們深明香港用戶對個人資料私隱極為重視，以最淺白嘅地道廣東話，鄭重向每位造夢者立下四項最高準則。
         </p>
       </div>
@@ -120,14 +120,14 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
             ⚠️
           </div>
           <div className="space-y-2 flex-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold border border-amber-400/30">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-800 text-[11px] font-bold border border-amber-400/30">
               <AlertTriangle className="w-3.5 h-3.5" />
               <span>明確產品邊界聲明 · 非醫療承諾</span>
             </div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
               重要聲明：本平台不是心理治療、不是精神科服務；只做基於心理學的自我反思工具，不做吉凶預測
             </h2>
-            <p className="text-xs text-amber-200/90 leading-relaxed">
+            <p className="text-xs text-amber-900 leading-relaxed">
               為保障每位用戶的身心福祉，請造夢者務必清楚理解以下<b>三項不可逾越的產品邊界</b>，切勿誤以為本產品提供醫療服務：
             </p>
           </div>
@@ -136,37 +136,37 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
           {/* Boundary Item 1: 不是醫療 */}
           <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
-            <div className="text-rose-800 font-bold text-xs flex items-center gap-1.5">
+            <div className="text-rose-900 font-bold text-xs flex items-center gap-1.5">
               <span>❌ 不是心理治療／精神科服務</span>
             </div>
-            <p className="text-[11px] text-[#cbd2ef] leading-relaxed">
+            <p className="text-[11px] text-slate-800 leading-relaxed">
               本平台<b>絕非臨床醫學診斷、非心理治療工具、亦非危機急救途徑</b>。不可替代註冊精神科醫生、臨床心理學家或專業醫療人員之診療。
             </p>
           </div>
 
           {/* Boundary Item 2: 不做吉凶預測 */}
           <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
-            <div className="text-amber-900 font-bold text-xs flex items-center gap-1.5">
+            <div className="text-amber-950 font-bold text-xs flex items-center gap-1.5">
               <span>❌ 不做吉凶預測與玄學卜卦</span>
             </div>
-            <p className="text-[11px] text-[#cbd2ef] leading-relaxed">
+            <p className="text-[11px] text-slate-800 leading-relaxed">
               本平台<b>絕不做鐵口直斷嘅吉凶或命運預測</b>（如「發水一定發財」或「掉牙親人有災」）。夢境係大腦在睡眠中嘅隱喻符號，非超自然算命。
             </p>
           </div>
 
           {/* Boundary Item 3: 自我反思定位 */}
           <div className="p-3.5 rounded-2xl bg-[#78e1b5]/10 border border-[#78e1b5]/30 space-y-1.5">
-            <div className="text-[#78e1b5] font-bold text-xs flex items-center gap-1.5">
+            <div className="text-emerald-800 font-bold text-xs flex items-center gap-1.5">
               <span>✅ 基於心理學的自我反思工具</span>
             </div>
-            <p className="text-[11px] text-[#cbd2ef] leading-relaxed">
+            <p className="text-[11px] text-slate-800 leading-relaxed">
               以卡爾·榮格（Carl Jung）的原型心理學與認知情緒整理為本，旨在引導造夢者<b>自我覺察（Self-Reflection）、梳理生活壓力與壓抑情緒</b>。
             </p>
           </div>
         </div>
 
         <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-white/10">
-          <p className="text-[11px] text-[#aab3d2]">
+          <p className="text-[11px] text-slate-800">
             若你正面臨持續性重度噩夢、創傷後應激（PTSD）或情緒危機，請立即尋求註冊專業人員協助。
           </p>
           <button
@@ -184,7 +184,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
       {/* 4 CORE COMMITMENT CARDS (完整寫清楚用戶指令要求嘅重點 · 廣東話) */}
       <div className="space-y-4 mb-10">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-[#78e1b5]" />
+          <ShieldCheck className="w-5 h-5 text-emerald-800" />
           <h2 className="text-lg font-bold text-slate-900">私隱承諾四大核心重點（廣東話正文）</h2>
         </div>
 
@@ -193,18 +193,18 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           <div className="card p-5 sm:p-6 rounded-2xl bg-[#0e1227] border-2 border-[#78e1b5]/30 space-y-3 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-24 h-24 bg-[#78e1b5]/10 rounded-full blur-2xl pointer-events-none" />
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#78e1b5]/20 text-[#78e1b5] flex items-center justify-center shrink-0 font-bold text-lg">
+              <div className="w-10 h-10 rounded-xl bg-[#78e1b5]/20 text-emerald-800 flex items-center justify-center shrink-0 font-bold text-lg">
                 ✅
               </div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 1. 夢境數據絕不會用來訓練外部 AI 模型
               </h3>
             </div>
-            <p className="text-xs text-[#cbd2ef] leading-relaxed">
+            <p className="text-xs text-slate-800 leading-relaxed">
               我們莊嚴承諾：你輸入或語音錄製嘅每一個夢境片段、逐字稿與情緒記錄，<b>絕對唔會傳送給外部 AI 機構（如 OpenAI、Google 基礎公開通用模型訓練庫等）用作任何模型訓練或參數微調</b>。
             </p>
-            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-[#aab3d2] space-y-1">
-              <div className="flex items-center gap-1.5 text-[#78e1b5] font-semibold">
+            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-800 space-y-1">
+              <div className="flex items-center gap-1.5 text-emerald-800 font-semibold">
                 <Check className="w-3.5 h-3.5" />
                 <span>無狀態運算 (Stateless API)</span>
               </div>
@@ -223,10 +223,10 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
                 2. 除你本人以外，沒有人可以閱讀你的夢境紀錄
               </h3>
             </div>
-            <p className="text-xs text-[#cbd2ef] leading-relaxed">
+            <p className="text-xs text-slate-800 leading-relaxed">
               夢境係個人最深層隱秘嘅潛意識檔案。系統實施嚴密嘅<b>用戶行級數據隔離（User Data Isolation）</b>。除咗你本人用自己帳號或設備登入解鎖之外，<b>世界上冇任何其他人有權閱讀你嘅夢境記錄</b>。
             </p>
-            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-[#aab3d2] space-y-1">
+            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-800 space-y-1">
               <div className="flex items-center gap-1.5 text-[#71d9ff] font-semibold">
                 <Check className="w-3.5 h-3.5" />
                 <span>工程師及管理人員零窺探權限</span>
@@ -239,23 +239,23 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           <div className="card p-5 sm:p-6 rounded-2xl bg-[#0e1227] border-2 border-amber-400/30 space-y-3 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-24 h-24 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 font-bold text-lg">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-800 flex items-center justify-center shrink-0 font-bold text-lg">
                 ✅
               </div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 3. 隨時單條刪除夢境，或一鍵刪除帳號連全部資料
               </h3>
             </div>
-            <p className="text-xs text-[#cbd2ef] leading-relaxed">
+            <p className="text-xs text-slate-800 leading-relaxed">
               你擁有 100% 數據完全自主權與「被遺忘權」（Right to be Forgotten）。數據隨時可刪，即時生效不留任何隱蔽緩存：
             </p>
-            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-[#aab3d2] space-y-1.5">
+            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-800 space-y-1.5">
               <div className="flex items-start gap-1.5">
-                <span className="text-amber-300 font-bold shrink-0">🗑️ 單條刪除：</span>
+                <span className="text-amber-800 font-bold shrink-0">🗑️ 單條刪除：</span>
                 <span>在「我的夢境日記」裡，每一條夢境紀錄卡片右上角均有獨立刪除按鈕，隨時單條永久抹除。</span>
               </div>
               <div className="flex items-start gap-1.5">
-                <span className="text-red-400 font-bold shrink-0">💥 一鍵刪除帳號：</span>
+                <span className="text-rose-800 font-bold shrink-0">💥 一鍵刪除帳號：</span>
                 <span>在本頁下方點擊「一鍵註銷帳戶並清空所有資料」，帳號、所有夢境日記、星幣餘額立即永久擦除。</span>
               </div>
             </div>
@@ -272,10 +272,10 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
                 4. 資料存儲位置明確，絕對零分享第三方
               </h3>
             </div>
-            <p className="text-xs text-[#cbd2ef] leading-relaxed">
+            <p className="text-xs text-slate-800 leading-relaxed">
               <b>存儲位置雙軌自主：</b>可選擇【雲端安全加密數據庫】（TLS 1.3/HTTPS 與靜態 AES-256 加密存儲）以便多設備同步；或隨時開啟下方【純本地模式】，夢境只存於你個人裝置，不上傳雲端。
             </p>
-            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-[#aab3d2] space-y-1">
+            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-800 space-y-1">
               <div className="flex items-center gap-1.5 text-[#aa9cff] font-semibold">
                 <Check className="w-3.5 h-3.5" />
                 <span>絕對零分享第三方 (No 3rd-Party Sharing)</span>
@@ -290,10 +290,10 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
       <section className="card p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-[#10142d] to-[#0d1024] border border-[#78e1b5]/30 mb-10 space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
-            <HardDrive className="w-5 h-5 text-[#78e1b5]" />
+            <HardDrive className="w-5 h-5 text-emerald-800" />
             <h2 className="text-base sm:text-lg font-bold text-slate-900">造夢者數據自主控制台</h2>
           </div>
-          <span className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#aab3d2] font-mono">
+          <span className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-800 font-mono">
             當前已保存夢境：{currentStoredDreamsCount} 條
           </span>
         </div>
@@ -303,17 +303,17 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold text-slate-900">存儲位置模式切換：純本地儲存 (Local-Only)</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#78e1b5]/20 text-[#78e1b5] font-semibold">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#78e1b5]/20 text-emerald-800 font-semibold">
                 自主掌控
               </span>
             </div>
-            <p className="text-xs text-[#cbd2ef] leading-relaxed max-w-xl">
+            <p className="text-xs text-slate-800 leading-relaxed max-w-xl">
               開啟「純本地模式」後，你的夢境記錄將<b>僅儲存在當前手機／電腦瀏覽器 (LocalStorage)</b>，完全不傳送或存入雲端伺服器；關閉時則同步至加密數據庫，方便跨裝置登入。
             </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <span className="text-xs text-[#aab3d2] font-mono">
+            <span className="text-xs text-slate-800 font-mono">
               {isLocalOnly ? '🟢 本地模式 (Local-Only)' : '☁️ 雲端同步模式'}
             </span>
             <button
@@ -340,7 +340,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
             <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <span>🗑️ 隨時單條刪除夢境</span>
             </h3>
-            <p className="text-[11px] text-[#cbd2ef]">
+            <p className="text-[11px] text-slate-800">
               前往「我的夢境日記」，每一篇夢境卡片右上角均有紅色垃圾桶，點擊即可單條永久刪除。
             </p>
           </div>
@@ -361,14 +361,14 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
               <Trash2 className="w-3.5 h-3.5 text-amber-400" />
               <span>行使被遺忘權 · 一鍵清空全部夢境紀錄</span>
             </h3>
-            <p className="text-[11px] text-[#8d97b5] mt-0.5">
+            <p className="text-[11px] text-slate-700 mt-0.5">
               清空儲存的所有歷史夢境紀錄（保留當前用戶登入帳戶身份）。
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             {hasClearedNotice && (
-              <span className="text-xs text-[#78e1b5] flex items-center gap-1">
+              <span className="text-xs text-emerald-800 flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>已成功清空！</span>
               </span>
@@ -376,7 +376,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
             <button
               type="button"
               onClick={handleClearData}
-              className="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 hover:bg-amber-500/20 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition-colors"
               id="privacy-clear-all-dreams-btn"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -445,14 +445,14 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
                     </h3>
                   </div>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#8d97b5] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-slate-700 shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-[#aa9cff]' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#cbd2ef] leading-relaxed border-t border-white/5">
+                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-800 leading-relaxed border-t border-white/5">
                     <p className="leading-relaxed sm:leading-[1.75]">A：{item.a}</p>
                   </div>
                 )}

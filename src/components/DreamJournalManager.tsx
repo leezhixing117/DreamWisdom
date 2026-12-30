@@ -270,7 +270,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜索關鍵字、象徵（如：水、黑影、門）、心靈解析、或自定義標籤..."
-              className="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 shadow-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+              className="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 shadow-sm text-slate-900 placeholder:text-slate-600 focus:border-blue-600 focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -291,7 +291,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                 type="button"
                 onClick={() => setDateRange(r)}
                 className={`flex-1 py-1 rounded-lg text-[11px] transition-all cursor-pointer ${
-                  dateRange === r ? 'bg-blue-700 text-white font-semibold' : 'text-slate-500 hover:text-slate-900'
+                  dateRange === r ? 'bg-blue-700 text-white font-semibold' : 'text-slate-800 hover:text-slate-950'
                 }`}
               >
                 {r === 'all' ? '全部' : r === '7days' ? '7天' : r === 'month' ? '本月' : '年度'}
@@ -314,7 +314,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-[11px] transition-all cursor-pointer ${
                   selectedTag === tag
                     ? 'bg-blue-700 text-white font-medium'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 border border-slate-100'
+                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200 hover:text-slate-950 border border-slate-200'
                 }`}
               >
                 {tag}
@@ -334,7 +334,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                 className={`px-2.5 py-0.5 rounded-lg text-[11px] transition-all cursor-pointer ${
                   selectedEmotion === emo
                     ? 'bg-[#ffd27a]/20 text-[#ffd27a] border border-[#ffd27a]/40 font-medium'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-transparent'
+                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200'
                 }`}
               >
                 {emo}

@@ -79,14 +79,14 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
     <div className="shell py-8 sm:py-14 max-w-6xl mx-auto" id="star-coins-page-root">
       {/* 1. Page Title & Breadcrumb Header */}
       <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300 text-xs font-semibold mb-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-800 text-xs font-semibold mb-3">
           <Star className="w-3.5 h-3.5 fill-amber-300" />
           <span>雙軌透明架構 · 星星幣中心與方案定價</span>
         </div>
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight leading-tight">
           星星幣中心 · 方案定價與權益全覽
         </h1>
-        <p className="text-xs sm:text-sm text-[#cbd2ef] mt-2.5 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-800 mt-2.5 max-w-2xl mx-auto leading-relaxed">
           免費用戶可透過睇身心靈隨機短片免費賺取「星星幣」解鎖深度解析；亦可隨時開通付費會員，享受全站免廣告、免扣星與天體星盤尊貴特權！
         </p>
 
@@ -95,12 +95,12 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
           <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-white/[0.04] border border-white/10 text-xs text-slate-900 shadow-xs">
             <span>目前身份：<b className="text-[#aa9cff]">{currentUser.display_name || currentUser.email}</b></span>
             <span className="text-white/30 hidden sm:inline">|</span>
-            <span className="flex items-center gap-1 text-amber-300 font-bold">
+            <span className="flex items-center gap-1 text-amber-800 font-bold">
               <Star className="w-3.5 h-3.5 fill-amber-300" />
               <span>餘額：{stars} 顆星星幣</span>
             </span>
             <span className="text-white/30 hidden sm:inline">|</span>
-            <span className="text-[#78e1b5]">儲存配額：{currentQuota}</span>
+            <span className="text-emerald-800">儲存配額：{currentQuota}</span>
           </div>
         )}
       </div>
@@ -112,13 +112,13 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
             📺
           </div>
           <div>
-            <div className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+            <div className="text-sm sm:text-base font-extrabold text-[#0F172A] flex items-center gap-2">
               <span>立即免費獲取星星幣</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-400 text-black font-extrabold font-mono">
                 +1 顆星 ⭐
               </span>
             </div>
-            <p className="text-xs text-[#cbd2ef] mt-0.5">
+            <p className="text-xs text-slate-800 mt-0.5">
               點擊即睇 15~30 秒身心靈放鬆短片廣告，播完即入帳，永久有效不作廢！
             </p>
           </div>
@@ -136,7 +136,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       </div>
 
       {/* 3. Hero Stats Card: Current Balance & Instant Earning Action */}
-      <div className="keep-light-text p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-950/40 via-[#181326] to-[#0c0d1c] border border-amber-400/30 shadow-2xl shadow-amber-400/10 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="keep-light-text p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#2c2416] via-[#181326] to-[#0c0d1c] border border-amber-400/30 shadow-2xl shadow-amber-400/10 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4 text-center md:text-left">
           <div className="w-16 h-16 rounded-2xl bg-amber-400/20 border-2 border-amber-400/40 flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-amber-400/20">
             <Star className="w-8 h-8 text-amber-300 fill-amber-300" />
@@ -185,7 +185,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
           <h2 className="text-xl sm:text-3xl font-serif font-bold text-slate-900">
             三大探索與解鎖模式
           </h2>
-          <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1.5">
+          <p className="text-xs sm:text-sm text-slate-800 mt-1.5">
             自由選擇適合你的節奏：0元即開即試、睇片賺星扣次解密、或一鍵開通付費會員全解鎖
           </p>
         </div>
@@ -195,24 +195,24 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
           <div className="card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10 bg-[#0c0f20]/90 hover:border-white/20 transition-all">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#8d97b5]">Free Tier</span>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 text-[#aab3d2] border border-white/10">
+                <span className="text-xs font-mono uppercase tracking-wider text-slate-700">Free Tier</span>
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-300">
                   毋須付款
                 </span>
               </div>
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 flex items-center gap-2">
                 <span>🆓 免費探索</span>
               </h2>
-              <p className="text-xs text-[#aab3d2] mt-2 leading-relaxed min-h-[36px]">
+              <p className="text-xs text-slate-800 mt-2 leading-relaxed min-h-[36px]">
                 輸入夢境獲取即時單次簡易解析；<b>免費探索不提供夢境儲存</b>，解析結果僅供當次即時瀏覽體驗。
               </p>
 
               <div className="my-5 pb-5 border-b border-white/10">
                 <div className="flex items-baseline gap-1">
                   <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">HK$0</span>
-                  <span className="text-xs text-[#8d97b5]">/ 永久免費</span>
+                  <span className="text-xs text-slate-700">/ 永久免費</span>
                 </div>
-                <p className="text-[11px] text-[#78e1b5] mt-1 font-mono">
+                <p className="text-[11px] text-emerald-800 mt-1 font-mono">
                   無需星星幣 · 即開即試
                 </p>
               </div>
@@ -220,23 +220,23 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               {/* Feature Checklist */}
               <div className="space-y-2.5 text-xs">
                 <div className="text-[11px] font-bold text-slate-900 uppercase tracking-wider">包含功能：</div>
-                <ul className="space-y-2 text-[#cbd2ef]">
+                <ul className="space-y-2 text-slate-800">
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span>單次夢境即時簡易解析（主意象、日常啟發）</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span>建立個人帳戶同步登入</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span>即開即解、無門檻探索心靈意象</span>
                   </li>
                 </ul>
 
                 <div className="pt-2 text-[11px] font-bold text-[#ff8b9d] uppercase tracking-wider">限制與尚未包含：</div>
-                <ul className="space-y-1.5 text-[#8d97b5]">
+                <ul className="space-y-1.5 text-slate-700">
                   <li className="flex items-start gap-2">
                     <X className="w-3.5 h-3.5 text-[#ff8b9d] shrink-0 mt-0.5" />
                     <span className="text-[#ff8b9d] font-bold">不可儲存夢境（不提供歷史日記存檔）</span>
@@ -281,63 +281,63 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
 
             <div>
               <div className="flex items-center justify-between gap-2 mb-2 mt-1">
-                <span className="text-xs font-mono uppercase tracking-wider text-amber-300">Ad-Supported Token</span>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                <span className="text-xs font-mono uppercase tracking-wider text-amber-800">Ad-Supported Token</span>
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-800 border border-amber-400/30">
                   唔使真金白銀
                 </span>
               </div>
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 flex items-center gap-2">
                 <span>⭐ 星星幣體驗</span>
               </h2>
-              <p className="text-xs text-[#cbd2ef] mt-2 leading-relaxed min-h-[36px]">
+              <p className="text-xs text-slate-800 mt-2 leading-relaxed min-h-[36px]">
                 消耗星星幣，逐次 / 限期開啟進階功能，適合想試下深度解夢、暫時唔想直接付費嘅用戶。
               </p>
 
               <div className="my-5 pb-5 border-b border-white/10">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-amber-300 font-mono">0 元</span>
-                  <span className="text-xs text-[#aab3d2]">/ 睇短片廣告賺幣</span>
+                  <span className="text-3xl sm:text-4xl font-extrabold text-amber-800 font-mono">0 元</span>
+                  <span className="text-xs text-slate-800">/ 睇短片廣告賺幣</span>
                 </div>
-                <p className="text-[11px] text-amber-200/80 mt-1 font-mono">
+                <p className="text-[11px] text-amber-900 mt-1 font-mono">
                   每睇 1 段心靈短片 ➔ 即賺 1 顆星星幣 ⭐
                 </p>
               </div>
 
               {/* Feature Checklist */}
               <div className="space-y-2.5 text-xs">
-                <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="text-[11px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                   <span>星星幣核心用途與開啟功能：</span>
                 </div>
-                <ul className="space-y-2 text-[#cbd2ef]">
+                <ul className="space-y-2 text-slate-800">
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
                     <span><b>初步解夢分析（3 顆星 ⭐）</b>：一般會員執行時扣除 3 顆星星幣，獲取核心象徵解讀與關鍵指引。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
                     <span><b>Dream Master 深度解夢（直接執行 6 顆星 ⭐）</b>：跨榮格潛意識、弗洛伊德精神分析、東方周公與現代腦科學四大權威維度。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
                     <span><b>初析後智能升級補差額（折抵只需 +3 顆星 ⭐）</b>：先初析後升級自動補差額，絕不重複扣星。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
                     <span><b>CONSTELLATION™️ 夢境星圖與 DREAM DNA</b>：即時串連個人夢境意象宇宙、情緒共鳴與潛意識頻率。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
                     <span><b>解鎖紀錄永久保存</b>：凡扣星解鎖之夢境深度報告永久保存於帳戶中，隨時重溫。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
                     <span><b>短片隨心免費儲星</b>：每睇 1 段身心靈短片廣告即送 +1 顆星，無有效期限、永不過期！</span>
                   </li>
                 </ul>
 
-                <div className="pt-2 text-[11px] font-bold text-[#8d97b5] uppercase tracking-wider">說明與限制：</div>
-                <ul className="space-y-1.5 text-[#8d97b5]">
+                <div className="pt-2 text-[11px] font-bold text-slate-700 uppercase tracking-wider">說明與限制：</div>
+                <ul className="space-y-1.5 text-slate-700">
                   <li className="flex items-start gap-2">
                     <span className="text-white/40 shrink-0 mt-0.5 font-mono text-[10px]">•</span>
                     <span>免費探索不提供存檔；凡使用星星幣解鎖之初步/深度報告永久保存於帳戶（付費 VIP 享無限存檔）</span>
@@ -354,8 +354,8 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               </div>
 
               {/* Micro Rules Notice */}
-              <div className="mt-4 p-3 rounded-xl bg-amber-400/5 border border-amber-400/20 text-[11px] text-amber-200/90 space-y-1">
-                <div className="font-semibold text-amber-300">💡 星星幣使用守則：</div>
+              <div className="mt-4 p-3 rounded-xl bg-amber-400/5 border border-amber-400/20 text-[11px] text-amber-900 space-y-1">
+                <div className="font-semibold text-amber-800">💡 星星幣使用守則：</div>
                 <div>• 初步分析 3 星 · 深度解夢直接執行 6 星（先初析後升級只需加 3 星）</div>
                 <div>• 星星幣永久有效<b>永不過期</b>；解鎖報告<b>永久保存</b>於你的歷史中</div>
               </div>
@@ -395,7 +395,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 flex items-center gap-2">
                 <span>💎 付費進階方案</span>
               </h2>
-              <p className="text-xs text-[#cbd2ef] mt-2 leading-relaxed min-h-[36px]">
+              <p className="text-xs text-slate-800 mt-2 leading-relaxed min-h-[36px]">
                 一次開晒全部功能：完整互動星圖、30 日全息報告、無限儲存、PDF 匯出備份，完全唔使睇廣告！
               </p>
 
@@ -405,7 +405,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                   type="button"
                   onClick={() => setBillingCycle('monthly')}
                   className={`flex-1 py-1.5 rounded-lg font-medium transition-all cursor-pointer text-center ${
-                    billingCycle === 'monthly' ? 'bg-[#aa9cff] text-black font-bold shadow' : 'text-[#aab3d2] hover:text-white'
+                    billingCycle === 'monthly' ? 'bg-[#aa9cff] text-black font-bold shadow' : 'text-slate-800 hover:text-slate-950'
                   }`}
                 >
                   月費方案
@@ -414,7 +414,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                   type="button"
                   onClick={() => setBillingCycle('yearly')}
                   className={`flex-1 py-1.5 rounded-lg font-medium transition-all cursor-pointer text-center relative ${
-                    billingCycle === 'yearly' ? 'bg-[#aa9cff] text-black font-bold shadow' : 'text-amber-300 hover:text-amber-200'
+                    billingCycle === 'yearly' ? 'bg-[#aa9cff] text-black font-bold shadow' : 'text-amber-800 hover:text-amber-900'
                   }`}
                 >
                   <span>年費方案</span>
@@ -426,7 +426,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                   type="button"
                   onClick={() => setBillingCycle('lifetime')}
                   className={`py-1.5 px-2.5 rounded-lg font-medium transition-all cursor-pointer text-center ${
-                    billingCycle === 'lifetime' ? 'bg-[#aa9cff] text-black font-bold shadow' : 'text-[#aab3d2] hover:text-white'
+                    billingCycle === 'lifetime' ? 'bg-[#aa9cff] text-black font-bold shadow' : 'text-slate-800 hover:text-slate-950'
                   }`}
                 >
                   終身
@@ -443,7 +443,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                       ? 'HK$89'
                       : 'HK$919'}
                   </span>
-                  <span className="text-xs text-[#aab3d2]">
+                  <span className="text-xs text-slate-800">
                     {billingCycle === 'yearly'
                       ? '/ 年（約 HK$45.8/月）'
                       : billingCycle === 'monthly'
@@ -451,7 +451,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                       : '/ 終身買斷'}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#78e1b5] mt-1 font-mono">
+                <p className="text-[11px] text-emerald-800 mt-1 font-mono">
                   {billingCycle === 'yearly'
                     ? '比月費慳近 49% · 尊享 365 日無間斷解密'
                     : billingCycle === 'monthly'
@@ -463,41 +463,41 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               {/* Feature Checklist */}
               <div className="space-y-2.5 text-xs">
                 <div className="text-[11px] font-bold text-[#c3b9ff] uppercase tracking-wider flex items-center gap-1.5">
-                  <Crown className="w-3.5 h-3.5 text-amber-300" />
+                  <Crown className="w-3.5 h-3.5 text-amber-800" />
                   <span>VIP 付費會員尊享全特權：</span>
                 </div>
-                <ul className="space-y-2 text-[#cbd2ef]">
+                <ul className="space-y-2 text-slate-800">
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span><b>全站免睇廣告 · 免扣星星幣</b>：所有夢境初步與深度解讀無限次暢玩。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span><b>👑 獨享「付費會員專區」</b>：無限次撥動天體星盤，共振榮格 12 原型意象頻率。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span><b>無限夢境存檔配額</b>：建立個人一生的心靈潛意識資料庫，永久備份。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span><b>CONSTELLATION™️ 4K 高畫質星圖下載</b>：解鎖星圖超高清匯出珍藏。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span><b>30 NIGHTS MYSTERY™️ 全息報告</b>：30 晚潛意識成長軌跡全景心理檔案。</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                     <span><b>一鍵匯出排版精美 PDF 檔案</b>：隨時打印或與心理諮詢師深度探討。</span>
                   </li>
                 </ul>
 
-                <div className="pt-2 text-[11px] font-bold text-[#78e1b5] uppercase tracking-wider flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#78e1b5]" />
+                <div className="pt-2 text-[11px] font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-800" />
                   <span>保障承諾：</span>
                 </div>
-                <ul className="space-y-1 text-[#8d97b5]">
+                <ul className="space-y-1 text-slate-700">
                   <li className="flex items-start gap-2">
                     <span className="text-white/40 shrink-0 mt-0.5 font-mono text-[10px]">•</span>
                     <span>Stripe 國際安全加密支付，資料絕不用作 AI 訓練。</span>
@@ -512,7 +512,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
 
             <div className="pt-6 mt-6 border-t border-white/10 space-y-2">
               {isPaid ? (
-                <div className="w-full py-3 rounded-xl bg-emerald-500/20 text-[#78e1b5] border border-emerald-400/30 text-xs font-bold flex items-center justify-center gap-1.5 shadow">
+                <div className="w-full py-3 rounded-xl bg-emerald-500/20 text-emerald-800 border border-emerald-400/30 text-xs font-bold flex items-center justify-center gap-1.5 shadow">
                   <Check className="w-4 h-4" />
                   <span>你已是尊貴 VIP 會員（全特權開通中）</span>
                 </div>
@@ -533,7 +533,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 onClick={onGoToPricing}
                 className="w-full py-2.5 px-3 rounded-xl bg-purple-900/30 hover:bg-purple-900/50 text-[#c3b9ff] border border-purple-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Compass className="w-3.5 h-3.5 text-amber-300" />
+                <Compass className="w-3.5 h-3.5 text-amber-800" />
                 <span>👑 前往付費會員專區 (天體星盤) →</span>
               </button>
             </div>
@@ -544,14 +544,14 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       {/* 5. 付費會員 4 大尊貴特權專區 (從付費專區合併至此) */}
       <section className="mb-12" id="merged-vip-privileges-section">
         <div className="text-center max-w-xl mx-auto mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/10 to-blue-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/10 to-blue-500/10 border border-amber-400/30 text-amber-800 text-xs font-semibold mb-2">
             <Crown className="w-3.5 h-3.5 text-amber-400" />
             <span>VIP EXCLUSIVE PRIVILEGES</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
             付費會員獨享尊貴特權一覽
           </h2>
-          <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1">
+          <p className="text-xs sm:text-sm text-slate-800 mt-1">
             除星星幣逐次扣星外，升級付費會員即可全面解鎖以下專屬深度心理學工具
           </p>
         </div>
@@ -559,14 +559,14 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-amber-400/40 transition-all flex flex-col justify-between">
             <div>
-              <div className="w-10 h-10 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-xl mb-3">
+              <div className="w-10 h-10 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-800 flex items-center justify-center text-xl mb-3">
                 🪐
               </div>
               <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5 flex items-center justify-between">
                 <span>無限次撥動天體星盤</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono">VIP</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-800 font-mono">VIP</span>
               </h3>
-              <p className="text-xs text-[#cbd2ef] leading-relaxed">
+              <p className="text-xs text-slate-800 leading-relaxed">
                 享有「✦ 撥動星盤」隨機感應特權，前往付費會員專區每日隨時對齊榮格 12 原型意象頻率與心靈啟示。
               </p>
             </div>
@@ -574,7 +574,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <button
                 type="button"
                 onClick={onGoToPricing}
-                className="text-xs text-amber-300 hover:text-amber-200 font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-xs text-amber-800 hover:text-amber-900 font-semibold flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <span>前往專屬星盤 →</span>
               </button>
@@ -589,28 +589,28 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
                 全站免看廣告 · 免扣星
               </h3>
-              <p className="text-xs text-[#cbd2ef] leading-relaxed">
+              <p className="text-xs text-slate-800 leading-relaxed">
                 無論是初步分析還是 Dream Master 深度解夢，均享有全免睇片、免扣星星幣直通四大維度解密。
               </p>
             </div>
-            <div className="pt-3 mt-3 border-t border-white/5 text-[11px] font-bold text-blue-400">
+            <div className="pt-3 mt-3 border-t border-slate-200 text-[11px] font-bold text-blue-800">
               ✓ 無限次深度解讀
             </div>
           </div>
 
           <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-emerald-400/40 transition-all flex flex-col justify-between">
             <div>
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-[#78e1b5] flex items-center justify-center text-xl mb-3">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-800 flex items-center justify-center text-xl mb-3">
                 🌌
               </div>
               <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
                 星圖高清與 30 晚全息
               </h3>
-              <p className="text-xs text-[#cbd2ef] leading-relaxed">
+              <p className="text-xs text-slate-800 leading-relaxed">
                 CONSTELLATION™️ 夢境星圖 4K 高畫質下載，並解鎖 30 晚潛意識成長軌跡全息心理檔案。
               </p>
             </div>
-            <div className="pt-3 mt-3 border-t border-white/5 text-[11px] font-bold text-[#78e1b5]">
+            <div className="pt-3 mt-3 border-t border-white/5 text-[11px] font-bold text-emerald-800">
               ✓ 深度成長檔案
             </div>
           </div>
@@ -623,11 +623,11 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
                 無限存檔與 PDF 匯出
               </h3>
-              <p className="text-xs text-[#cbd2ef] leading-relaxed">
+              <p className="text-xs text-slate-800 leading-relaxed">
                 無上限儲存一生夢境記錄，支援自訂標籤與一鍵匯出排版精美之 PDF 文件隨身珍藏。
               </p>
             </div>
-            <div className="pt-3 mt-3 border-t border-white/5 text-[11px] font-bold text-purple-400">
+            <div className="pt-3 mt-3 border-t border-slate-200 text-[11px] font-bold text-purple-800">
               ✓ 終身數位檔案
             </div>
           </div>
@@ -721,14 +721,14 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       {/* 7. Feature Rate Comparison Table */}
       <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 mb-10">
         <h3 className="text-base font-serif font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <Zap className="w-4 h-4 text-amber-300" />
+          <Zap className="w-4 h-4 text-amber-800" />
           <span>解夢功能消耗與永久存檔一覽表</span>
         </h3>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-white/10 text-[#8d97b5]">
+              <tr className="border-b border-white/10 text-slate-700">
                 <th className="py-2.5 px-3">功能項目</th>
                 <th className="py-2.5 px-3">所需星星幣</th>
                 <th className="py-2.5 px-3">等同短片次數</th>
@@ -736,51 +736,51 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 <th className="py-2.5 px-3">VIP 尊享特權</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-[#cbd2ef]">
+            <tbody className="divide-y divide-white/5 text-slate-800">
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">單次免費探索（簡易解析）</td>
-                <td className="py-3 px-3 text-[#78e1b5] font-mono">0 星</td>
-                <td className="py-3 px-3 text-[#8d97b5]">無需睇片</td>
+                <td className="py-3 px-3 text-emerald-800 font-mono">0 星</td>
+                <td className="py-3 px-3 text-slate-700">無需睇片</td>
                 <td className="py-3 px-3 text-[#ff8b9d]">❌ 不存檔（當次瀏覽）</td>
-                <td className="py-3 px-3 text-[#78e1b5]">免費支援</td>
+                <td className="py-3 px-3 text-emerald-800">免費支援</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">初步意象與情緒分析</td>
-                <td className="py-3 px-3 text-amber-300 font-mono font-bold">3 星 ⭐</td>
+                <td className="py-3 px-3 text-amber-800 font-mono font-bold">3 星 ⭐</td>
                 <td className="py-3 px-3">睇 3 段心靈短片</td>
-                <td className="py-3 px-3 text-[#78e1b5]">✅ 永久保存該報告</td>
-                <td className="py-3 px-3 text-[#78e1b5]">免扣星解鎖</td>
+                <td className="py-3 px-3 text-emerald-800">✅ 永久保存該報告</td>
+                <td className="py-3 px-3 text-emerald-800">免扣星解鎖</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">直接執行 Dream Master 深度解夢</td>
-                <td className="py-3 px-3 text-amber-300 font-mono font-bold">6 星 ⭐</td>
+                <td className="py-3 px-3 text-amber-800 font-mono font-bold">6 星 ⭐</td>
                 <td className="py-3 px-3">睇 6 段心靈短片</td>
-                <td className="py-3 px-3 text-[#78e1b5]">✅ 永久保存四大維度報告</td>
-                <td className="py-3 px-3 text-[#78e1b5]">免扣星解鎖</td>
+                <td className="py-3 px-3 text-emerald-800">✅ 永久保存四大維度報告</td>
+                <td className="py-3 px-3 text-emerald-800">免扣星解鎖</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">初步分析後 ➔ 升級深度解夢</td>
-                <td className="py-3 px-3 text-amber-300 font-mono font-bold">加 3 星 ⭐</td>
+                <td className="py-3 px-3 text-amber-800 font-mono font-bold">加 3 星 ⭐</td>
                 <td className="py-3 px-3">補 3 段短片差額</td>
-                <td className="py-3 px-3 text-[#78e1b5]">✅ 完整四層報告永久保存</td>
-                <td className="py-3 px-3 text-[#78e1b5]">免扣星解鎖</td>
+                <td className="py-3 px-3 text-emerald-800">✅ 完整四層報告永久保存</td>
+                <td className="py-3 px-3 text-emerald-800">免扣星解鎖</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">CONSTELLATION™️ 夢境星圖</td>
                 <td className="py-3 px-3 text-[#aa9cff]">累積 2 個以上解鎖夢境</td>
-                <td className="py-3 px-3 text-[#8d97b5]">-</td>
-                <td className="py-3 px-3 text-[#78e1b5]">✅ 即時繪製節點連線</td>
-                <td className="py-3 px-3 text-[#78e1b5]">高清 4K 下載</td>
+                <td className="py-3 px-3 text-slate-700">-</td>
+                <td className="py-3 px-3 text-emerald-800">✅ 即時繪製節點連線</td>
+                <td className="py-3 px-3 text-emerald-800">高清 4K 下載</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-semibold text-amber-300 flex items-center gap-1.5">
+                <td className="py-3 px-3 font-semibold text-amber-800 flex items-center gap-1.5">
                   <Crown className="w-3.5 h-3.5 text-amber-400" />
                   <span>👑 潛意識天體星盤 (付費會員專區)</span>
                 </td>
-                <td className="py-3 px-3 text-[#aab3d2]">-</td>
-                <td className="py-3 px-3 text-[#aab3d2]">-</td>
-                <td className="py-3 px-3 text-[#78e1b5]">✅ 原型深度共振</td>
-                <td className="py-3 px-3 text-amber-300 font-bold">👑 付費會員獨享無限撥盤</td>
+                <td className="py-3 px-3 text-slate-800">-</td>
+                <td className="py-3 px-3 text-slate-800">-</td>
+                <td className="py-3 px-3 text-emerald-800">✅ 原型深度共振</td>
+                <td className="py-3 px-3 text-amber-800 font-bold">👑 付費會員獨享無限撥盤</td>
               </tr>
             </tbody>
           </table>
@@ -835,7 +835,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       </div>
 
       {/* 9. Bottom Navigation Callout */}
-      <div className="keep-light-text p-6 rounded-3xl bg-gradient-to-r from-purple-950/40 via-[#13112a] to-[#0c0d1c] border border-[#aa9cff]/30 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
+      <div className="keep-light-text p-6 rounded-3xl bg-gradient-to-r from-[#2a1848] via-[#13112a] to-[#0c0d1c] border border-[#aa9cff]/30 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
         <div className="space-y-1 text-center md:text-left">
           <div className="text-sm sm:text-base font-bold text-slate-900 flex items-center justify-center md:justify-start gap-2">
             <Compass className="w-4 h-4 text-amber-400" />

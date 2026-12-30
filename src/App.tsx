@@ -779,7 +779,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                   <h1 style={{ marginTop: 8 }}>
                     你好，{currentUser?.display_name || currentUser?.email?.split('@')[0] || 'Dreamer'}。
                   </h1>
-                  <p className="muted text-sm">
+                  <p className="muted text-sm text-slate-800">
                     每一個夢，都可以成為認識自己內在情緒的鏡子。我們記得你的夢，為你持續累積 Dream DNA™️ 與星圖連線。
                   </p>
                 </div>
