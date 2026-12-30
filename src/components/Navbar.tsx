@@ -131,12 +131,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* 9. 電腦版導航欄：記錄夢境｜我的夢庫｜DREAM DNA｜30晚潛意識檔案｜解夢選物店｜FAQ */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2" id="nav-links-group">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-2 flex-nowrap shrink min-w-0 overflow-x-auto" id="nav-links-group">
           {/* 1. 記錄夢境 */}
           <button
             type="button"
             onClick={() => handleNav('workspace')}
-            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
+            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               (currentView === 'app' && activeSection === 'workspace') || currentView === 'home'
                 ? 'text-[#075985] bg-sky-100/90 font-bold'
                 : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
@@ -151,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNav('history')}
-            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
+            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               currentView === 'app' && activeSection === 'history'
                 ? 'text-[#075985] bg-sky-100/90 font-bold'
                 : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
@@ -166,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNav('dna')}
-            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
+            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               currentView === 'app' && activeSection === 'dna'
                 ? 'text-[#075985] bg-sky-100/90 font-bold'
                 : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
@@ -181,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNav('mystery')}
-            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 transition-colors ${
+            className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               currentView === 'app' && activeSection === 'mystery'
                 ? 'text-[#075985] bg-sky-100/90 font-bold'
                 : 'text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80'
@@ -196,7 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNav('store')}
-            className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-[13px] font-bold cursor-pointer flex items-center gap-1.5 transition-all shadow-xs ${
+            className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-[13px] font-bold cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all shadow-xs ${
               currentView === 'store'
                 ? 'bg-sky-700 text-white shadow-sm ring-2 ring-sky-300'
                 : 'bg-sky-50 border border-sky-200 text-sky-800 hover:bg-sky-100 hover:border-sky-300'
@@ -214,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNav('faq')}
-            className="min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80 cursor-pointer flex items-center gap-1.5 transition-colors"
+            className="min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-semibold text-[#0C4A6E] hover:text-[#075985] hover:bg-sky-50/80 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
             id="nav-link-faq"
           >
             <HelpCircle className="w-4 h-4 text-sky-600" />
@@ -226,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setCurrentView('admin')}
-              className="min-h-[44px] px-2.5 py-1.5 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 hover:bg-sky-100 cursor-pointer ml-1"
+              className="min-h-[44px] px-2.5 py-1.5 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 hover:bg-sky-100 cursor-pointer ml-1 whitespace-nowrap shrink-0"
             >
               控制室
             </button>
@@ -240,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs text-sky-900 font-medium cursor-pointer transition-colors"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs text-sky-900 font-medium cursor-pointer transition-colors whitespace-nowrap shrink-0"
                 title="點擊切換使用者或登入其他帳號"
                 id="nav-user-badge-btn"
               >
@@ -259,11 +259,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="sm:hidden min-h-[44px] px-2.5 py-1.5 rounded-xl text-xs text-sky-700 bg-sky-50 border border-sky-200 hover:bg-sky-100 font-medium transition-colors cursor-pointer flex items-center gap-1"
+                className="sm:hidden min-h-[44px] px-2.5 py-1.5 rounded-xl text-xs text-sky-700 bg-sky-50 border border-sky-200 hover:bg-sky-100 font-medium transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap shrink-0"
                 title="切換使用者帳戶"
               >
                 <UserCircle className="w-4 h-4 text-sky-600" />
-                <span>切換</span>
+                <span className="whitespace-nowrap">切換</span>
               </button>
 
               <button

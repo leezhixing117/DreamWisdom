@@ -10,6 +10,19 @@ import { ConfirmDeleteUserModal } from './ConfirmDeleteUserModal';
 import { StarAdjustModal } from './StarAdjustModal';
 import { AdminAuditDashboard } from './AdminAuditDashboard';
 import { getLocalLoginRecords, getLocalAdWatchRecords, getLocalShopVisitRecords } from '../utils/auditLogger';
+import {
+  deleteAdminUser,
+  getAdminUsers,
+  isProtectedSuperAdminEmail,
+  updateAdminUserRole,
+} from '../services/dreamApi';
+
+function getAdminActionErrorMessage(err: unknown, fallback: string) {
+  if (err && typeof err === 'object' && 'message' in err && typeof (err as { message?: unknown }).message === 'string') {
+    return (err as { message: string }).message;
+  }
+  return fallback;
+}
 
 interface BookTheoryItem {
   id: string;
@@ -59,6 +72,7 @@ interface AdminConsoleProps {
   initialTherapists?: TherapistItem[];
   bannedRecords?: BannedRecord[];
   currentUserId: string;
+  currentUserEmail?: string;
   currentUserRole?: UserRole;
   onUpdateSettings: (settings: EngineSettings) => void;
   onUpdateUsers?: (users: User[]) => void;
@@ -79,6 +93,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   initialTherapists = INITIAL_THERAPISTS,
   bannedRecords = [],
   currentUserId,
+  currentUserEmail = '',
   currentUserRole = 'super_admin',
   onUpdateSettings,
   onUpdateUsers,
@@ -256,7 +271,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       return INITIAL_THEORIES;
     }
   });
-  const [users, setUsers] = useState<User[]>(initialUsers);
+  const isSuperAdmin = normalizeRole(currentUserRole) === 'super_admin';
+  const [users, setUsers] = useState<User[]>(() => (isSuperAdmin ? [] : initialUsers));
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [usersLoadError, setUsersLoadError] = useState('');
+  const realUsersLoadedRef = useRef(false);
   const [settings, setSettings] = useState<EngineSettings>(() => ({
     ...INITIAL_SETTINGS,
     ...(initialSettings || {}),
@@ -264,12 +283,52 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState('');
 
-  // Synchronize users when initialUsers changes
+  // Synchronize users when initialUsers changes. Super admins load the real
+  // member list from the Flask admin API instead of local/demo accounts.
   useEffect(() => {
+    if (isSuperAdmin || realUsersLoadedRef.current) return;
     if (initialUsers) {
       setUsers((prev) => (prev === initialUsers ? prev : initialUsers));
     }
-  }, [initialUsers]);
+  }, [initialUsers, isSuperAdmin]);
+
+  const currentEmailNorm = currentUserEmail.trim().toLowerCase();
+
+  function isCurrentAccount(user: User) {
+    return user.id === currentUserId || (!!currentEmailNorm && user.email.trim().toLowerCase() === currentEmailNorm);
+  }
+
+  async function loadRealMembers() {
+    if (!isSuperAdmin) return;
+    setUsersLoading(true);
+    setUsersLoadError('');
+    try {
+      const realUsers = (await getAdminUsers()) as User[];
+      realUsersLoadedRef.current = true;
+      setUsers(realUsers);
+      if (onUpdateUsers) onUpdateUsers(realUsers);
+      setNotice(`✓ 已從會員資料庫載入 ${realUsers.length} 名真實會員。`);
+    } catch (err) {
+      const message = getAdminActionErrorMessage(
+        err,
+        '無法載入真實會員名單。請確認已用電郵及密碼登入，並帶上有效登入憑證。'
+      );
+      realUsersLoadedRef.current = false;
+      setUsers([]);
+      setUsersLoadError(message);
+      setNotice(`⚠️ ${message}`);
+    } finally {
+      setUsersLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (activeTab === 'users' && isSuperAdmin) {
+      void loadRealMembers();
+    }
+    // Load whenever a super admin opens the member management tab.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, isSuperAdmin]);
 
   // Synchronize settings when initialSettings changes
   const isSettingsMountedRef = useRef(false);
@@ -368,8 +427,6 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   const [dialogueRows, setDialogueRows] = useState<Array<{ speaker: string; text: string }>>([
     { speaker: '外星導師', text: '' },
   ]);
-
-  const isSuperAdmin = normalizeRole(currentUserRole) === 'super_admin';
 
   // Save products
   const saveProducts = (updated: ProductItem[]) => {
@@ -660,33 +717,49 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   }
 
   // Handle Role Change (ONLY SUPER ADMIN CAN CALL THIS)
-  function handleRoleChange(userToChange: User, newRole: UserRole) {
+  async function handleRoleChange(userToChange: User, newRole: UserRole) {
     if (!isSuperAdmin) {
       alert('權限不足：只有高級管理員 (Super Admin) 可以更改會員等級。');
       return;
     }
 
-    if (userToChange.id === currentUserId && newRole !== 'super_admin') {
+    const targetEmail = userToChange.email.trim().toLowerCase();
+    const normNewRole = normalizeRole(newRole);
+
+    if (isProtectedSuperAdminEmail(targetEmail) && normNewRole !== 'super_admin') {
+      alert('⚠️ 操作無效：指定高級管理員帳號不可被降級。');
+      return;
+    }
+
+    if (normNewRole === normalizeRole(userToChange.role)) {
+      return;
+    }
+
+    if (isCurrentAccount(userToChange) && normNewRole !== 'super_admin') {
       const confirmChange = window.confirm('你正在將自己降級，確定要執行嗎？');
       if (!confirmChange) return;
     }
 
-    const normNewRole = normalizeRole(newRole);
     setBusy(userToChange.id);
-
-    const updatedUsers = users.map((u) =>
-      u.id === userToChange.id ? { ...u, role: normNewRole } : u
-    );
-
-    setUsers(updatedUsers);
-    if (onUpdateUsers) onUpdateUsers(updatedUsers);
-
-    setNotice(
-      `✓ 已成功將「${userToChange.display_name || userToChange.email}」的等級更改為：${getRoleDisplayName(
-        normNewRole
-      )}`
-    );
-    setBusy('');
+    try {
+      await updateAdminUserRole(userToChange.id, normNewRole);
+      const updatedUsers = users.map((u) =>
+        u.id === userToChange.id ? { ...u, role: normNewRole } : u
+      );
+      setUsers(updatedUsers);
+      if (onUpdateUsers) onUpdateUsers(updatedUsers);
+      setNotice(
+        `✓ 已成功將「${userToChange.display_name || userToChange.email}」的等級更改為：${getRoleDisplayName(
+          normNewRole
+        )}`
+      );
+    } catch (err) {
+      const message = getAdminActionErrorMessage(err, '更改會員等級失敗，伺服器未儲存變更。');
+      setNotice(`⚠️ ${message}`);
+      alert(`⚠️ ${message}`);
+    } finally {
+      setBusy('');
+    }
   }
 
   // Adjust Stars for a user with delta (Super admin only)
@@ -721,58 +794,70 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   }
 
   // DELETE Member (Super admin only)
-  function handleDeleteUser(userToDeleteTarget: User, alsoBan: boolean, reason: string) {
+  async function handleDeleteUser(userToDeleteTarget: User, alsoBan: boolean, reason: string) {
     if (!isSuperAdmin) {
       alert('只有高級管理員具備刪除會員之最高權限。');
       return;
     }
-    if (userToDeleteTarget.id === currentUserId) {
+    if (isCurrentAccount(userToDeleteTarget)) {
       alert('⚠️ 操作無效：高級管理員無法刪除當前登入的自己帳號！');
       return;
     }
 
     const targetEmail = userToDeleteTarget.email.trim().toLowerCase();
-
-    // 1. Remove from users list
-    const updatedUsers = users.filter((u) => u.id !== userToDeleteTarget.id);
-    setUsers(updatedUsers);
-    if (onUpdateUsers) onUpdateUsers(updatedUsers);
-
-    // 2. Track deleted user ID to prevent automatic resurrection
-    try {
-      const savedDeleted = localStorage.getItem('dreamwisdom_deleted_user_ids');
-      const list: string[] = savedDeleted ? JSON.parse(savedDeleted) : [];
-      if (!list.includes(userToDeleteTarget.id)) {
-        list.push(userToDeleteTarget.id);
-        localStorage.setItem('dreamwisdom_deleted_user_ids', JSON.stringify(list));
-      }
-    } catch {}
-
-    // 3. If also banned, add email to persistent blacklist
-    if (alsoBan) {
-      const newRecord: BannedRecord = {
-        email: targetEmail,
-        reason: reason || '高級管理員執行會員刪除並永久封鎖',
-        banned_at: new Date().toISOString(),
-        banned_by: currentUserId,
-      };
-      const updatedBanned = [
-        newRecord,
-        ...bannedRecordsState.filter((b) => b.email.toLowerCase() !== targetEmail),
-      ];
-      setBannedRecordsState(updatedBanned);
-      if (onUpdateBannedRecords) onUpdateBannedRecords(updatedBanned);
-      try {
-        localStorage.setItem('dreamwisdom_banned_records', JSON.stringify(updatedBanned));
-      } catch {}
+    if (isProtectedSuperAdminEmail(targetEmail)) {
+      alert('⚠️ 操作無效：指定高級管理員帳號不可被刪除。');
+      return;
     }
 
-    setNotice(
-      `🗑️ 已徹底刪除會員「${userToDeleteTarget.display_name || userToDeleteTarget.email}」${
-        alsoBan ? '，並已將其 Email 列入黑名單（禁止再次登記與登入）！' : '！'
-      }`
-    );
-    setUserToDelete(null);
+    setBusy(userToDeleteTarget.id);
+    try {
+      await deleteAdminUser(userToDeleteTarget.id);
+
+      const updatedUsers = users.filter((u) => u.id !== userToDeleteTarget.id);
+      setUsers(updatedUsers);
+      if (onUpdateUsers) onUpdateUsers(updatedUsers);
+
+      try {
+        const savedDeleted = localStorage.getItem('dreamwisdom_deleted_user_ids');
+        const list: string[] = savedDeleted ? JSON.parse(savedDeleted) : [];
+        if (!list.includes(userToDeleteTarget.id)) {
+          list.push(userToDeleteTarget.id);
+          localStorage.setItem('dreamwisdom_deleted_user_ids', JSON.stringify(list));
+        }
+      } catch {}
+
+      if (alsoBan) {
+        const newRecord: BannedRecord = {
+          email: targetEmail,
+          reason: reason || '高級管理員執行會員刪除並永久封鎖',
+          banned_at: new Date().toISOString(),
+          banned_by: currentUserId,
+        };
+        const updatedBanned = [
+          newRecord,
+          ...bannedRecordsState.filter((b) => b.email.toLowerCase() !== targetEmail),
+        ];
+        setBannedRecordsState(updatedBanned);
+        if (onUpdateBannedRecords) onUpdateBannedRecords(updatedBanned);
+        try {
+          localStorage.setItem('dreamwisdom_banned_records', JSON.stringify(updatedBanned));
+        } catch {}
+      }
+
+      setNotice(
+        `🗑️ 已徹底刪除會員「${userToDeleteTarget.display_name || userToDeleteTarget.email}」${
+          alsoBan ? '，並已將其 Email 列入黑名單（禁止再次登記與登入）！' : '！'
+        }`
+      );
+      setUserToDelete(null);
+    } catch (err) {
+      const message = getAdminActionErrorMessage(err, '刪除會員失敗，伺服器未刪除該帳號。');
+      setNotice(`⚠️ ${message}`);
+      alert(`⚠️ ${message}`);
+    } finally {
+      setBusy('');
+    }
   }
 
   // Toggle Ban / Unban for existing user
@@ -1028,7 +1113,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   };
 
   return (
-    <div className="space-y-6" id="admin-console-wrapper">
+    <div className="space-y-6 admin-icy-theme" id="admin-console-wrapper">
       {notice && (
         <div className="callout text-sm flex items-center justify-between" id="admin-notice-callout">
           <div className="flex items-center gap-2">
@@ -1156,6 +1241,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('users')}
+          id="admin-users-tab-btn"
           className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
             activeTab === 'users'
               ? 'bg-[#aa9cff]/20 text-white border border-[#aa9cff]/40 shadow-sm'
@@ -1163,7 +1249,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           }`}
         >
           <Users className="w-4 h-4 text-[#aa9cff]" />
-          <span>👥 會員等級管理 ({users.length})</span>
+          <span>👥 會員等級管理 ({usersLoading ? '…' : users.length})</span>
           {isSuperAdmin && (
             <span className="w-2 h-2 rounded-full bg-[#aa9cff] animate-ping" />
           )}
@@ -2687,6 +2773,24 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   </span>
                 )}
               </p>
+              {isSuperAdmin && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void loadRealMembers()}
+                    disabled={usersLoading}
+                    className="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[#cbd2ef] hover:text-white cursor-pointer disabled:opacity-50"
+                    id="admin-reload-users-btn"
+                  >
+                    {usersLoading ? '正在載入真實會員…' : '重新載入真實會員名單'}
+                  </button>
+                  {usersLoadError && (
+                    <span className="text-[11px] text-amber-300" id="admin-users-load-error">
+                      {usersLoadError}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Total Stats Counters */}
@@ -2770,11 +2874,21 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     return normalizeRole(u.role) === userRoleFilter;
                   });
 
+                  if (usersLoading) {
+                    return (
+                      <tr>
+                        <td colSpan={6} className="text-center py-8 text-[#8d97b5] text-xs">
+                          正在從會員資料庫載入真實會員名單…
+                        </td>
+                      </tr>
+                    );
+                  }
+
                   if (filteredUsers.length === 0) {
                     return (
                       <tr>
                         <td colSpan={6} className="text-center py-8 text-[#8d97b5] text-xs">
-                          查無符合條件的會員
+                          {usersLoadError || '查無符合條件的會員'}
                         </td>
                       </tr>
                     );
@@ -2785,7 +2899,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     const isBanned =
                       u.is_banned ||
                       bannedRecordsState.some((b) => b.email.toLowerCase() === u.email.toLowerCase());
-                    const isSelf = u.id === currentUserId;
+                    const isSelf = isCurrentAccount(u);
+                    const isProtectedAdmin = isProtectedSuperAdminEmail(u.email);
 
                     return (
                       <tr
@@ -2935,10 +3050,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <div className="flex items-center gap-2">
                               <select
                                 value={roleNorm}
-                                disabled={busy === u.id}
+                                disabled={busy === u.id || isProtectedAdmin}
                                 onChange={(e) => handleRoleChange(u, e.target.value as UserRole)}
-                                className="keep-light-text px-2.5 py-1 rounded-lg bg-[#0e1224] border border-white/25 text-white text-xs font-medium focus:outline-none focus:border-[#aa9cff] cursor-pointer"
+                                className="keep-light-text px-2.5 py-1 rounded-lg bg-[#0e1224] border border-white/25 text-white text-xs font-medium focus:outline-none focus:border-[#aa9cff] cursor-pointer disabled:opacity-60"
                                 id={`select-role-${u.id}`}
+                                title={isProtectedAdmin ? '指定高級管理員帳號不可被降級' : '更改會員等級'}
                               >
                                 <option value="free">🌱 一般會員 (睇片儲星)</option>
                                 <option value="paid">👑 付費會員 (直接解鎖)</option>
@@ -3019,14 +3135,20 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             {isSuperAdmin && (
                               <button
                                 type="button"
-                                disabled={isSelf}
+                                disabled={isSelf || isProtectedAdmin || busy === u.id}
                                 onClick={() => setUserToDelete(u)}
                                 className={`text-xs px-2.5 py-1 rounded-lg border transition-colors inline-flex items-center gap-1 ${
-                                  isSelf
+                                  isSelf || isProtectedAdmin
                                     ? 'opacity-30 cursor-not-allowed bg-white/5 border-white/10 text-white/40'
                                     : 'bg-red-600/15 hover:bg-red-600/30 border-red-500/40 text-red-300 hover:text-white cursor-pointer'
                                 }`}
-                                title={isSelf ? '高級管理員無法刪除當前登入的自己' : '永久刪除該會員帳號'}
+                                title={
+                                  isSelf
+                                    ? '高級管理員無法刪除當前登入的自己'
+                                    : isProtectedAdmin
+                                    ? '指定高級管理員帳號不可被刪除'
+                                    : '永久刪除該會員帳號'
+                                }
                               >
                                 <Trash2 className="w-3 h-3" />
                                 <span>DELETE 刪除</span>

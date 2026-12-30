@@ -507,9 +507,12 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
   };
 
   const handleUpdateUsers = (newUsers: User[]) => {
+    // Role changes and deletions are persisted by AdminConsole against the Flask
+    // admin API first. This handler only keeps the in-memory control-room list
+    // in sync after the server confirms the change.
     setUsers(newUsers);
     if (currentUser) {
-      const updatedSelf = newUsers.find((u) => u.id === currentUser.id);
+      const updatedSelf = newUsers.find((u) => u.id === currentUser.id || u.email === currentUser.email);
       if (updatedSelf) {
         setCurrentUser(updatedSelf);
       }
@@ -829,7 +832,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
       )}
 
       {currentView === 'admin' && isManagement && currentUser && (
-        <main className="page shell flex-1" id="admin-page-layout">
+        <main className="page shell flex-1 admin-icy-theme" id="admin-page-layout">
           <div className="layout">
             <Sidebar
               currentUser={currentUser}
@@ -861,6 +864,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                 initialAdVideos={adVideos}
                 initialTherapists={therapists}
                 currentUserId={currentUser.id}
+                currentUserEmail={currentUser.email}
                 currentUserRole={currentUser.role}
                 onUpdateSettings={handleUpdateSettings}
                 onUpdateUsers={handleUpdateUsers}

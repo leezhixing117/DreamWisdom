@@ -20,20 +20,202 @@ const SUPER_ADMIN_EMAILS = new Set([
   'leezhixing117@gmail.com',
 ]);
 
+export function isProtectedSuperAdminEmail(email) {
+  return SUPER_ADMIN_EMAILS.has(String(email || '').trim().toLowerCase());
+}
+
+function readTokenCandidate(value) {
+  const token = String(value || '').trim();
+  if (!token || token === 'verified' || token === 'null' || token === 'undefined') return '';
+  return token;
+}
+
+function readTokenFromAuthBlob(raw) {
+  if (!raw) return '';
+  try {
+    const parsed = JSON.parse(raw);
+    return readTokenCandidate(
+      parsed?.token ||
+        parsed?.access_token ||
+        parsed?.accessToken ||
+        parsed?.user?.token ||
+        parsed?.data?.token
+    );
+  } catch {
+    return '';
+  }
+}
+
+export function getStoredLoginToken() {
+  try {
+    const direct = readTokenCandidate(
+      localStorage.getItem('token') ||
+        localStorage.getItem('access_token') ||
+        localStorage.getItem('dream_token') ||
+        sessionStorage.getItem('token') ||
+        ''
+    );
+    if (direct) return direct;
+
+    const fromAuth =
+      readTokenFromAuthBlob(localStorage.getItem('dream_auth')) ||
+      readTokenFromAuthBlob(sessionStorage.getItem('dream_auth'));
+    if (fromAuth) {
+      localStorage.setItem('token', fromAuth);
+      return fromAuth;
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+function persistLoginToken(data) {
+  const token = readTokenCandidate(
+    data?.token || data?.access_token || data?.accessToken || data?.data?.token
+  );
+  if (token) {
+    localStorage.setItem('token', token);
+    try {
+      const saved = JSON.parse(localStorage.getItem('dream_auth') || 'null');
+      if (saved && typeof saved === 'object') {
+        localStorage.setItem('dream_auth', JSON.stringify({ ...saved, token }));
+      }
+    } catch {}
+  }
+  return token;
+}
+
 function getAuthHeader() {
-  const token = localStorage.getItem('token');
+  const token = getStoredLoginToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 function apiError(err, fallback) {
+  const status = err?.response?.status;
   const data = err?.response?.data;
   if (data && typeof data === 'object') {
     return {
       ...data,
+      status: status ?? data.status,
       message: data.message || data.error || fallback,
     };
   }
-  return { message: fallback };
+  return { status, message: fallback };
+}
+
+function mapAdminUser(raw) {
+  const normalized = normalizeUser(raw);
+  if (!normalized) return null;
+  const stars = Number(normalized.star_coins ?? normalized.stars ?? 0);
+  return {
+    ...normalized,
+    id: String(normalized.id || normalized._id || normalized.email || ''),
+    email: normalized.email,
+    display_name: normalized.display_name || normalized.displayName,
+    displayName: normalized.displayName || normalized.display_name,
+    role: normalized.role,
+    stars,
+    star_coins: stars,
+    starCoins: stars,
+  };
+}
+
+function requireLoginToken(fallback) {
+  const token = getStoredLoginToken();
+  if (!token) {
+    throw { status: 401, message: fallback };
+  }
+  return token;
+}
+
+async function adminApiRequest(method, flaskPath, data, fallback) {
+  const token = requireLoginToken(fallback);
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json',
+  };
+  try {
+    return await axios({
+      method,
+      url: `${API_BASE_URL}${flaskPath}`,
+      data,
+      headers,
+    });
+  } catch (err) {
+    // Local or preview origins may be blocked by Flask CORS. Retry through the
+    // same-origin Node proxy, still sending the stored login Bearer token.
+    if (!err?.response && typeof window !== 'undefined') {
+      return await axios({
+        method,
+        url: `/api${flaskPath}`,
+        data,
+        headers,
+      });
+    }
+    throw err;
+  }
+}
+
+export async function getAdminUsers() {
+  try {
+    const res = await adminApiRequest(
+      'get',
+      '/admin/users',
+      undefined,
+      '找不到登入憑證。請用電郵及密碼重新登入後再管理會員。'
+    );
+    const raw = Array.isArray(res.data)
+      ? res.data
+      : (res.data?.users || res.data?.data || []);
+    return raw.map(mapAdminUser).filter(Boolean);
+  } catch (err) {
+    const parsed = apiError(err, '讀取真實會員名單失敗');
+    if (parsed.status === 401) {
+      parsed.message = parsed.message || '登入憑證無效或已失效，請用電郵及密碼重新登入後再管理會員。';
+    } else if (parsed.status === 403) {
+      parsed.message = parsed.message || '只有高級管理員可以讀取真實會員名單。';
+    } else if (parsed.status === 404) {
+      parsed.message = parsed.message || '未能載入真實會員名單。';
+    }
+    throw parsed;
+  }
+}
+
+export async function updateAdminUserRole(userId, role) {
+  const path = `/admin/users/${encodeURIComponent(userId)}/role`;
+  const payload = { role };
+  const fallback = '找不到登入憑證。請用電郵及密碼重新登入後再更改會員等級。';
+
+  try {
+    const res = await adminApiRequest('patch', path, payload, fallback);
+    return res.data;
+  } catch (err) {
+    const status = err?.response?.status || err?.status;
+    if (status === 404 || status === 405) {
+      try {
+        const res = await adminApiRequest('put', path, payload, fallback);
+        return res.data;
+      } catch (putErr) {
+        throw apiError(putErr, '更改會員等級失敗，伺服器未儲存變更。');
+      }
+    }
+    throw apiError(err, '更改會員等級失敗，伺服器未儲存變更。');
+  }
+}
+
+export async function deleteAdminUser(userId) {
+  try {
+    const res = await adminApiRequest(
+      'delete',
+      `/admin/users/${encodeURIComponent(userId)}`,
+      undefined,
+      '找不到登入憑證。請用電郵及密碼重新登入後再刪除會員。'
+    );
+    return res.data;
+  } catch (err) {
+    throw apiError(err, '刪除會員失敗，伺服器未刪除該帳號。');
+  }
 }
 
 export function extractAnalysisText(data) {
@@ -225,9 +407,7 @@ export async function verifyRegister(payload) {
   try {
     const res = await axios.post(`${API_BASE_URL}/verify-register`, payload);
     const data = res.data || {};
-    if (data.token) {
-      localStorage.setItem('token', data.token);
-    }
+    persistLoginToken(data);
     if (data.user) {
       data.user = normalizeUser(data.user, payload);
     }
@@ -241,11 +421,9 @@ export async function loginUser(payload) {
   try {
     const res = await axios.post(`${API_BASE_URL}/login`, payload);
     const data = res.data || {};
-    if (data.token) {
-      localStorage.setItem('token', data.token);
-    }
+    persistLoginToken(data);
     let user = data.user ? normalizeUser(data.user, data) : null;
-    if (!user && data.token) {
+    if (!user && getStoredLoginToken()) {
       try {
         const me = await getMe();
         user = me.user;

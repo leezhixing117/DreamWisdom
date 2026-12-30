@@ -6,7 +6,7 @@ interface ConfirmDeleteUserModalProps {
   isOpen: boolean;
   onClose: () => void;
   user: User | null;
-  onConfirm: (user: User, alsoBan: boolean, reason: string) => void;
+  onConfirm: (user: User, alsoBan: boolean, reason: string) => void | Promise<void>;
 }
 
 export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
