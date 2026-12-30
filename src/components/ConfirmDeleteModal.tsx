@@ -26,7 +26,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
       }}
     >
       <div
-        className="w-full max-w-md bg-[#0f1422] border-2 border-red-500/50 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
+        className="shop-dark-panel w-full max-w-md bg-[#0f1422] border-2 border-red-500/50 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
         id="confirm-delete-modal-dialog"
       >
         <div className="flex items-start justify-between gap-3">

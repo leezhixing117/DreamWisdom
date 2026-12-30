@@ -1039,3 +1039,24 @@ button, input, textarea, select {
     transform: translate(-25px, 20px) scale(0.96);
   }
 }
+
+/* Dark shop dialogs sit on a light page theme. Keep headings and body copy light
+   so global h1/h2/p colors do not collapse contrast inside these panels. */
+.shop-dark-panel {
+  color: #F8FAFC;
+}
+.shop-dark-panel h1,
+.shop-dark-panel h2,
+.shop-dark-panel h3,
+.shop-dark-panel h4 {
+  color: #F8FAFC;
+}
+.shop-dark-panel p,
+.shop-dark-panel label {
+  color: #E2E8F0;
+}
+.shop-dark-panel .badge {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #A7F3D0;
+}

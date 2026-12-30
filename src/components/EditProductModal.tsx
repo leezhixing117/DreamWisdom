@@ -102,7 +102,7 @@ export const EditProductModal: React.FC<EditProductModalProps> = ({
   if (!hasEditPermission) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div className="w-full max-w-md bg-[#0f1422] border border-red-500/40 rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl relative text-center">
+        <div className="shop-dark-panel w-full max-w-md bg-[#0f1422] border border-red-500/40 rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl relative text-center">
           <div className="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/30 flex items-center justify-center mx-auto text-red-400">
             <AlertTriangle className="w-6 h-6" />
           </div>
@@ -181,7 +181,7 @@ export const EditProductModal: React.FC<EditProductModalProps> = ({
       id="edit-product-modal-backdrop"
     >
       <div
-        className="w-full max-w-3xl bg-[#0f1422] border border-white/20 rounded-3xl p-6 sm:p-8 space-y-6 my-8 shadow-2xl relative"
+        className="shop-dark-panel w-full max-w-3xl bg-[#0f1422] border border-white/20 rounded-3xl p-6 sm:p-8 space-y-6 my-8 shadow-2xl relative"
         id="edit-product-modal-dialog"
       >
         {/* Header */}
