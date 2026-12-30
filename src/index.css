@@ -644,8 +644,20 @@ textarea::placeholder {
 
 .layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px;
+}
+
+#app-page-layout,
+#app-workspace-content,
+#dream-dna-card {
+  max-width: 100%;
+  min-width: 0;
+}
+
+#dream-dna-card svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .sidebar {
