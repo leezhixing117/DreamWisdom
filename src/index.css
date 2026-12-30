@@ -1112,9 +1112,15 @@ textarea::placeholder {
 .text-slate-500,
 .text-slate-600,
 .text-gray-400,
-.text-gray-500 {
+.text-gray-500,
+.text-blue-400,
+.text-purple-400,
+.text-red-400 {
   color: #1E293B !important;
 }
+.text-blue-400 { color: #1E3A8A !important; }
+.text-purple-400 { color: #6B21A8 !important; }
+.text-red-400 { color: #9F1239 !important; }
 .keep-light-text .text-slate-400,
 .keep-light-text .text-slate-500,
 .keep-light-text .text-slate-600,
@@ -1123,6 +1129,12 @@ textarea::placeholder {
 .shop-dark-panel .text-slate-600 {
   color: #E2E8F0 !important;
 }
+.keep-light-text .text-blue-400,
+.shop-dark-panel .text-blue-400 { color: #93C5FD !important; }
+.keep-light-text .text-purple-400,
+.shop-dark-panel .text-purple-400 { color: #D8B4FE !important; }
+.keep-light-text .text-red-400,
+.shop-dark-panel .text-red-400 { color: #FDA4AF !important; }
 .text-\[\#78e1b5\] { color: #065f46 !important; }
 .text-\[\#71d9ff\] { color: #075985 !important; }
 .text-\[\#aa9cff\] { color: #5b21b6 !important; }

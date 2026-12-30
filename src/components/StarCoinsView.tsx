@@ -593,7 +593,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 無論是初步分析還是 Dream Master 深度解夢，均享有全免睇片、免扣星星幣直通四大維度解密。
               </p>
             </div>
-            <div className="pt-3 mt-3 border-t border-white/5 text-[11px] font-bold text-blue-400">
+            <div className="pt-3 mt-3 border-t border-slate-200 text-[11px] font-bold text-blue-800">
               ✓ 無限次深度解讀
             </div>
           </div>
@@ -627,7 +627,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 無上限儲存一生夢境記錄，支援自訂標籤與一鍵匯出排版精美之 PDF 文件隨身珍藏。
               </p>
             </div>
-            <div className="pt-3 mt-3 border-t border-white/5 text-[11px] font-bold text-purple-400">
+            <div className="pt-3 mt-3 border-t border-slate-200 text-[11px] font-bold text-purple-800">
               ✓ 終身數位檔案
             </div>
           </div>

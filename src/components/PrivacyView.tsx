@@ -255,7 +255,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
                 <span>在「我的夢境日記」裡，每一條夢境紀錄卡片右上角均有獨立刪除按鈕，隨時單條永久抹除。</span>
               </div>
               <div className="flex items-start gap-1.5">
-                <span className="text-red-400 font-bold shrink-0">💥 一鍵刪除帳號：</span>
+                <span className="text-rose-800 font-bold shrink-0">💥 一鍵刪除帳號：</span>
                 <span>在本頁下方點擊「一鍵註銷帳戶並清空所有資料」，帳號、所有夢境日記、星幣餘額立即永久擦除。</span>
               </div>
             </div>
