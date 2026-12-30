@@ -20,20 +20,128 @@ const SUPER_ADMIN_EMAILS = new Set([
   'leezhixing117@gmail.com',
 ]);
 
+export function isProtectedSuperAdminEmail(email) {
+  return SUPER_ADMIN_EMAILS.has(String(email || '').trim().toLowerCase());
+}
+
+export function getStoredLoginToken() {
+  try {
+    return localStorage.getItem('token') || '';
+  } catch {
+    return '';
+  }
+}
+
 function getAuthHeader() {
-  const token = localStorage.getItem('token');
+  const token = getStoredLoginToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 function apiError(err, fallback) {
+  const status = err?.response?.status;
   const data = err?.response?.data;
   if (data && typeof data === 'object') {
     return {
       ...data,
+      status: status ?? data.status,
       message: data.message || data.error || fallback,
     };
   }
-  return { message: fallback };
+  return { status, message: fallback };
+}
+
+function mapAdminUser(raw) {
+  const normalized = normalizeUser(raw);
+  if (!normalized) return null;
+  const stars = Number(normalized.star_coins ?? normalized.stars ?? 0);
+  return {
+    ...normalized,
+    id: String(normalized.id || normalized._id || normalized.email || ''),
+    email: normalized.email,
+    display_name: normalized.display_name || normalized.displayName,
+    displayName: normalized.displayName || normalized.display_name,
+    role: normalized.role,
+    stars,
+    star_coins: stars,
+    starCoins: stars,
+  };
+}
+
+function requireLoginToken(fallback) {
+  const token = getStoredLoginToken();
+  if (!token) {
+    throw { status: 401, message: fallback };
+  }
+  return token;
+}
+
+export async function getAdminUsers() {
+  const token = requireLoginToken('尚未登入或登入憑證已失效，請重新登入後再管理會員。');
+  try {
+    const res = await axios.get(`${API_BASE_URL}/admin/users`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const raw = Array.isArray(res.data)
+      ? res.data
+      : (res.data?.users || res.data?.data || []);
+    return raw.map(mapAdminUser).filter(Boolean);
+  } catch (err) {
+    const parsed = apiError(err, '讀取真實會員名單失敗');
+    if (parsed.status === 404) {
+      parsed.message = '會員管理 API 尚未部署或路徑不存在，未能載入真實會員名單。';
+    } else if (parsed.status === 401 || parsed.status === 403) {
+      parsed.message = parsed.message || '只有高級管理員可以讀取真實會員名單。';
+    }
+    throw parsed;
+  }
+}
+
+export async function updateAdminUserRole(userId, role) {
+  const token = requireLoginToken('尚未登入或登入憑證已失效，請重新登入後再更改會員等級。');
+  const url = `${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}/role`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json',
+  };
+  const payload = { role };
+
+  const send = (method) => axios({ method, url, data: payload, headers });
+
+  try {
+    const res = await send('patch');
+    return res.data;
+  } catch (err) {
+    const status = err?.response?.status;
+    if (status === 404 || status === 405) {
+      try {
+        const res = await send('put');
+        return res.data;
+      } catch (putErr) {
+        const parsed = apiError(putErr, '更改會員等級失敗，伺服器未儲存變更。');
+        if (parsed.status === 404 && (!putErr?.response?.data || typeof putErr.response.data !== 'object')) {
+          parsed.message = '會員等級 API 尚未部署，變更未儲存。';
+        }
+        throw parsed;
+      }
+    }
+    throw apiError(err, '更改會員等級失敗，伺服器未儲存變更。');
+  }
+}
+
+export async function deleteAdminUser(userId) {
+  const token = requireLoginToken('尚未登入或登入憑證已失效，請重新登入後再刪除會員。');
+  try {
+    const res = await axios.delete(`${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return res.data;
+  } catch (err) {
+    const parsed = apiError(err, '刪除會員失敗，伺服器未刪除該帳號。');
+    if (parsed.status === 404 && (!err?.response?.data || typeof err.response.data !== 'object')) {
+      parsed.message = '刪除會員 API 尚未部署，帳號未被刪除。';
+    }
+    throw parsed;
+  }
 }
 
 export function extractAnalysisText(data) {

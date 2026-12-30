@@ -1301,3 +1301,243 @@ textarea::placeholder {
 .dream-send-btn:hover {
   filter: brightness(0.97);
 }
+
+/* ============================================================ */
+/* 控制室：改為與全站一致的淺冰蓝底 + 深藍可讀文字 */
+/* ============================================================ */
+
+.admin-icy-theme,
+#admin-page-layout {
+  color: var(--text-body);
+}
+
+#admin-page-layout .content h1,
+#admin-console-wrapper h1,
+#admin-console-wrapper h2,
+#admin-console-wrapper h3,
+#admin-console-wrapper h4 {
+  color: var(--text-heading);
+}
+
+#admin-page-layout .keep-light-text,
+#admin-page-layout .shop-dark-panel,
+#admin-console-wrapper .keep-light-text,
+#admin-console-wrapper .shop-dark-panel {
+  color: var(--text-body) !important;
+}
+
+#admin-page-layout .keep-light-text .text-slate-900,
+#admin-page-layout .keep-light-text.text-slate-900,
+#admin-page-layout .shop-dark-panel .text-slate-900,
+#admin-page-layout .shop-dark-panel.text-slate-900,
+#admin-page-layout .keep-light-text h1,
+#admin-page-layout .keep-light-text h2,
+#admin-page-layout .keep-light-text h3,
+#admin-page-layout .keep-light-text h4,
+#admin-page-layout .keep-light-text p,
+#admin-page-layout .keep-light-text label,
+#admin-page-layout .shop-dark-panel h1,
+#admin-page-layout .shop-dark-panel h2,
+#admin-page-layout .shop-dark-panel h3,
+#admin-page-layout .shop-dark-panel h4,
+#admin-page-layout .shop-dark-panel p,
+#admin-page-layout .shop-dark-panel label {
+  color: var(--text-heading) !important;
+}
+
+#admin-page-layout .keep-light-text .text-\[\#cbd2ef\],
+#admin-page-layout .keep-light-text .text-\[\#aab3d2\],
+#admin-page-layout .keep-light-text .text-\[\#8d97b5\],
+#admin-page-layout .keep-light-text .text-\[\#d8ddf0\],
+#admin-page-layout .keep-light-text .text-\[\#c3b9ff\],
+#admin-page-layout .keep-light-text .text-\[\#8e98b7\],
+#admin-page-layout .shop-dark-panel .text-\[\#cbd2ef\],
+#admin-page-layout .shop-dark-panel .text-\[\#aab3d2\],
+#admin-page-layout .shop-dark-panel .text-\[\#8d97b5\],
+#admin-page-layout .text-\[\#cbd2ef\],
+#admin-page-layout .text-\[\#aab3d2\],
+#admin-page-layout .text-\[\#8d97b5\] {
+  color: #1E4A6D !important;
+}
+
+#admin-page-layout .keep-light-text .text-white\/40,
+#admin-page-layout .keep-light-text .text-white\/50,
+#admin-page-layout .keep-light-text .text-white\/60,
+#admin-page-layout .keep-light-text .text-white\/65,
+#admin-page-layout .keep-light-text .text-white\/70,
+#admin-page-layout .keep-light-text .text-white\/80,
+#admin-page-layout .keep-light-text .text-white\/90,
+#admin-page-layout .text-white\/40,
+#admin-page-layout .text-white\/50,
+#admin-page-layout .text-white\/60,
+#admin-page-layout .text-white\/70,
+#admin-page-layout .text-white\/80,
+#admin-page-layout .text-white\/90,
+#admin-page-layout .text-white {
+  color: #12344D !important;
+}
+
+#admin-page-layout .text-purple-200,
+#admin-page-layout .text-purple-300,
+#admin-page-layout .keep-light-text .text-purple-300 {
+  color: #5b21b6 !important;
+}
+
+#admin-page-layout .text-amber-200,
+#admin-page-layout .text-amber-300,
+#admin-page-layout .keep-light-text .text-amber-300 {
+  color: #92400e !important;
+}
+
+#admin-page-layout .text-emerald-200,
+#admin-page-layout .text-emerald-300,
+#admin-page-layout .keep-light-text .text-emerald-300,
+#admin-page-layout .text-\[\#78e1b5\],
+#admin-page-layout .keep-light-text .text-\[\#78e1b5\] {
+  color: #065f46 !important;
+}
+
+#admin-page-layout .text-\[\#71d9ff\],
+#admin-page-layout .keep-light-text .text-\[\#71d9ff\] {
+  color: #075985 !important;
+}
+
+#admin-page-layout .text-\[\#aa9cff\],
+#admin-page-layout .keep-light-text .text-\[\#aa9cff\] {
+  color: #5b21b6 !important;
+}
+
+#admin-page-layout .text-\[\#c3b9ff\] {
+  color: #5b21b6 !important;
+}
+
+#admin-page-layout .text-red-300,
+#admin-page-layout .text-red-400,
+#admin-page-layout .text-rose-300 {
+  color: #9f1239 !important;
+}
+
+#admin-page-layout .hover\:text-white:hover {
+  color: #075985 !important;
+}
+
+#admin-page-layout .bg-black\/20,
+#admin-page-layout .bg-black\/25,
+#admin-page-layout .bg-black\/30,
+#admin-page-layout .bg-black\/40,
+#admin-page-layout .bg-black\/50,
+#admin-page-layout .bg-black\/85,
+#admin-page-layout .bg-\[\#0e1224\],
+#admin-page-layout .bg-\[\#090d1a\],
+#admin-page-layout .bg-\[\#0f1422\],
+#admin-page-layout .bg-slate-900,
+#admin-page-layout .bg-slate-950 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  background-image: none !important;
+}
+
+#admin-page-layout .from-purple-950\/40,
+#admin-page-layout .via-\[\#180f2e\]\/50,
+#admin-page-layout .to-indigo-950\/30,
+#admin-page-layout .bg-purple-950\/40,
+#admin-page-layout .bg-red-950\/15,
+#admin-page-layout .bg-red-950\/25 {
+  background-color: #F4FBFF !important;
+  background-image: none !important;
+}
+
+#admin-page-layout .bg-white\/5,
+#admin-page-layout .bg-white\/10,
+#admin-page-layout .bg-white\/\[0\.02\] {
+  background-color: #F0F9FF !important;
+}
+
+#admin-page-layout .border-white\/5,
+#admin-page-layout .border-white\/10,
+#admin-page-layout .border-white\/15,
+#admin-page-layout .border-white\/20,
+#admin-page-layout .border-white\/25,
+#admin-page-layout .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #B9DFF5 !important;
+}
+
+#admin-page-layout input,
+#admin-page-layout select,
+#admin-page-layout textarea {
+  background-color: #FFFFFF !important;
+  color: #0B3A5B !important;
+  border-color: #7DD3FC !important;
+}
+
+#admin-page-layout input::placeholder,
+#admin-page-layout textarea::placeholder,
+#admin-page-layout .placeholder\:text-white\/30::placeholder {
+  color: #4A6B94 !important;
+  opacity: 1;
+}
+
+#admin-page-layout option {
+  background: #FFFFFF;
+  color: #0B3A5B;
+}
+
+#admin-page-layout table,
+#admin-page-layout .table {
+  color: #12344D;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+#admin-page-layout th {
+  color: #0C4A6E !important;
+  background: #E0F2FE !important;
+}
+
+#admin-page-layout td {
+  color: #12344D;
+}
+
+#admin-page-layout .card {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(125, 211, 252, 0.85);
+  color: var(--text-body);
+}
+
+#admin-console-wrapper > .flex.flex-wrap.gap-2.border-b {
+  border-color: #B9DFF5 !important;
+}
+
+#admin-page-layout button.bg-white\/5,
+#admin-page-layout button[class*="bg-white/5"] {
+  background: #FFFFFF !important;
+  color: #0C4A6E !important;
+  border: 1px solid #B9DFF5 !important;
+}
+
+#admin-page-layout .btn,
+#admin-page-layout .bg-red-600,
+#admin-page-layout button.bg-red-600,
+#admin-page-layout .bg-red-600.text-white,
+#admin-page-layout button.bg-\[\#78e1b5\] {
+  color: #FFFFFF !important;
+}
+
+#admin-page-layout button.bg-\[\#78e1b5\] {
+  color: #064E3B !important;
+}
+
+#admin-page-layout .bg-red-600 .text-white,
+#admin-page-layout .btn .text-white,
+#admin-page-layout .bg-red-600,
+#admin-page-layout button.bg-red-600 span {
+  color: #FFFFFF !important;
+}
+
+#admin-page-layout .fixed.inset-0.bg-black\/85 {
+  background-color: rgba(8, 47, 73, 0.45) !important;
+}
+
+#admin-page-layout .callout {
+  background: #F0F9FF;
+  border: 1px solid #7DD3FC;
+  color: #0B3A5B;
+}
