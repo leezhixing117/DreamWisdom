@@ -1081,9 +1081,13 @@ textarea::placeholder {
 .text-\[\#aa9cff\] { color: #5b21b6 !important; }
 .text-\[\#ffd27a\] { color: #92400e !important; }
 .text-amber-200,
+.text-amber-200\/80,
+.text-amber-200\/90,
 .text-amber-300 { color: #92400e !important; }
 .text-emerald-300 { color: #065f46 !important; }
 .text-purple-300 { color: #6b21a8 !important; }
+.text-rose-300,
+.text-\[\#ff8b9d\] { color: #9f1239 !important; }
 .text-white\/40,
 .text-white\/50,
 .text-white\/60,
@@ -1120,7 +1124,15 @@ textarea::placeholder {
 .shop-dark-panel .text-amber-200,
 .keep-light-text .text-amber-200,
 .shop-dark-panel .text-amber-300,
-.keep-light-text .text-amber-300 { color: #fcd34d !important; }
+.keep-light-text .text-amber-300,
+.shop-dark-panel .text-amber-200\/80,
+.keep-light-text .text-amber-200\/80,
+.shop-dark-panel .text-amber-200\/90,
+.keep-light-text .text-amber-200\/90,
+.shop-dark-panel .text-rose-300,
+.keep-light-text .text-rose-300,
+.shop-dark-panel .text-\[\#ff8b9d\],
+.keep-light-text .text-\[\#ff8b9d\] { color: #fecdd3 !important; }
 .shop-dark-panel .text-white\/40,
 .shop-dark-panel .text-white\/50,
 .shop-dark-panel .text-white\/60,

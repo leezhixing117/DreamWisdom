@@ -108,7 +108,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
 
   return (
     <div
-      className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm relative overflow-hidden space-y-6 text-slate-800"
+      className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm relative overflow-x-hidden space-y-6 text-slate-800 break-words"
       id="dream-dna-card"
     >
       {/* 裝飾性淡藍光暈 */}

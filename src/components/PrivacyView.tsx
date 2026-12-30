@@ -135,8 +135,8 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
           {/* Boundary Item 1: 不是醫療 */}
-          <div className="keep-light-text p-3.5 rounded-2xl bg-black/40 border border-amber-400/30 space-y-1.5">
-            <div className="text-red-400 font-bold text-xs flex items-center gap-1.5">
+          <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
+            <div className="text-rose-800 font-bold text-xs flex items-center gap-1.5">
               <span>❌ 不是心理治療／精神科服務</span>
             </div>
             <p className="text-[11px] text-[#cbd2ef] leading-relaxed">
@@ -145,8 +145,8 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           </div>
 
           {/* Boundary Item 2: 不做吉凶預測 */}
-          <div className="keep-light-text p-3.5 rounded-2xl bg-black/40 border border-amber-400/30 space-y-1.5">
-            <div className="text-amber-300 font-bold text-xs flex items-center gap-1.5">
+          <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <div className="text-amber-900 font-bold text-xs flex items-center gap-1.5">
               <span>❌ 不做吉凶預測與玄學卜卦</span>
             </div>
             <p className="text-[11px] text-[#cbd2ef] leading-relaxed">

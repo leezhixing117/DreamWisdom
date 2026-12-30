@@ -1089,7 +1089,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                 disabled={isSubmitting || charCount < 30}
                 className={`py-3 px-6 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm ${
                   isSubmitting || charCount < 30
-                    ? 'bg-slate-200 text-slate-600 cursor-not-allowed'
+                    ? 'bg-slate-200 text-slate-800 cursor-not-allowed'
                     : 'bg-blue-700 hover:bg-blue-800 text-white active:scale-98'
                 }`}
                 id="workspace-analyze-btn"

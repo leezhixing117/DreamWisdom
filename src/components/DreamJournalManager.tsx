@@ -191,7 +191,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
   return (
     <div className="space-y-6" id="dream-journal-manager">
       {/* Morning Reminder Notification Bar */}
-      <div className="p-4 rounded-2xl bg-gradient-to-r from-[#ffd27a]/15 via-[#aa9cff]/15 to-[#12162a] border border-[#ffd27a]/30 flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-violet-50 to-slate-100 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#ffd27a]/20 border border-[#ffd27a]/40 flex items-center justify-center shrink-0">
             {reminderEnabled ? (

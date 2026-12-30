@@ -321,7 +321,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
       symbol: '被追逐黑影',
       trajectory: '狂奔逃離 (驚慌) → 躲入老宅 (喘息) → 直面陰影 (整合)',
       keyword: '追',
-      color: 'border-rose-500/40 bg-rose-500/10 text-rose-300',
+      color: 'border-rose-300 bg-rose-50 text-rose-900',
     },
   ];
 
@@ -510,7 +510,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
       {/* Interactive Cosmos Canvas and Evolution Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 relative z-10">
         {/* SVG Constellation Map (8 Cols) */}
-        <div className="keep-light-text lg:col-span-8 bg-black/50 border border-white/10 rounded-2xl p-4 sm:p-5 relative min-h-[460px] flex flex-col justify-between overflow-hidden shadow-inner">
+        <div className="keep-light-text lg:col-span-8 bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-5 relative min-h-[460px] flex flex-col justify-between overflow-hidden shadow-inner">
           {/* Link Type Legend */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#8d97b5] border-b border-white/10 pb-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -681,7 +681,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
                       x={cx}
                       y={cy + baseRadius + 15}
                       textAnchor="middle"
-                      fill={isSelected ? '#ffffff' : '#e2e8f0'}
+                      fill={isSelected ? '#ffffff' : '#f8fafc'}
                       fontSize="12"
                       fontWeight={isSelected ? 'bold' : '600'}
                       className="select-none pointer-events-none"
@@ -694,7 +694,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
                       x={cx}
                       y={cy + baseRadius + 28}
                       textAnchor="middle"
-                      fill={isSelected ? '#71d9ff' : '#94a3b8'}
+                      fill={isSelected ? '#bae6fd' : '#e2e8f0'}
                       fontSize="10"
                       className="select-none pointer-events-none"
                     >

@@ -578,7 +578,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   onClick={handleStartAnalysis}
                   className={`min-h-[46px] w-full sm:w-auto px-7 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm ${
                     isTooShort
-                      ? 'bg-slate-200 hover:bg-rose-50 text-slate-400 hover:text-rose-700 border border-slate-200 hover:border-rose-300'
+                      ? 'bg-slate-200 hover:bg-rose-50 text-slate-700 hover:text-rose-800 border border-slate-300 hover:border-rose-300'
                       : 'bg-sky-600 hover:bg-sky-700 active:scale-98 text-white ring-2 ring-sky-200'
                   }`}
                   id="hero-cta-record-btn"
