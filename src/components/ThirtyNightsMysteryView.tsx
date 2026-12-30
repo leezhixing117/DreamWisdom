@@ -90,7 +90,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
               <Key className="w-3 h-3 text-[#ffd27a]" />
               30 NIGHTS DREAM MYSTERY™️ 盲盒旅程
             </span>
-            <span className="text-xs text-[#78e1b5] font-semibold bg-[#78e1b5]/10 px-2.5 py-0.5 rounded-full border border-[#78e1b5]/20 flex items-center gap-1">
+            <span className="text-xs text-emerald-800 font-semibold bg-[#78e1b5]/10 px-2.5 py-0.5 rounded-full border border-[#78e1b5]/20 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               中斷不重置 · 累計有效
             </span>
@@ -98,10 +98,10 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">
             30 日夢境盲盒探索
           </h2>
-          <p className="text-xs text-amber-300 font-medium mt-1">
+          <p className="text-xs text-amber-800 font-medium mt-1">
             👉簡單講：連續記錄 30 晚夢境，好似偵探破案咁，逐晚解鎖潛意識畀你嘅線索拼圖。
           </p>
-          <p className="text-xs sm:text-sm text-[#aab3d2] mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-800 mt-1 max-w-2xl leading-relaxed">
             一個夢，看見一個訊息；累積 30 個夢，看見你的完整模式。
             毋須連續記夢，中斷永不歸零。每滿 7 天即解鎖階段回饋，累積滿 30 夜自動揭開終極全息盲盒！
           </p>
@@ -113,7 +113,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
             onClick={handleShareMystery}
             className="btn2 text-xs flex items-center gap-1.5 px-3.5 py-2"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-[#78e1b5]" /> : <Share2 className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-800" /> : <Share2 className="w-3.5 h-3.5" />}
             <span>{copied ? '已複製進度' : '分享盲盒進度'}</span>
           </button>
           {onRecordNewNight && (
@@ -136,9 +136,9 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
             <span className="text-slate-900 font-bold text-sm">
               已累計記錄 <span className="text-[#ffd27a] font-mono text-base">{completedCount}</span> / 30 晚
             </span>
-            <span className="text-[#8d97b5] font-normal">（進度：{percentage}%）</span>
+            <span className="text-slate-700 font-normal">（進度：{percentage}%）</span>
           </div>
-          <span className="font-mono text-[#78e1b5] bg-[#78e1b5]/10 px-2.5 py-1 rounded-lg border border-[#78e1b5]/20">
+          <span className="font-mono text-emerald-800 bg-[#78e1b5]/10 px-2.5 py-1 rounded-lg border border-[#78e1b5]/20">
             ✨ 還差 {Math.max(0, 14 - completedCount)} 晚解鎖【第 14 天 重複模式解密】
           </span>
         </div>
@@ -172,16 +172,16 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                 <div className="flex items-center justify-between text-[11px] mb-1">
                   <span className="font-bold text-slate-900">Day {m.day}</span>
                   {isReached ? (
-                    <span className="text-[#78e1b5] font-mono text-[10px] flex items-center gap-0.5">
+                    <span className="text-emerald-800 font-mono text-[10px] flex items-center gap-0.5">
                       <Check className="w-3 h-3" /> 已解鎖
                     </span>
                   ) : (
-                    <span className="text-[#8d97b5] text-[10px] flex items-center gap-0.5">
+                    <span className="text-slate-700 text-[10px] flex items-center gap-0.5">
                       <Lock className="w-3 h-3" /> 鎖定中
                     </span>
                   )}
                 </div>
-                <div className="text-[11px] text-[#d8ddf0] truncate font-medium">
+                <div className="text-[11px] text-slate-800 truncate font-medium">
                   {m.title.split('·')[1]}
                 </div>
               </button>
@@ -283,7 +283,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
         {/* Left 7 Cols: Unlocked & Locked Clues list */}
         <div className="lg:col-span-7 space-y-3">
-          <div className="text-xs text-[#8d97b5] uppercase tracking-wider font-semibold flex items-center justify-between">
+          <div className="text-xs text-slate-700 uppercase tracking-wider font-semibold flex items-center justify-between">
             <span>每晚解密線索匣 (Clues Collector)</span>
             <span>已收錄 {journey.clues.length} 塊拼圖</span>
           </div>
@@ -309,9 +309,9 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                       {clue.date}
                     </span>
                     {clue.unlocked ? (
-                      <Unlock className="w-3.5 h-3.5 text-[#78e1b5]" />
+                      <Unlock className="w-3.5 h-3.5 text-emerald-800" />
                     ) : (
-                      <Lock className="w-3.5 h-3.5 text-[#8d97b5]" />
+                      <Lock className="w-3.5 h-3.5 text-slate-700" />
                     )}
                   </div>
 
@@ -319,7 +319,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                     {clue.clueTitle}
                   </b>
 
-                  <p className="text-[11px] text-[#aab3d2] line-clamp-2 mt-1">
+                  <p className="text-[11px] text-slate-800 line-clamp-2 mt-1">
                     {clue.clueText}
                   </p>
                 </button>
@@ -367,20 +367,20 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
           {selectedClue && (
             <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] text-[#8d97b5] uppercase">線索細節</span>
+                <span className="text-[10px] text-slate-700 uppercase">線索細節</span>
                 <span className="text-xs text-[#ffd27a] font-mono">{selectedClue.date}</span>
               </div>
               <h4 className="text-sm font-bold text-slate-900 mb-1">{selectedClue.clueTitle}</h4>
-              <p className="text-xs text-[#aab3d2] leading-relaxed mb-3">
+              <p className="text-xs text-slate-800 leading-relaxed mb-3">
                 {selectedClue.clueText}
               </p>
               {selectedClue.unlocked ? (
-                <div className="text-[11px] text-[#78e1b5] flex items-center gap-1">
+                <div className="text-[11px] text-emerald-800 flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   此線索已永久收錄於你的夢境基因庫中。
                 </div>
               ) : (
-                <div className="text-[11px] text-[#8d97b5] flex items-center gap-1">
+                <div className="text-[11px] text-slate-700 flex items-center gap-1">
                   <Lock className="w-3 h-3" />
                   累積記錄達標當晚即可解鎖破譯。
                 </div>
@@ -402,23 +402,23 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
               <button
                 type="button"
                 onClick={() => setShowHolographicModal(false)}
-                className="text-[#aab3d2] hover:text-white p-1 rounded-lg"
+                className="text-slate-800 hover:text-slate-950 p-1 rounded-lg"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3 text-xs text-[#d8ddf0]">
+            <div className="space-y-3 text-xs text-slate-800">
               <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
                 <b className="text-slate-900 text-sm">📜 潛意識全息人格報告樣章：</b>
-                <p className="text-[#aab3d2] italic">
+                <p className="text-slate-800 italic">
                   「個案具備高度理智化防禦特徵，影子（Shadow）常具象化為疾馳的黑影或未作答的試卷；而阿尼瑪（Anima）則透過平靜海面上遠方的光芒顯現，代表自我整合的終極召喚。」
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
                 <b className="text-slate-900 text-sm">🌌 專屬夢境星圖海報樣式：</b>
-                <p className="text-[#aab3d2]">
+                <p className="text-slate-800">
                   以深邃宇宙藍為主調，標註 30 顆星辰的共振軌道與 4 次水意象角色躍遷曲線，支持超高解析度向量印製。
                 </p>
               </div>

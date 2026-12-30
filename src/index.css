@@ -507,7 +507,7 @@ button, input, textarea, select {
 
 input::placeholder,
 textarea::placeholder {
-  color: #475569;
+  color: #334155;
   opacity: 1;
 }
 
@@ -625,7 +625,7 @@ textarea::placeholder {
 }
 
 .card p {
-  color: #334155;
+  color: #1E293B;
   margin: 0;
   line-height: 1.6;
 }
@@ -712,6 +712,11 @@ textarea::placeholder {
   }
 }
 
+.sideitem .text-slate-700,
+.sideitem .text-slate-800 {
+  color: #1E293B;
+}
+
 .content h1 {
   font-size: 34px;
   letter-spacing: -1px;
@@ -796,7 +801,7 @@ textarea::placeholder {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  color: #5C7A9E;
+  color: #334155;
   font-size: 12px;
 }
 
@@ -1099,7 +1104,24 @@ textarea::placeholder {
 .text-\[\#d8ddf0\],
 .text-\[\#c3b9ff\],
 .text-\[\#8e98b7\] {
-  color: #334155 !important;
+  color: #1E293B !important;
+}
+
+/* Secondary labels on the light theme stay dark enough to read. */
+.text-slate-400,
+.text-slate-500,
+.text-slate-600,
+.text-gray-400,
+.text-gray-500 {
+  color: #1E293B !important;
+}
+.keep-light-text .text-slate-400,
+.keep-light-text .text-slate-500,
+.keep-light-text .text-slate-600,
+.shop-dark-panel .text-slate-400,
+.shop-dark-panel .text-slate-500,
+.shop-dark-panel .text-slate-600 {
+  color: #E2E8F0 !important;
 }
 .text-\[\#78e1b5\] { color: #065f46 !important; }
 .text-\[\#71d9ff\] { color: #075985 !important; }

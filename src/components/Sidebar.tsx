@@ -97,7 +97,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         ) : (
           <div className="p-2.5 mb-2 rounded-xl bg-sky-50 border border-sky-200 text-xs text-center space-y-1.5">
-            <div className="text-[11px] text-slate-600 font-medium">尚未登入帳戶</div>
+            <div className="text-[11px] text-slate-900 font-semibold">尚未登入帳戶</div>
             {onOpenLogin && (
               <button
                 type="button"
@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Dna className="w-4 h-4 text-[#0284C7]" />
           <div className="text-left leading-tight">
             <div className="font-semibold">🧬 DREAM DNA™️</div>
-            <div className="text-[10px] text-slate-700 font-normal">夢境指紋</div>
+            <div className="text-[10px] text-slate-800 font-medium">夢境指紋</div>
           </div>
         </button>
 
@@ -145,7 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Compass className="w-4 h-4 text-[#0284C7]" />
           <div className="text-left leading-tight">
             <div className="font-semibold whitespace-nowrap text-[13px]">🌌 星圖 CONSTELLATION™️</div>
-            <div className="text-[10px] text-slate-700 font-normal">夢境連線</div>
+            <div className="text-[10px] text-slate-800 font-medium">夢境連線</div>
           </div>
         </button>
 
@@ -159,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Key className="w-4 h-4 text-amber-500" />
           <div className="text-left leading-tight">
             <div className="font-semibold">🗝️ 30 NIGHTS™️</div>
-            <div className="text-[10px] text-slate-700 font-normal">30晚潛意識檔案</div>
+            <div className="text-[10px] text-slate-800 font-medium">30晚潛意識檔案</div>
           </div>
         </button>
 
@@ -218,7 +218,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('privacy')}
-          className="sideitem text-[#4B6B94] hover:text-[#059669]"
+          className="sideitem text-slate-900 hover:text-emerald-800"
           id="sidebar-item-privacy"
         >
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -240,7 +240,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="sideitem text-[#4B6B94] hover:text-[#102A4E]"
+          className="sideitem text-slate-900 hover:text-slate-950"
           id="sidebar-item-home"
         >
           <ArrowLeft className="w-4 h-4" />
