@@ -64,7 +64,7 @@ export const DreamPortalModal: React.FC<DreamPortalModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl bg-[#0d1226] border border-[#aa9cff]/30 rounded-3xl shadow-2xl shadow-[#aa9cff]/20 overflow-hidden my-auto text-left"
+        className="keep-light-text relative w-full max-w-4xl bg-[#0d1226] border border-[#aa9cff]/30 rounded-3xl shadow-2xl shadow-[#aa9cff]/20 overflow-hidden my-auto text-left"
         id="dream-portal-modal-card"
         onClick={(e) => e.stopPropagation()}
       >
@@ -75,7 +75,7 @@ export const DreamPortalModal: React.FC<DreamPortalModalProps> = ({
               <Sparkles className="w-4 h-4" />
             </span>
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-white font-serif tracking-tight">
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 font-serif tracking-tight">
                 夢境宇宙門戶 · 潛意識星圖視覺典藏
               </h2>
               <p className="text-[11px] text-[#8e98b7]">
@@ -96,7 +96,7 @@ export const DreamPortalModal: React.FC<DreamPortalModalProps> = ({
         {/* Modal Body: Split view on Desktop */}
         <div className="grid grid-cols-1 md:grid-cols-12 max-h-[78vh] overflow-y-auto">
           {/* Left / Visual Artwork Column */}
-          <div className="md:col-span-6 bg-black/40 p-4 sm:p-6 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-white/10">
+          <div className="keep-light-text md:col-span-6 bg-black/40 p-4 sm:p-6 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-white/10">
             <div className="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border border-white/15 group">
               <img
                 src="/dream_cover_vertical.jpg"
@@ -109,7 +109,7 @@ export const DreamPortalModal: React.FC<DreamPortalModalProps> = ({
                 className="w-full h-auto object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               {/* Overlay Badge */}
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] font-medium text-white flex items-center gap-1.5 shadow-lg">
+              <div className="keep-light-text absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] font-medium text-white flex items-center gap-1.5 shadow-lg">
                 <Key className="w-3 h-3 text-[#ffd27a]" />
                 <span>92項核心意象 · 視覺門戶</span>
               </div>
@@ -124,7 +124,7 @@ export const DreamPortalModal: React.FC<DreamPortalModalProps> = ({
           </div>
 
           {/* Right / Interactive Psychological Lore Column */}
-          <div className="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-4 bg-gradient-to-b from-[#0e142c] to-[#0a0d1e]">
+          <div className="keep-light-text md:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-4 bg-gradient-to-b from-[#0e142c] to-[#0a0d1e]">
             {/* Tabs for Exploring Elements */}
             <div>
               <div className="text-xs font-semibold text-[#8e98b7] uppercase tracking-wider mb-2">
@@ -155,7 +155,7 @@ export const DreamPortalModal: React.FC<DreamPortalModalProps> = ({
               {/* Active Element Detail Card */}
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <currentLore.icon className="w-4 h-4 text-[#aa9cff]" />
                     <span>{currentLore.title}</span>
                   </span>

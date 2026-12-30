@@ -50,7 +50,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
         {/* VIP 會員資格橫幅 */}
         <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-2xl bg-white/95 border border-slate-200/90 text-xs shadow-xs">
           <div className="flex items-center gap-2">
-            <span className="text-slate-500">當前會員狀態：</span>
+            <span className="text-slate-700 font-medium">當前會員狀態：</span>
             {isPaid ? (
               <span className="font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-3 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
                 <Check className="w-3.5 h-3.5 text-emerald-600" />

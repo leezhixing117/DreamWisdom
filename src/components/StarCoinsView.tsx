@@ -83,7 +83,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
           <Star className="w-3.5 h-3.5 fill-amber-300" />
           <span>雙軌透明架構 · 星星幣中心與方案定價</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-bold text-white tracking-tight leading-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight leading-tight">
           星星幣中心 · 方案定價與權益全覽
         </h1>
         <p className="text-xs sm:text-sm text-[#cbd2ef] mt-2.5 max-w-2xl mx-auto leading-relaxed">
@@ -92,7 +92,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
 
         {/* Current user status indicator */}
         {currentUser && (
-          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-white/[0.04] border border-white/10 text-xs text-white shadow-xs">
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-white/[0.04] border border-white/10 text-xs text-slate-900 shadow-xs">
             <span>目前身份：<b className="text-[#aa9cff]">{currentUser.display_name || currentUser.email}</b></span>
             <span className="text-white/30 hidden sm:inline">|</span>
             <span className="flex items-center gap-1 text-amber-300 font-bold">
@@ -112,7 +112,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
             📺
           </div>
           <div>
-            <div className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <div className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
               <span>立即免費獲取星星幣</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-400 text-black font-extrabold font-mono">
                 +1 顆星 ⭐
@@ -136,7 +136,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       </div>
 
       {/* 3. Hero Stats Card: Current Balance & Instant Earning Action */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-950/40 via-[#181326] to-[#0c0d1c] border border-amber-400/30 shadow-2xl shadow-amber-400/10 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="keep-light-text p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-950/40 via-[#181326] to-[#0c0d1c] border border-amber-400/30 shadow-2xl shadow-amber-400/10 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4 text-center md:text-left">
           <div className="w-16 h-16 rounded-2xl bg-amber-400/20 border-2 border-amber-400/40 flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-amber-400/20">
             <Star className="w-8 h-8 text-amber-300 fill-amber-300" />
@@ -146,7 +146,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               {currentUser ? `${currentUser.display_name || currentUser.email} 的帳戶` : '目前訪客狀態'}
             </div>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">{stars}</span>
+              <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">{stars}</span>
               <span className="text-sm text-[#cbd2ef]">顆星星幣餘額</span>
             </div>
             <p className="text-xs text-[#aab3d2] mt-1">
@@ -171,7 +171,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
           <button
             type="button"
             onClick={onGoToWorkspace}
-            className="w-full sm:w-auto px-4 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-white text-xs border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="w-full sm:w-auto px-4 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-slate-900 text-xs border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             <span>前往解夢工作台</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       {/* 4. THREE CARDS: Free, Star Coins, Paid Plans (合併自付費專區) */}
       <div className="mb-12">
         <div className="text-center max-w-xl mx-auto mb-6">
-          <h2 className="text-xl sm:text-3xl font-serif font-bold text-white">
+          <h2 className="text-xl sm:text-3xl font-serif font-bold text-slate-900">
             三大探索與解鎖模式
           </h2>
           <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1.5">
@@ -200,7 +200,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                   毋須付款
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-white flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 flex items-center gap-2">
                 <span>🆓 免費探索</span>
               </h2>
               <p className="text-xs text-[#aab3d2] mt-2 leading-relaxed min-h-[36px]">
@@ -209,7 +209,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
 
               <div className="my-5 pb-5 border-b border-white/10">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">HK$0</span>
+                  <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">HK$0</span>
                   <span className="text-xs text-[#8d97b5]">/ 永久免費</span>
                 </div>
                 <p className="text-[11px] text-[#78e1b5] mt-1 font-mono">
@@ -219,7 +219,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
 
               {/* Feature Checklist */}
               <div className="space-y-2.5 text-xs">
-                <div className="text-[11px] font-bold text-white uppercase tracking-wider">包含功能：</div>
+                <div className="text-[11px] font-bold text-slate-900 uppercase tracking-wider">包含功能：</div>
                 <ul className="space-y-2 text-[#cbd2ef]">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
@@ -265,7 +265,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <button
                 type="button"
                 onClick={onGoToWorkspace}
-                className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 <span>即刻免費試解一個夢 →</span>
               </button>
@@ -286,7 +286,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                   唔使真金白銀
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-white flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 flex items-center gap-2">
                 <span>⭐ 星星幣體驗</span>
               </h2>
               <p className="text-xs text-[#cbd2ef] mt-2 leading-relaxed min-h-[36px]">
@@ -375,7 +375,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <button
                 type="button"
                 onClick={onGoToWorkspace}
-                className="w-full py-2.5 px-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer font-medium"
+                className="w-full py-2.5 px-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-900 text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer font-medium"
               >
                 <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
                 <span>前往解夢工作台體驗（初步3星 · 深度6星）</span>
@@ -392,7 +392,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                   全功能解鎖
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-white flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 flex items-center gap-2">
                 <span>💎 付費進階方案</span>
               </h2>
               <p className="text-xs text-[#cbd2ef] mt-2 leading-relaxed min-h-[36px]">
@@ -436,7 +436,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               {/* Price & Billing Cycle Display */}
               <div className="pb-4 mb-4 border-b border-white/10">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
                     {billingCycle === 'yearly'
                       ? 'HK$549'
                       : billingCycle === 'monthly'
@@ -548,7 +548,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
             <Crown className="w-3.5 h-3.5 text-amber-400" />
             <span>VIP EXCLUSIVE PRIVILEGES</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-serif font-bold text-white">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
             付費會員獨享尊貴特權一覽
           </h2>
           <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1">
@@ -562,7 +562,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <div className="w-10 h-10 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-xl mb-3">
                 🪐
               </div>
-              <h3 className="font-bold text-sm sm:text-base text-white mb-1.5 flex items-center justify-between">
+              <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5 flex items-center justify-between">
                 <span>無限次撥動天體星盤</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono">VIP</span>
               </h3>
@@ -586,7 +586,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <div className="w-10 h-10 rounded-2xl bg-blue-500/15 border border-blue-400/30 text-blue-300 flex items-center justify-center text-xl mb-3">
                 🚀
               </div>
-              <h3 className="font-bold text-sm sm:text-base text-white mb-1.5">
+              <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
                 全站免看廣告 · 免扣星
               </h3>
               <p className="text-xs text-[#cbd2ef] leading-relaxed">
@@ -603,7 +603,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-[#78e1b5] flex items-center justify-center text-xl mb-3">
                 🌌
               </div>
-              <h3 className="font-bold text-sm sm:text-base text-white mb-1.5">
+              <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
                 星圖高清與 30 晚全息
               </h3>
               <p className="text-xs text-[#cbd2ef] leading-relaxed">
@@ -620,7 +620,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               <div className="w-10 h-10 rounded-2xl bg-purple-500/15 border border-purple-400/30 text-[#c3b9ff] flex items-center justify-center text-xl mb-3">
                 📄
               </div>
-              <h3 className="font-bold text-sm sm:text-base text-white mb-1.5">
+              <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
                 無限存檔與 PDF 匯出
               </h3>
               <p className="text-xs text-[#cbd2ef] leading-relaxed">
@@ -637,11 +637,11 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       {/* 6. 3 Core Rules Columns (睇片賺星規則、消耗明細、有效期保障) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
         {/* Card 1: 睇片賺星規則 */}
-        <div className="p-6 rounded-3xl bg-[#0e1224] border border-white/10 space-y-3">
+        <div className="keep-light-text p-6 rounded-3xl bg-[#0e1224] border border-white/10 space-y-3">
           <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-bold text-lg">
             🎬
           </div>
-          <h3 className="text-base font-serif font-bold text-white">1. 看廣告如何賺取？</h3>
+          <h3 className="text-base font-serif font-bold text-slate-900">1. 看廣告如何賺取？</h3>
           <ul className="text-xs text-[#cbd2ef] space-y-2">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
@@ -670,11 +670,11 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
         </div>
 
         {/* Card 2: 消耗明細規則 */}
-        <div className="p-6 rounded-3xl bg-[#0e1224] border border-white/10 space-y-3">
+        <div className="keep-light-text p-6 rounded-3xl bg-[#0e1224] border border-white/10 space-y-3">
           <div className="w-10 h-10 rounded-xl bg-[#aa9cff]/20 text-[#c3b9ff] flex items-center justify-center font-bold text-lg">
             🔮
           </div>
-          <h3 className="text-base font-serif font-bold text-white">2. 各功能消耗多少幣？</h3>
+          <h3 className="text-base font-serif font-bold text-slate-900">2. 各功能消耗多少幣？</h3>
           <ul className="text-xs text-[#cbd2ef] space-y-2">
             <li className="flex items-start gap-2">
               <span className="font-mono text-amber-300 font-bold shrink-0">•</span>
@@ -696,11 +696,11 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
         </div>
 
         {/* Card 3: 有效期保障 */}
-        <div className="p-6 rounded-3xl bg-[#0e1224] border border-white/10 space-y-3">
+        <div className="keep-light-text p-6 rounded-3xl bg-[#0e1224] border border-white/10 space-y-3">
           <div className="w-10 h-10 rounded-xl bg-[#78e1b5]/20 text-[#78e1b5] flex items-center justify-center font-bold text-lg">
             ⏳
           </div>
-          <h3 className="text-base font-serif font-bold text-white">3. 星星幣的有效期？</h3>
+          <h3 className="text-base font-serif font-bold text-slate-900">3. 星星幣的有效期？</h3>
           <ul className="text-xs text-[#cbd2ef] space-y-2">
             <li className="flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 text-[#78e1b5] shrink-0 mt-0.5" />
@@ -720,7 +720,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
 
       {/* 7. Feature Rate Comparison Table */}
       <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 mb-10">
-        <h3 className="text-base font-serif font-bold text-white mb-4 flex items-center gap-2">
+        <h3 className="text-base font-serif font-bold text-slate-900 mb-4 flex items-center gap-2">
           <Zap className="w-4 h-4 text-amber-300" />
           <span>解夢功能消耗與永久存檔一覽表</span>
         </h3>
@@ -738,35 +738,35 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
             </thead>
             <tbody className="divide-y divide-white/5 text-[#cbd2ef]">
               <tr>
-                <td className="py-3 px-3 font-semibold text-white">單次免費探索（簡易解析）</td>
+                <td className="py-3 px-3 font-semibold text-slate-900">單次免費探索（簡易解析）</td>
                 <td className="py-3 px-3 text-[#78e1b5] font-mono">0 星</td>
                 <td className="py-3 px-3 text-[#8d97b5]">無需睇片</td>
                 <td className="py-3 px-3 text-[#ff8b9d]">❌ 不存檔（當次瀏覽）</td>
                 <td className="py-3 px-3 text-[#78e1b5]">免費支援</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-semibold text-white">初步意象與情緒分析</td>
+                <td className="py-3 px-3 font-semibold text-slate-900">初步意象與情緒分析</td>
                 <td className="py-3 px-3 text-amber-300 font-mono font-bold">3 星 ⭐</td>
                 <td className="py-3 px-3">睇 3 段心靈短片</td>
                 <td className="py-3 px-3 text-[#78e1b5]">✅ 永久保存該報告</td>
                 <td className="py-3 px-3 text-[#78e1b5]">免扣星解鎖</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-semibold text-white">直接執行 Dream Master 深度解夢</td>
+                <td className="py-3 px-3 font-semibold text-slate-900">直接執行 Dream Master 深度解夢</td>
                 <td className="py-3 px-3 text-amber-300 font-mono font-bold">6 星 ⭐</td>
                 <td className="py-3 px-3">睇 6 段心靈短片</td>
                 <td className="py-3 px-3 text-[#78e1b5]">✅ 永久保存四大維度報告</td>
                 <td className="py-3 px-3 text-[#78e1b5]">免扣星解鎖</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-semibold text-white">初步分析後 ➔ 升級深度解夢</td>
+                <td className="py-3 px-3 font-semibold text-slate-900">初步分析後 ➔ 升級深度解夢</td>
                 <td className="py-3 px-3 text-amber-300 font-mono font-bold">加 3 星 ⭐</td>
                 <td className="py-3 px-3">補 3 段短片差額</td>
                 <td className="py-3 px-3 text-[#78e1b5]">✅ 完整四層報告永久保存</td>
                 <td className="py-3 px-3 text-[#78e1b5]">免扣星解鎖</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-semibold text-white">CONSTELLATION™️ 夢境星圖</td>
+                <td className="py-3 px-3 font-semibold text-slate-900">CONSTELLATION™️ 夢境星圖</td>
                 <td className="py-3 px-3 text-[#aa9cff]">累積 2 個以上解鎖夢境</td>
                 <td className="py-3 px-3 text-[#8d97b5]">-</td>
                 <td className="py-3 px-3 text-[#78e1b5]">✅ 即時繪製節點連線</td>
@@ -788,13 +788,13 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       </div>
 
       {/* 8. 常見問題 FAQ (從付費專區合併至此) */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#0e1224] border border-white/10 mb-10" id="pricing-faq-section">
+      <div className="keep-light-text p-6 sm:p-8 rounded-3xl bg-[#0e1224] border border-white/10 mb-10" id="pricing-faq-section">
         <div className="text-center max-w-xl mx-auto mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-300 text-xs font-semibold mb-2">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>FREQUENTLY ASKED QUESTIONS</span>
           </div>
-          <h3 className="text-lg sm:text-2xl font-serif font-bold text-white">
+          <h3 className="text-lg sm:text-2xl font-serif font-bold text-slate-900">
             常見問題與解答
           </h3>
           <p className="text-xs text-[#cbd2ef] mt-1">
@@ -813,7 +813,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-white hover:text-amber-300 cursor-pointer transition-colors"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-slate-900 hover:text-amber-300 cursor-pointer transition-colors"
                 >
                   <span className="flex-1">{faq.q}</span>
                   {isOpen ? (
@@ -835,9 +835,9 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       </div>
 
       {/* 9. Bottom Navigation Callout */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-purple-950/40 via-[#13112a] to-[#0c0d1c] border border-[#aa9cff]/30 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
+      <div className="keep-light-text p-6 rounded-3xl bg-gradient-to-r from-purple-950/40 via-[#13112a] to-[#0c0d1c] border border-[#aa9cff]/30 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
         <div className="space-y-1 text-center md:text-left">
-          <div className="text-sm sm:text-base font-bold text-white flex items-center justify-center md:justify-start gap-2">
+          <div className="text-sm sm:text-base font-bold text-slate-900 flex items-center justify-center md:justify-start gap-2">
             <Compass className="w-4 h-4 text-amber-400" />
             <span>想要體驗付費會員專屬的「潛意識天體星盤」？</span>
           </div>
@@ -860,7 +860,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
           <button
             type="button"
             onClick={onGoToWorkspace}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 text-xs border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             <span>前往解夢工作台</span>
             <ArrowRight className="w-3.5 h-3.5" />

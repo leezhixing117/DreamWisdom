@@ -95,7 +95,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
               中斷不重置 · 累計有效
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">
             30 日夢境盲盒探索
           </h2>
           <p className="text-xs text-amber-300 font-medium mt-1">
@@ -133,7 +133,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
       <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-white font-bold text-sm">
+            <span className="text-slate-900 font-bold text-sm">
               已累計記錄 <span className="text-[#ffd27a] font-mono text-base">{completedCount}</span> / 30 晚
             </span>
             <span className="text-[#8d97b5] font-normal">（進度：{percentage}%）</span>
@@ -144,7 +144,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
         </div>
 
         {/* Outer bar */}
-        <div className="h-3.5 w-full bg-black/40 rounded-full overflow-hidden p-0.5 border border-white/10 relative">
+        <div className="keep-light-text h-3.5 w-full bg-black/40 rounded-full overflow-hidden p-0.5 border border-white/10 relative">
           <div
             className="h-full bg-gradient-to-r from-[#aa9cff] via-[#71d9ff] to-[#ffd27a] rounded-full transition-all duration-700 shadow-sm"
             style={{ width: `${percentage}%` }}
@@ -166,11 +166,11 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                     ? 'border-[#ffd27a] bg-[#ffd27a]/10 shadow-md'
                     : isReached
                     ? 'border-[#78e1b5]/30 bg-[#78e1b5]/5 hover:bg-[#78e1b5]/10'
-                    : 'border-white/5 bg-white/[0.02] opacity-60'
+                    : 'border-slate-300 bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] mb-1">
-                  <span className="font-bold text-white">Day {m.day}</span>
+                  <span className="font-bold text-slate-900">Day {m.day}</span>
                   {isReached ? (
                     <span className="text-[#78e1b5] font-mono text-[10px] flex items-center gap-0.5">
                       <Check className="w-3 h-3" /> 已解鎖
@@ -195,11 +195,11 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
         const activeM = milestones.find((m) => m.day === selectedMilestone) || milestones[0];
         const isUnlocked = completedCount >= activeM.day;
         return (
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-[#1b1c36] via-[#10142a] to-black border border-[#aa9cff]/30 space-y-3">
+          <div className="keep-light-text p-5 rounded-2xl bg-gradient-to-r from-[#1b1c36] via-[#10142a] to-black border border-[#aa9cff]/30 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#ffd27a]" />
-                <h3 className="text-base font-bold text-white">{activeM.title}</h3>
+                <h3 className="text-base font-bold text-slate-900">{activeM.title}</h3>
                 <span className="text-xs text-[#aab3d2] font-normal">· {activeM.subtitle}</span>
               </div>
               <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${isUnlocked ? 'bg-[#78e1b5]/20 text-[#78e1b5]' : 'bg-white/10 text-[#8d97b5]'}`}>
@@ -212,7 +212,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                 <p className="text-sm text-[#f6f7ff] leading-relaxed">
                   {activeM.summary}
                 </p>
-                <div className="p-3 rounded-xl bg-black/40 border border-white/10 text-xs text-[#71d9ff] flex items-center gap-2">
+                <div className="keep-light-text p-3 rounded-xl bg-black/40 border border-white/10 text-xs text-[#71d9ff] flex items-center gap-2">
                   <Compass className="w-4 h-4 shrink-0 text-[#71d9ff]" />
                   <span><b>核心指引：</b>{activeM.coreFinding}</span>
                 </div>
@@ -235,27 +235,27 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
               <Gift className="w-4 h-4" />
               <span>第 30 天終極盲盒三大專屬獎勵 (Final Mystery Unlocks)</span>
             </div>
-            <h3 className="text-xl font-bold text-white">
+            <h3 className="text-xl font-bold text-slate-900">
               完成 30 夜考古，即可獲得三項終極心靈資產：
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
+              <div className="keep-light-text p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
                 <span className="text-lg">📜</span>
-                <b className="text-xs text-white block">1. 潛意識全息人格報告</b>
+                <b className="text-xs text-slate-900 block">1. 潛意識全息人格報告</b>
                 <span className="text-[11px] text-[#aab3d2] leading-tight block">
                   榮格原型與弗洛伊德願望整合之全方位多維心理畫像 (PDF)。
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
+              <div className="keep-light-text p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
                 <span className="text-lg">🌌</span>
-                <b className="text-xs text-white block">2. 專屬夢境星圖海報</b>
+                <b className="text-xs text-slate-900 block">2. 專屬夢境星圖海報</b>
                 <span className="text-[11px] text-[#aab3d2] leading-tight block">
                   30 場夢境的象徵演進高解析度可印刷星系宇宙圖。
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
+              <div className="keep-light-text p-3 rounded-xl bg-black/50 border border-white/10 space-y-1">
                 <span className="text-lg">🧭</span>
-                <b className="text-xs text-white block">3. 年度心靈盲點提示</b>
+                <b className="text-xs text-slate-900 block">3. 年度心靈盲點提示</b>
                 <span className="text-[11px] text-[#aab3d2] leading-tight block">
                   AI 跨時長對比指出的潛在生活盲點與自我修復錦囊。
                 </span>
@@ -298,14 +298,14 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                   onClick={() => setSelectedClue(clue)}
                   className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between min-h-[110px] ${
                     !clue.unlocked
-                      ? 'bg-black/30 border-white/5 opacity-60 hover:opacity-80'
+                      ? 'bg-slate-100 border-slate-300'
                       : isSelected
                       ? 'bg-[#ffd27a]/15 border-[#ffd27a] shadow-lg shadow-[#ffd27a]/10'
                       : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.06]'
                   }`}
                 >
                   <div className="flex items-center justify-between w-full mb-1">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-900">
                       {clue.date}
                     </span>
                     {clue.unlocked ? (
@@ -315,7 +315,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                     )}
                   </div>
 
-                  <b className={`text-xs ${clue.unlocked ? 'text-white' : 'text-[#8d97b5]'}`}>
+                  <b className={`text-xs ${clue.unlocked ? 'text-slate-900' : 'text-slate-700'}`}>
                     {clue.clueTitle}
                   </b>
 
@@ -332,7 +332,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
         <div className="lg:col-span-5 space-y-4">
           {/* Phase Synthesis Card */}
           {journey.overallMysteryReport && (
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-[#1a172e] to-[#0c0d1d] border border-[#ffd27a]/40 shadow-xl relative overflow-hidden">
+            <div className="keep-light-text p-5 rounded-2xl bg-gradient-to-br from-[#1a172e] to-[#0c0d1d] border border-[#ffd27a]/40 shadow-xl relative overflow-hidden">
               <div className="flex items-center gap-2 mb-2">
                 <Award className="w-4 h-4 text-[#ffd27a]" />
                 <span className="text-[11px] font-semibold text-[#ffd27a] uppercase tracking-wider">
@@ -340,7 +340,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                 </span>
               </div>
 
-              <h3 className="text-xl font-serif font-bold text-white mb-2">
+              <h3 className="text-xl font-serif font-bold text-slate-900 mb-2">
                 {journey.overallMysteryReport.coreMetaphor}
               </h3>
 
@@ -348,7 +348,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                 {journey.overallMysteryReport.deepSynthesis}
               </p>
 
-              <div className="p-3 rounded-xl bg-black/40 border border-white/10 text-xs text-[#78e1b5]">
+              <div className="keep-light-text p-3 rounded-xl bg-black/40 border border-white/10 text-xs text-[#78e1b5]">
                 <b>潛意識指示：</b>
                 {journey.overallMysteryReport.subconsciousDirective}
               </div>
@@ -370,7 +370,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
                 <span className="text-[10px] text-[#8d97b5] uppercase">線索細節</span>
                 <span className="text-xs text-[#ffd27a] font-mono">{selectedClue.date}</span>
               </div>
-              <h4 className="text-sm font-bold text-white mb-1">{selectedClue.clueTitle}</h4>
+              <h4 className="text-sm font-bold text-slate-900 mb-1">{selectedClue.clueTitle}</h4>
               <p className="text-xs text-[#aab3d2] leading-relaxed mb-3">
                 {selectedClue.clueText}
               </p>
@@ -397,7 +397,7 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
                 <Gift className="w-5 h-5 text-[#ffd27a]" />
-                <h3 className="text-lg font-bold text-white">終極全息盲盒樣張預覽</h3>
+                <h3 className="text-lg font-bold text-slate-900">終極全息盲盒樣張預覽</h3>
               </div>
               <button
                 type="button"
@@ -410,21 +410,21 @@ export const ThirtyNightsMysteryView: React.FC<ThirtyNightsMysteryViewProps> = (
 
             <div className="space-y-3 text-xs text-[#d8ddf0]">
               <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
-                <b className="text-white text-sm">📜 潛意識全息人格報告樣章：</b>
+                <b className="text-slate-900 text-sm">📜 潛意識全息人格報告樣章：</b>
                 <p className="text-[#aab3d2] italic">
                   「個案具備高度理智化防禦特徵，影子（Shadow）常具象化為疾馳的黑影或未作答的試卷；而阿尼瑪（Anima）則透過平靜海面上遠方的光芒顯現，代表自我整合的終極召喚。」
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
-                <b className="text-white text-sm">🌌 專屬夢境星圖海報樣式：</b>
+                <b className="text-slate-900 text-sm">🌌 專屬夢境星圖海報樣式：</b>
                 <p className="text-[#aab3d2]">
                   以深邃宇宙藍為主調，標註 30 顆星辰的共振軌道與 4 次水意象角色躍遷曲線，支持超高解析度向量印製。
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
-                <b className="text-white text-sm">🧭 年度心靈盲點提示樣式：</b>
+                <b className="text-slate-900 text-sm">🧭 年度心靈盲點提示樣式：</b>
                 <p className="text-[#ffd27a]">
                   「警惕將『責任擔當』過度代換為『壓抑脆弱』。當現實中出現逃避溝通時，多留意是否有類似水浸夢境的重現警告。」
                 </p>

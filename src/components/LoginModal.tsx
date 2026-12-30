@@ -223,7 +223,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-      <div className="bg-white dark:bg-slate-800 p-6 rounded-xl w-full max-w-md shadow-xl">
+      <div className="bg-white dark:bg-slate-800 p-6 rounded-xl w-full max-w-md shadow-xl text-slate-900">
         <h2 className="text-xl font-bold mb-4">{title}</h2>
         <p style={{color:'#5a5a68',fontSize:'14px',marginBottom:'18px'}}>
           💡 溫馨通知：現階段支援電郵註冊登入
@@ -253,7 +253,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <button
               type="submit"
               disabled={busy}
-              className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
+              className="keep-light-text w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
             >
               {busy ? '處理中...' : '登入'}
             </button>
@@ -310,7 +310,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <button
               type="submit"
               disabled={busy}
-              className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
+              className="keep-light-text w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
             >
               {busy ? '發送中...' : '發送電郵驗證碼'}
             </button>
@@ -344,7 +344,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <button
               type="submit"
               disabled={busy}
-              className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
+              className="keep-light-text w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
             >
               {busy ? '驗證中...' : '確認註冊'}
             </button>
@@ -378,7 +378,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <button
               type="submit"
               disabled={busy}
-              className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
+              className="keep-light-text w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
             >
               {busy ? '發送中...' : '發送重設驗證碼'}
             </button>
@@ -413,7 +413,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <button
               type="submit"
               disabled={busy}
-              className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
+              className="keep-light-text w-full bg-blue-600 text-white py-2 rounded disabled:opacity-60"
             >
               {busy ? '處理中...' : '確認重設密碼'}
             </button>

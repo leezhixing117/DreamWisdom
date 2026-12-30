@@ -152,7 +152,7 @@ export default function DreamPage({ initialDream = '' }) {
             onChange={(e) => setDreamContent(e.target.value)}
             placeholder="請詳細描述你的夢境..."
             rows={6}
-            style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+            style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', color: '#0f172a' }}
           />
         </div>
       )}

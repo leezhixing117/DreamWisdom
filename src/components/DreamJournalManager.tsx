@@ -191,7 +191,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
   return (
     <div className="space-y-6" id="dream-journal-manager">
       {/* Morning Reminder Notification Bar */}
-      <div className="p-4 rounded-2xl bg-gradient-to-r from-[#ffd27a]/15 via-[#aa9cff]/15 to-[#12162a] border border-[#ffd27a]/30 flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-violet-50 to-slate-100 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#ffd27a]/20 border border-[#ffd27a]/40 flex items-center justify-center shrink-0">
             {reminderEnabled ? (
@@ -202,7 +202,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <b className="text-xs sm:text-sm text-white">晨間黃金記夢提醒</b>
+              <b className="text-xs sm:text-sm text-slate-900">晨間黃金記夢提醒</b>
               <span className="text-[10px] px-2 py-0.2 rounded-full bg-slate-200 text-[#78e1b5]">
                 {reminderEnabled ? '每日 07:30 喚醒' : '未開啟'}
               </span>
@@ -232,7 +232,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
       {showReminderNotice && (
         <div className="p-3 rounded-xl bg-[#78e1b5]/10 border border-[#78e1b5]/30 text-xs text-[#78e1b5] flex items-center justify-between">
           <span>✨ 成功設定晨間推播！每天早晨醒來將第一時間提示你記錄潛意識訊息。</span>
-          <button type="button" onClick={() => setShowReminderNotice(false)} className="text-[#78e1b5] hover:text-white">
+          <button type="button" onClick={() => setShowReminderNotice(false)} className="text-[#78e1b5] hover:text-slate-900">
             ✕
           </button>
         </div>
@@ -276,7 +276,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-900"
               >
                 ✕
               </button>
@@ -291,7 +291,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                 type="button"
                 onClick={() => setDateRange(r)}
                 className={`flex-1 py-1 rounded-lg text-[11px] transition-all cursor-pointer ${
-                  dateRange === r ? 'bg-blue-700 text-white font-semibold' : 'text-slate-500 hover:text-white'
+                  dateRange === r ? 'bg-blue-700 text-white font-semibold' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 {r === 'all' ? '全部' : r === '7days' ? '7天' : r === 'month' ? '本月' : '年度'}
@@ -314,7 +314,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-[11px] transition-all cursor-pointer ${
                   selectedTag === tag
                     ? 'bg-blue-700 text-white font-medium'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-white border border-slate-100'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 border border-slate-100'
                 }`}
               >
                 {tag}
@@ -476,7 +476,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                         key={pt}
                         type="button"
                         onClick={() => handleAddTag(entry.id, pt)}
-                        className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 hover:text-white hover:bg-slate-200 border border-slate-100 cursor-pointer transition-colors"
+                        className="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 border border-slate-100 cursor-pointer transition-colors"
                       >
                         +{pt}
                       </button>
@@ -490,7 +490,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                           value={customTagText}
                           onChange={(e) => setCustomTagText(e.target.value)}
                           placeholder="自訂標籤..."
-                          className="px-2 py-0.5 text-[10px] rounded bg-black/60 border border-blue-600 text-white focus:outline-none w-20"
+                          className="keep-light-text px-2 py-0.5 text-[10px] rounded bg-black/60 border border-blue-600 text-white focus:outline-none w-20"
                           autoFocus
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
@@ -503,14 +503,14 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                         <button
                           type="button"
                           onClick={() => handleAddTag(entry.id, customTagText)}
-                          className="text-[10px] px-1.5 py-0.5 bg-blue-700 text-white rounded cursor-pointer"
+                          className="keep-light-text text-[10px] px-1.5 py-0.5 bg-blue-700 text-white rounded cursor-pointer"
                         >
                           ✓
                         </button>
                         <button
                           type="button"
                           onClick={() => setActiveTagInputId(null)}
-                          className="text-[10px] px-1 text-slate-500 hover:text-white"
+                          className="text-[10px] px-1 text-slate-500 hover:text-slate-900"
                         >
                           ✕
                         </button>
@@ -522,7 +522,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                           setActiveTagInputId(entry.id);
                           setCustomTagText('');
                         }}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 hover:text-white hover:bg-slate-200 border border-dashed border-slate-300 flex items-center gap-0.5 cursor-pointer"
+                        className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 border border-dashed border-slate-300 flex items-center gap-0.5 cursor-pointer"
                       >
                         <Plus className="w-2.5 h-2.5" />
                         <span>自訂標籤</span>
@@ -547,14 +547,14 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                   <FileText className="w-3 h-3 text-[#ffd27a]" />
                   PRINTABLE JOURNAL EXPORT
                 </span>
-                <h3 className="text-xl font-bold text-white mt-1">
+                <h3 className="text-xl font-bold text-slate-900 mt-1">
                   導出「潛意識漫遊指南」PDF 夢境手冊
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPdfModal(false)}
-                className="text-slate-600 hover:text-white p-1 rounded-lg"
+                className="text-slate-600 hover:text-slate-900 p-1 rounded-lg"
               >
                 ✕
               </button>
@@ -579,7 +579,7 @@ export const DreamJournalManager: React.FC<DreamJournalManagerProps> = ({
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    <b className="block text-xs text-white">{p.label}</b>
+                    <b className="block text-xs text-slate-900">{p.label}</b>
                     <span className="text-[10px] opacity-75">{p.desc}</span>
                   </button>
                 ))}

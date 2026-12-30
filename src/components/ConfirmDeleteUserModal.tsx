@@ -38,7 +38,7 @@ export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
       }}
     >
       <div
-        className="w-full max-w-lg bg-[#0f1422] border-2 border-red-500/50 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative cursor-default animate-in fade-in zoom-in-95 duration-200"
+        className="keep-light-text w-full max-w-lg bg-[#0f1422] border-2 border-red-500/50 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative cursor-default animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
@@ -64,18 +64,18 @@ export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
             <span className="text-xs text-[#8d97b5]">高級管理員最高權限</span>
           </div>
 
-          <h3 className="text-lg font-black text-white">確定要 DELETE 刪除此會員嗎？</h3>
+          <h3 className="text-lg font-black text-slate-900">確定要 DELETE 刪除此會員嗎？</h3>
           <p className="text-xs text-[#aab3d2] leading-relaxed">
             您即將從系統數據庫中徹底移除以下會員。此操作不可逆，該會員的帳號記錄將被永久刪除。
           </p>
 
           {/* Member Card Summary */}
-          <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 mt-2">
+          <div className="keep-light-text p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 mt-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-white text-sm">
+              <span className="font-bold text-slate-900 text-sm">
                 {user.display_name || user.email.split('@')[0]}
               </span>
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-900">
                 {getRoleDisplayName(roleNorm)}
               </span>
             </div>
@@ -96,7 +96,7 @@ export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
               type="checkbox"
               checked={alsoBan}
               onChange={(e) => setAlsoBan(e.target.checked)}
-              className="mt-1 rounded text-red-500 focus:ring-red-500 bg-black/40 border-white/20 w-4 h-4"
+              className="keep-light-text mt-1 rounded text-red-500 focus:ring-red-500 bg-black/40 border-white/20 w-4 h-4"
             />
             <div className="space-y-0.5">
               <span className="text-xs font-bold text-red-300 flex items-center gap-1.5">
@@ -104,7 +104,7 @@ export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
                 同時禁止此會員再次登記與登入（列入永久黑名單）
               </span>
               <span className="text-[11px] text-[#cbd2ef] block leading-relaxed">
-                勾選後，系統將永久封鎖「<span className="font-mono text-white">{user.email}</span>」，日後使用此 Email 登入或重新註冊時將被系統直接駁回。
+                勾選後，系統將永久封鎖「<span className="font-mono text-slate-900">{user.email}</span>」，日後使用此 Email 登入或重新註冊時將被系統直接駁回。
               </span>
             </div>
           </label>
@@ -119,7 +119,7 @@ export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="例如：違反社群守則 / 惡意灌水 / 停權移除"
-                className="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-red-400"
+                className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-red-400"
               />
             </div>
           )}
@@ -130,14 +130,14 @@ export const ConfirmDeleteUserModal: React.FC<ConfirmDeleteUserModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition-all cursor-pointer border border-white/10"
+            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 text-xs font-bold transition-all cursor-pointer border border-white/10"
           >
             取消
           </button>
           <button
             type="button"
             onClick={() => onConfirm(user, alsoBan, reason)}
-            className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-red-600/30 transition-all cursor-pointer"
+            className="keep-light-text px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-red-600/30 transition-all cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             <span>確認永久刪除{alsoBan ? '並封鎖' : ''}</span>

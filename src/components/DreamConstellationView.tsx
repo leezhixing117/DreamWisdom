@@ -321,7 +321,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
       symbol: '被追逐黑影',
       trajectory: '狂奔逃離 (驚慌) → 躲入老宅 (喘息) → 直面陰影 (整合)',
       keyword: '追',
-      color: 'border-rose-500/40 bg-rose-500/10 text-rose-300',
+      color: 'border-rose-300 bg-rose-50 text-rose-900',
     },
   ];
 
@@ -331,7 +331,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
       id="dream-constellation-view"
     >
       {/* Background Starry Galaxy */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#1d1e3d]/40 via-[#090c1a] to-[#04060e] pointer-events-none" />
+      <div className="keep-light-text absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#1d1e3d]/40 via-[#090c1a] to-[#04060e] pointer-events-none" />
 
       {/* Header bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 relative z-10 border-b border-white/10 pb-5">
@@ -343,7 +343,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
               星圖連線功能已全面啟用
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1.5">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1.5">
             夢境星圖 · 宇宙連線
           </h2>
           <p className="text-xs text-[#71d9ff] font-medium mt-1">
@@ -431,7 +431,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
       {/* State Change Transformation Trajectory Cards */}
       <div className="relative z-10 space-y-2">
         <div className="flex items-center justify-between text-xs text-[#8d97b5]">
-          <span className="flex items-center gap-1.5 text-white font-medium">
+          <span className="flex items-center gap-1.5 text-slate-900 font-medium">
             <Compass className="w-3.5 h-3.5 text-[#78e1b5]" />
             心境演化軌跡聚焦 (State-Change Trajectories)：
           </span>
@@ -510,11 +510,11 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
       {/* Interactive Cosmos Canvas and Evolution Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 relative z-10">
         {/* SVG Constellation Map (8 Cols) */}
-        <div className="lg:col-span-8 bg-black/50 border border-white/10 rounded-2xl p-4 sm:p-5 relative min-h-[460px] flex flex-col justify-between overflow-hidden shadow-inner">
+        <div className="keep-light-text lg:col-span-8 bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-5 relative min-h-[460px] flex flex-col justify-between overflow-hidden shadow-inner">
           {/* Link Type Legend */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#8d97b5] border-b border-white/10 pb-3">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-white font-medium">連線引力法則：</span>
+              <span className="text-slate-900 font-medium">連線引力法則：</span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-0.5 bg-[#71d9ff] rounded" /> 同一象徵
               </span>
@@ -681,7 +681,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
                       x={cx}
                       y={cy + baseRadius + 15}
                       textAnchor="middle"
-                      fill={isSelected ? '#ffffff' : '#e2e8f0'}
+                      fill={isSelected ? '#ffffff' : '#f8fafc'}
                       fontSize="12"
                       fontWeight={isSelected ? 'bold' : '600'}
                       className="select-none pointer-events-none"
@@ -694,7 +694,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
                       x={cx}
                       y={cy + baseRadius + 28}
                       textAnchor="middle"
-                      fill={isSelected ? '#71d9ff' : '#94a3b8'}
+                      fill={isSelected ? '#bae6fd' : '#e2e8f0'}
                       fontSize="10"
                       className="select-none pointer-events-none"
                     >
@@ -722,13 +722,13 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
         <div className="lg:col-span-4 space-y-4">
           {/* Active Selected Node Card */}
           {activeNode ? (
-            <div className="p-5 rounded-2xl bg-gradient-to-b from-[#141b38] to-[#0c1022] border border-[#71d9ff]/40 shadow-xl space-y-3.5">
+            <div className="keep-light-text p-5 rounded-2xl bg-gradient-to-b from-[#141b38] to-[#0c1022] border border-[#71d9ff]/40 shadow-xl space-y-3.5">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                   <span className="text-[10px] text-[#71d9ff] font-semibold uppercase tracking-wider block">
                     選取星辰
                   </span>
-                  <h4 className="text-base font-bold text-white mt-0.5">{activeNode.title}</h4>
+                  <h4 className="text-base font-bold text-slate-900 mt-0.5">{activeNode.title}</h4>
                 </div>
                 <span className="text-xs text-[#8d97b5] font-mono px-2 py-0.5 rounded bg-white/5">
                   {activeNode.date}
@@ -739,7 +739,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
                   <span className="text-[10px] text-[#8d97b5] block">核心象徵</span>
-                  <span className="text-white font-bold">{activeNode.primarySymbol}</span>
+                  <span className="text-slate-900 font-bold">{activeNode.primarySymbol}</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
                   <span className="text-[10px] text-[#8d97b5] block">主情緒</span>
@@ -801,7 +801,7 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
           )}
 
           {/* THE WATER ROLE CHANGING EVOLUTION CASE STUDY */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#0f1429] border border-white/10 space-y-3">
+          <div className="keep-light-text p-4 sm:p-5 rounded-2xl bg-[#0f1429] border border-white/10 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold text-[#aa9cff] uppercase tracking-wider flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5" />
@@ -810,18 +810,18 @@ export const DreamConstellationView: React.FC<DreamConstellationViewProps> = ({
               <span className="text-[10px] text-[#78e1b5] font-mono">潛意識成長</span>
             </div>
 
-            <h4 className="text-sm font-bold text-white">「水」的角色正在改變</h4>
+            <h4 className="text-sm font-bold text-slate-900">「水」的角色正在改變</h4>
             <p className="text-xs text-[#aab3d2] leading-relaxed">
               回顧星圖連線：水從暴漲的洪水、涉水渡海的試煉，漸漸變為岸邊的晨浪。這反映出你的自我防衛機制度已逐步轉化為接納與放鬆。
             </p>
 
             <div className="space-y-1.5 border-l-2 border-[#71d9ff]/30 pl-2.5 text-[11px]">
               <div>
-                <span className="font-semibold text-white">前期：</span>
+                <span className="font-semibold text-slate-900">前期：</span>
                 <span className="text-[#ffd27a]"> 洪水翻滾衝擊（焦慮與未解壓抑）</span>
               </div>
               <div>
-                <span className="font-semibold text-white">後期：</span>
+                <span className="font-semibold text-slate-900">後期：</span>
                 <span className="text-[#78e1b5]"> 風平浪靜靜立岸邊（自性整合接納）</span>
               </div>
             </div>

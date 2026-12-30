@@ -167,12 +167,12 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg rounded-3xl border border-white/20 overflow-hidden shadow-2xl bg-[#090b15] text-white flex flex-col max-h-[92vh]"
+        className="keep-light-text relative w-full max-w-lg rounded-3xl border border-white/20 overflow-hidden shadow-2xl bg-[#090b15] text-white flex flex-col max-h-[92vh]"
         id="star-video-modal-container"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-black/40 shrink-0">
+        <div className="keep-light-text flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-black/40 shrink-0">
           <div className="flex items-center gap-2.5">
             <span className="w-7 h-7 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-xs font-bold border border-amber-400/30">
               <Star className="w-4 h-4 fill-amber-300" />
@@ -231,7 +231,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
 
           {/* Top Advertiser Tag */}
           <div className="relative z-10 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] text-[#cbd2ef]">
+            <span className="keep-light-text inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] text-[#cbd2ef]">
               <Tv className="w-3 h-3 text-emerald-400" />
               <span>贊助商：{currentAd?.advertiser || 'DreamWisdom Partner'}</span>
             </span>
@@ -244,12 +244,12 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
 
           {/* Center Content: Title & Dynamic Interactive Video Dialogue */}
           <div className="relative z-10 my-auto py-3 max-w-md mx-auto space-y-3">
-            <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center border border-white/25 bg-black/40 backdrop-blur-md shadow-lg">
+            <div className="keep-light-text w-14 h-14 rounded-2xl mx-auto flex items-center justify-center border border-white/25 bg-black/40 backdrop-blur-md shadow-lg">
               <Sparkles className="w-7 h-7" style={{ color: currentAd?.accentColor || '#78e1b5' }} />
             </div>
 
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-wide">
                 {currentAd?.title}
               </h3>
               <p className="text-xs text-[#cbd2ef] mt-1 leading-relaxed line-clamp-2 px-2">
@@ -259,7 +259,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
 
             {/* Dynamic Dialogue Subtitles Box */}
             {currentDialogue ? (
-              <div className="p-3.5 rounded-2xl bg-black/70 border border-white/20 backdrop-blur-md text-left space-y-1.5 shadow-xl transition-all duration-300 animate-fade-in">
+              <div className="keep-light-text p-3.5 rounded-2xl bg-black/70 border border-white/20 backdrop-blur-md text-left space-y-1.5 shadow-xl transition-all duration-300 animate-fade-in">
                 <div className="flex items-center justify-between text-[11px]">
                   <span
                     className="font-bold flex items-center gap-1"
@@ -272,7 +272,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
                     對話 {activeDialogueIndex + 1}/{currentAd?.dialogueDialogue?.length || 1}
                   </span>
                 </div>
-                <p className="text-xs text-white leading-relaxed font-sans font-medium">
+                <p className="text-xs text-slate-900 leading-relaxed font-sans font-medium">
                   {currentDialogue.text}
                 </p>
               </div>
@@ -285,7 +285,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
             <button
               type="button"
               onClick={toggleSound}
-              className="p-2 px-3 rounded-xl bg-black/60 border border-white/15 text-xs text-white/90 hover:bg-black/80 flex items-center gap-1.5 transition-colors cursor-pointer backdrop-blur-md"
+              className="keep-light-text p-2 px-3 rounded-xl bg-black/60 border border-white/15 text-xs text-white/90 hover:bg-black/80 flex items-center gap-1.5 transition-colors cursor-pointer backdrop-blur-md"
             >
               {isMuted ? (
                 <VolumeX className="w-3.5 h-3.5 text-[#8d97b5]" />
@@ -299,7 +299,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="p-2 px-3 rounded-xl bg-black/60 border border-white/15 text-xs text-white/90 hover:bg-black/80 flex items-center gap-1.5 transition-colors cursor-pointer backdrop-blur-md"
+              className="keep-light-text p-2 px-3 rounded-xl bg-black/60 border border-white/15 text-xs text-white/90 hover:bg-black/80 flex items-center gap-1.5 transition-colors cursor-pointer backdrop-blur-md"
             >
               {isPlaying ? (
                 <>
@@ -317,11 +317,11 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
         </div>
 
         {/* Progress Bar & Reward Controls */}
-        <div className="p-5 bg-[#0c1020] border-t border-white/10 space-y-3.5 shrink-0">
+        <div className="keep-light-text p-5 bg-[#0c1020] border-t border-white/10 space-y-3.5 shrink-0">
           <div>
             <div className="flex items-center justify-between text-xs text-[#aab3d2] mb-1.5">
               <span>{isCompleted ? '✓ 廣告觀看完成！點擊領取' : '廣告播放中，請勿關閉視窗…'}</span>
-              <span className="font-mono text-white font-semibold">
+              <span className="font-mono text-slate-900 font-semibold">
                 {isCompleted ? `${totalDuration}/${totalDuration} 秒` : `剩餘 ${secondsRemaining} 秒`}
               </span>
             </div>

@@ -395,7 +395,7 @@ export const CustomerInquiryModal: React.FC<CustomerInquiryModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition-all cursor-pointer"
+                className="keep-light-text w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition-all cursor-pointer"
               >
                 完成並關閉
               </button>
@@ -426,7 +426,7 @@ export const CustomerInquiryModal: React.FC<CustomerInquiryModalProps> = ({
                       <div className="flex items-center justify-between w-full mb-1">
                         <span className="p-1 rounded-lg bg-slate-100">{cat.icon}</span>
                         {isSelected && (
-                          <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                          <span className="keep-light-text w-2 h-2 rounded-full bg-blue-600"></span>
                         )}
                       </div>
                       <div>
@@ -531,7 +531,7 @@ export const CustomerInquiryModal: React.FC<CustomerInquiryModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting || !email.trim() || !message.trim()}
-                  className="w-1/2 sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.02] active:scale-98"
+                  className="keep-light-text w-1/2 sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.02] active:scale-98"
                   id="submit-inquiry-btn"
                 >
                   {isSubmitting ? (

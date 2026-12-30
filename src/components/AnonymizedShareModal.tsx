@@ -115,7 +115,7 @@ export const AnonymizedShareModal: React.FC<AnonymizedShareModalProps> = ({
       }}
     >
       <div
-        className="w-full max-w-lg bg-gradient-to-b from-[#131733] via-[#0d1024] to-[#070916] border-2 border-[#aa9cff]/40 rounded-3xl p-5 sm:p-7 shadow-2xl relative cursor-default my-auto space-y-5"
+        className="keep-light-text w-full max-w-lg bg-gradient-to-b from-[#131733] via-[#0d1024] to-[#070916] border-2 border-[#aa9cff]/40 rounded-3xl p-5 sm:p-7 shadow-2xl relative cursor-default my-auto space-y-5"
         onClick={(e) => e.stopPropagation()}
         id="anonymized-share-card-container"
       >
@@ -133,7 +133,7 @@ export const AnonymizedShareModal: React.FC<AnonymizedShareModalProps> = ({
                   <span>已打碼保護私隱</span>
                 </span>
               </div>
-              <h3 className="text-base sm:text-lg font-serif font-bold text-white mt-0.5">
+              <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900 mt-0.5">
                 分享打碼洞察報告（社交傳播）
               </h3>
             </div>
@@ -158,7 +158,7 @@ export const AnonymizedShareModal: React.FC<AnonymizedShareModalProps> = ({
         </div>
 
         {/* PREVIEW OF THE SHARE CARD */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#080b18] border border-white/15 space-y-3.5 shadow-inner">
+        <div className="keep-light-text p-4 sm:p-5 rounded-2xl bg-[#080b18] border border-white/15 space-y-3.5 shadow-inner">
           {/* Card Top: Branding */}
           <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
             <span className="text-[11px] font-bold tracking-wider text-[#cbd2ef] flex items-center gap-1.5 font-mono">
@@ -171,7 +171,7 @@ export const AnonymizedShareModal: React.FC<AnonymizedShareModalProps> = ({
           {/* Title */}
           <div>
             <span className="text-[10px] text-[#8d97b5] block mb-0.5">夢境原型主題</span>
-            <h4 className="text-base sm:text-lg font-serif font-bold text-white leading-tight">
+            <h4 className="text-base sm:text-lg font-serif font-bold text-slate-900 leading-tight">
               《{reportTitle}》
             </h4>
           </div>
@@ -212,7 +212,7 @@ export const AnonymizedShareModal: React.FC<AnonymizedShareModalProps> = ({
                 {symbols.slice(0, 3).map((s, idx) => (
                   <span
                     key={idx}
-                    className="text-[11px] px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-white"
+                    className="text-[11px] px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-slate-900"
                   >
                     <b>{s.symbol}</b>：{s.meaning}
                   </span>
@@ -259,7 +259,7 @@ export const AnonymizedShareModal: React.FC<AnonymizedShareModalProps> = ({
             <button
               type="button"
               onClick={handleCopyText}
-              className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all border border-white/10"
+              className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all border border-white/10"
               id="share-modal-copy-text-btn"
             >
               {copiedText ? (

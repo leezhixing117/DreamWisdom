@@ -108,7 +108,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
 
   return (
     <div
-      className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm relative overflow-hidden space-y-6 text-slate-800"
+      className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm relative overflow-x-hidden space-y-6 text-slate-800 break-words"
       id="dream-dna-card"
     >
       {/* 裝飾性淡藍光暈 */}
@@ -221,7 +221,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
 
         {/* SVG Time Series Curve Graph */}
         <div className="relative h-44 w-full bg-white rounded-xl p-3 border border-slate-200 flex flex-col justify-end">
-          <svg className="w-full h-32 overflow-visible" preserveAspectRatio="none" viewBox="0 0 500 100">
+          <svg className="w-full h-32 overflow-hidden" preserveAspectRatio="none" viewBox="0 0 500 100">
             {/* Grid Lines */}
             <line x1="0" y1="20" x2="500" y2="20" stroke="#f1f5f9" strokeDasharray="4" />
             <line x1="0" y1="50" x2="500" y2="50" stroke="#f1f5f9" strokeDasharray="4" />
@@ -299,18 +299,18 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
           </svg>
 
           {/* X-axis date labels */}
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono pt-2 border-t border-slate-100 px-2">
+          <div className="flex flex-wrap justify-between gap-2 text-[10px] text-slate-600 font-mono pt-2 border-t border-slate-100 px-2">
             {activeTimeData.map((pt, i) => (
               <span key={i} className="text-center">
                 {pt.date}
-                <span className="block text-[9px] text-slate-400 truncate max-w-[80px]">{pt.dream}</span>
+                <span className="block text-[9px] text-slate-600 truncate max-w-[80px]">{pt.dream}</span>
               </span>
             ))}
           </div>
 
           {/* Hover tooltip */}
           {hoveredPoint && (
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 text-xs px-3 py-1.5 rounded-xl shadow-xl text-white flex items-center gap-2 pointer-events-none">
+            <div className="keep-light-text absolute top-2 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 text-xs px-3 py-1.5 rounded-xl shadow-xl text-white flex items-center gap-2 pointer-events-none">
               <span className="text-sky-400 font-semibold">{hoveredPoint.date}</span>
               <span>{hoveredPoint.dreamTitle}</span>
               <span className="font-mono text-amber-300">
@@ -429,13 +429,13 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
                 {selectedSymbol.evolution?.map((evo, i) => (
                   <div
                     key={i}
-                    className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between text-xs"
+                    className="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 text-xs"
                   >
                     <div>
-                      <span className="text-slate-400 mr-2 font-mono">{evo.date}</span>
+                      <span className="text-slate-600 mr-2 font-mono">{evo.date}</span>
                       <b className="text-slate-800">{evo.dreamTitle}</b>
                     </div>
-                    <span className="text-emerald-700 font-semibold shrink-0 ml-3">
+                    <span className="text-emerald-700 font-semibold sm:shrink-0 sm:ml-3">
                       {evo.state}
                     </span>
                   </div>

@@ -63,7 +63,7 @@ export const AdminSecurityModal: React.FC<AdminSecurityModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative max-w-sm w-full p-6 sm:p-7 rounded-3xl bg-slate-900 border border-slate-700 text-white shadow-2xl cursor-default animate-fade-in"
+        className="keep-light-text relative max-w-sm w-full p-6 sm:p-7 rounded-3xl bg-slate-900 border border-slate-700 text-white shadow-2xl cursor-default animate-fade-in"
         onClick={(e) => e.stopPropagation()}
         id="admin-security-modal-box"
       >
@@ -80,7 +80,7 @@ export const AdminSecurityModal: React.FC<AdminSecurityModalProps> = ({
           <ShieldCheck className="w-6 h-6" />
         </div>
 
-        <h3 className="text-lg font-bold text-center text-white mb-1">
+        <h3 className="text-lg font-bold text-center text-slate-900 mb-1">
           管理員身分安全驗證
         </h3>
         <p className="text-slate-400 text-xs text-center leading-relaxed mb-5">
@@ -109,7 +109,7 @@ export const AdminSecurityModal: React.FC<AdminSecurityModalProps> = ({
                   if (errorMessage) setErrorMessage(null);
                 }}
                 placeholder="輸入管理金鑰以解鎖"
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-blue-400 transition-colors"
+                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-slate-900 text-xs placeholder:text-slate-500 focus:outline-none focus:border-blue-400 transition-colors"
                 id="admin-security-key-input"
               />
               <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -127,7 +127,7 @@ export const AdminSecurityModal: React.FC<AdminSecurityModalProps> = ({
             <button
               type="submit"
               disabled={busy}
-              className="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-98 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all disabled:opacity-50"
+              className="keep-light-text flex-1 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-98 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all disabled:opacity-50"
               id="admin-security-submit-btn"
             >
               {busy ? (

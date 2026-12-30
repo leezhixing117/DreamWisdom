@@ -344,7 +344,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <Sparkles className="w-3.5 h-3.5 text-sky-600" />
                   <span>記夢引導（點擊帶入提示詞）：</span>
                 </span>
-                <span className="text-[11px] text-slate-400 font-normal">快速建立夢境骨架</span>
+                <span className="text-[11px] text-slate-600 font-medium">快速建立夢境骨架</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 <button
@@ -437,7 +437,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 placeholder="寫低你醒來記得嘅夢境片段……夢見邊個、喺邊度、當時心情如何？（字數限制：最少 30 字，最多 200 字；亦可點擊上方引導或下方意象詞直接插入）"
                 id="hero-dream-textarea"
                 rows={4}
-                className={`w-full bg-slate-50/70 focus:bg-white border rounded-2xl text-slate-900 placeholder:text-slate-400 text-sm sm:text-base p-4 focus:outline-none resize-none leading-relaxed transition-all shadow-inner ${
+                className={`w-full bg-slate-50/70 focus:bg-white border rounded-2xl text-slate-900 placeholder:text-slate-600 text-sm sm:text-base p-4 focus:outline-none resize-none leading-relaxed transition-all shadow-inner ${
                   isShaking
                     ? 'animate-shake border-rose-500 ring-2 ring-rose-300 bg-rose-50/30'
                     : 'border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
@@ -578,7 +578,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   onClick={handleStartAnalysis}
                   className={`min-h-[46px] w-full sm:w-auto px-7 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm ${
                     isTooShort
-                      ? 'bg-slate-200 hover:bg-rose-50 text-slate-400 hover:text-rose-700 border border-slate-200 hover:border-rose-300'
+                      ? 'bg-slate-200 hover:bg-rose-50 text-slate-700 hover:text-rose-800 border border-slate-300 hover:border-rose-300'
                       : 'bg-sky-600 hover:bg-sky-700 active:scale-98 text-white ring-2 ring-sky-200'
                   }`}
                   id="hero-cta-record-btn"

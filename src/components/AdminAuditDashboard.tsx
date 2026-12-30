@@ -340,7 +340,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
       )}
 
       {/* Main Header & Permissions Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-950/40 via-[#180f2e]/50 to-indigo-950/30 border border-purple-500/30 space-y-4">
+      <div className="keep-light-text p-5 rounded-2xl bg-gradient-to-r from-purple-950/40 via-[#180f2e]/50 to-indigo-950/30 border border-purple-500/30 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 shadow-inner">
@@ -356,7 +356,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                   實時審計日誌在線
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
                 高級管理員全景數據監控中心
               </h2>
               <p className="text-xs text-[#cbd2ef] mt-0.5">
@@ -417,7 +417,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
               </span>
             </div>
             <div className="flex items-baseline gap-2 mt-2">
-              <span className="text-2xl font-extrabold text-white font-mono">{totalLoginsCount}</span>
+              <span className="text-2xl font-extrabold text-slate-900 font-mono">{totalLoginsCount}</span>
               <span className="text-xs text-[#cbd2ef]">次累計登入</span>
             </div>
             <div className="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-[#cbd2ef]">
@@ -445,7 +445,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
               </span>
             </div>
             <div className="flex items-baseline gap-2 mt-2">
-              <span className="text-2xl font-extrabold text-white font-mono">{totalAdViewsCount}</span>
+              <span className="text-2xl font-extrabold text-slate-900 font-mono">{totalAdViewsCount}</span>
               <span className="text-xs text-[#cbd2ef]">次播放完畢</span>
             </div>
             <div className="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-[#cbd2ef]">
@@ -473,7 +473,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
               </span>
             </div>
             <div className="flex items-baseline gap-2 mt-2">
-              <span className="text-2xl font-extrabold text-white font-mono">{totalShopVisitsCount}</span>
+              <span className="text-2xl font-extrabold text-slate-900 font-mono">{totalShopVisitsCount}</span>
               <span className="text-xs text-[#cbd2ef]">人次進入選物店</span>
             </div>
             <div className="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-[#cbd2ef]">
@@ -568,14 +568,14 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
       {activeSubTab === 'logins' && (
         <div className="space-y-4 animate-fade-in" id="audit-logins-view">
           {/* Search & Filter Bar */}
-          <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div className="keep-light-text p-3.5 rounded-2xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[220px]">
               <input
                 type="text"
                 value={loginSearch}
                 onChange={(e) => setLoginSearch(e.target.value)}
                 placeholder="搜尋登入人員 Email、姓名、IP 位址..."
-                className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-purple-400"
+                className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-slate-900 text-xs placeholder:text-white/30 focus:outline-none focus:border-purple-400"
               />
               <Search className="w-4 h-4 text-white/40 absolute left-3 top-2.5" />
             </div>
@@ -587,7 +587,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                 <select
                   value={loginRoleFilter}
                   onChange={(e) => setLoginRoleFilter(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-purple-400 cursor-pointer"
+                  className="keep-light-text px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-purple-400 cursor-pointer"
                 >
                   <option value="all">全部等級</option>
                   <option value="super_admin">高級管理員 (Super Admin)</option>
@@ -603,7 +603,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                 <select
                   value={loginDateFilter}
                   onChange={(e) => setLoginDateFilter(e.target.value as any)}
-                  className="px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-purple-400 cursor-pointer"
+                  className="keep-light-text px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-purple-400 cursor-pointer"
                 >
                   <option value="all">歷史所有記錄</option>
                   <option value="today">今日登入</option>
@@ -630,7 +630,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
           {/* Members Overview Summary Cards */}
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-purple-400" />
                 <span>註冊會員累積登入活躍度統計</span>
               </h3>
@@ -645,10 +645,10 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                   <div
                     key={u.id}
                     onClick={() => setLoginSearch(u.email)}
-                    className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-purple-400/50 transition-all cursor-pointer group"
+                    className="keep-light-text p-3 rounded-xl bg-black/40 border border-white/10 hover:border-purple-400/50 transition-all cursor-pointer group"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
+                      <span className="text-xs font-bold text-slate-900 group-hover:text-purple-300 transition-colors">
                         {u.display_name || u.email.split('@')[0]}
                       </span>
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono border ${
@@ -687,7 +687,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
           </div>
 
           {/* Detailed Logins Table */}
-          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/40">
+          <div className="keep-light-text overflow-x-auto rounded-2xl border border-white/10 bg-black/40">
             <table className="w-full text-left text-xs text-[#cbd2ef]">
               <thead className="bg-white/5 border-b border-white/10 text-[#aab3d2] text-[11px] uppercase tracking-wider font-mono">
                 <tr>
@@ -712,7 +712,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                     const normRole = normalizeRole(record.role);
                     return (
                       <tr key={record.id} className="hover:bg-white/[0.03] transition-colors">
-                        <td className="py-3 px-3.5 font-mono text-white text-[11px] whitespace-nowrap">
+                        <td className="py-3 px-3.5 font-mono text-slate-900 text-[11px] whitespace-nowrap">
                           <div className="flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5 text-purple-400" />
                             <span>{formatDateTime(record.loginAt)}</span>
@@ -720,7 +720,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                         </td>
 
                         <td className="py-3 px-3.5">
-                          <div className="font-semibold text-white">
+                          <div className="font-semibold text-slate-900">
                             {record.displayName || record.email.split('@')[0]}
                           </div>
                           <div className="text-[11px] text-[#aab3d2] font-mono">{record.email}</div>
@@ -803,7 +803,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
             {/* Left: Views per Advertisement */}
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                   <Flame className="w-4 h-4 text-amber-400" />
                   <span>各廣告短片播放次數排行</span>
                 </h3>
@@ -819,9 +819,9 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                   adPerformanceSummary.map((ad, idx) => {
                     const percent = Math.min(100, Math.round((ad.count / Math.max(1, totalAdViewsCount)) * 100));
                     return (
-                      <div key={ad.title} className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
+                      <div key={ad.title} className="keep-light-text p-3 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-white flex items-center gap-1.5">
+                          <span className="font-semibold text-slate-900 flex items-center gap-1.5">
                             <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[10px] flex items-center justify-center">
                               {idx + 1}
                             </span>
@@ -852,7 +852,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
             {/* Right: Per-User Ad Watch Contributors */}
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                   <Star className="w-4 h-4 text-amber-400" />
                   <span>會員收看廣告與賺星排行榜</span>
                 </h3>
@@ -867,10 +867,10 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                     <div
                       key={u.id}
                       onClick={() => setAdSearch(u.email)}
-                      className="p-2.5 rounded-xl bg-black/40 border border-white/10 hover:border-amber-400/40 flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer"
+                      className="keep-light-text p-2.5 rounded-xl bg-black/40 border border-white/10 hover:border-amber-400/40 flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <div className="font-semibold text-white truncate flex items-center gap-1.5">
+                        <div className="font-semibold text-slate-900 truncate flex items-center gap-1.5">
                           <span>{u.display_name || u.email.split('@')[0]}</span>
                           <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-white/70">
                             {getRoleDisplayName(normRole)}
@@ -897,14 +897,14 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
           </div>
 
           {/* Search & Filter Bar */}
-          <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div className="keep-light-text p-3.5 rounded-2xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[220px]">
               <input
                 type="text"
                 value={adSearch}
                 onChange={(e) => setAdSearch(e.target.value)}
                 placeholder="搜尋收看者 Email、姓名、廣告影片名稱..."
-                className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-amber-400"
+                className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-slate-900 text-xs placeholder:text-white/30 focus:outline-none focus:border-amber-400"
               />
               <Search className="w-4 h-4 text-white/40 absolute left-3 top-2.5" />
             </div>
@@ -915,7 +915,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
               <select
                 value={adVideoFilter}
                 onChange={(e) => setAdVideoFilter(e.target.value)}
-                className="px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400 cursor-pointer"
+                className="keep-light-text px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400 cursor-pointer"
               >
                 <option value="all">全部廣告短片</option>
                 {adPerformanceSummary.map((ad) => (
@@ -941,7 +941,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
           </div>
 
           {/* Detailed Ad Watch Records Table */}
-          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/40">
+          <div className="keep-light-text overflow-x-auto rounded-2xl border border-white/10 bg-black/40">
             <table className="w-full text-left text-xs text-[#cbd2ef]">
               <thead className="bg-white/5 border-b border-white/10 text-[#aab3d2] text-[11px] uppercase tracking-wider font-mono">
                 <tr>
@@ -966,7 +966,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                     const normRole = normalizeRole(record.userRole);
                     return (
                       <tr key={record.id} className="hover:bg-white/[0.03] transition-colors">
-                        <td className="py-3 px-3.5 font-mono text-white text-[11px] whitespace-nowrap">
+                        <td className="py-3 px-3.5 font-mono text-slate-900 text-[11px] whitespace-nowrap">
                           <div className="flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5 text-amber-400" />
                             <span>{formatDateTime(record.watchedAt)}</span>
@@ -974,7 +974,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                         </td>
 
                         <td className="py-3 px-3.5">
-                          <div className="font-semibold text-white flex items-center gap-1.5">
+                          <div className="font-semibold text-slate-900 flex items-center gap-1.5">
                             <span>{record.userDisplayName || record.userEmail.split('@')[0]}</span>
                             <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-white/70">
                               {getRoleDisplayName(normRole)}
@@ -984,7 +984,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                         </td>
 
                         <td className="py-3 px-3.5">
-                          <div className="font-semibold text-white max-w-[240px] truncate" title={record.adTitle}>
+                          <div className="font-semibold text-slate-900 max-w-[240px] truncate" title={record.adTitle}>
                             {record.adTitle}
                           </div>
                         </td>
@@ -1029,7 +1029,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
             {/* Left: Entry Channel Breakdown */}
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                   <TrendingUp className="w-4 h-4 text-emerald-400" />
                   <span>入選物店導流渠道分佈</span>
                 </h3>
@@ -1042,9 +1042,9 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                 {shopChannelBreakdown.map((item) => {
                   const percent = Math.min(100, Math.round((item.count / Math.max(1, totalShopVisitsCount)) * 100));
                   return (
-                    <div key={item.key} className="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-1">
+                    <div key={item.key} className="keep-light-text p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-white font-medium">{item.label}</span>
+                        <span className="text-slate-900 font-medium">{item.label}</span>
                         <span className="font-mono text-emerald-300 font-bold">{item.count} 人次 ({percent}%)</span>
                       </div>
                       <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
@@ -1062,7 +1062,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
             {/* Right: Visitor Frequency Overview */}
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                   <ShoppingBag className="w-4 h-4 text-emerald-400" />
                   <span>會員進店選物頻次統計</span>
                 </h3>
@@ -1077,10 +1077,10 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                     <div
                       key={u.id}
                       onClick={() => setShopSearch(u.email)}
-                      className="p-2.5 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-400/40 flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer"
+                      className="keep-light-text p-2.5 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-400/40 flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <div className="font-semibold text-white truncate flex items-center gap-1.5">
+                        <div className="font-semibold text-slate-900 truncate flex items-center gap-1.5">
                           <span>{u.display_name || u.email.split('@')[0]}</span>
                           <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-white/70">
                             {getRoleDisplayName(normRole)}
@@ -1105,14 +1105,14 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
           </div>
 
           {/* Search & Filter Bar */}
-          <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div className="keep-light-text p-3.5 rounded-2xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[220px]">
               <input
                 type="text"
                 value={shopSearch}
                 onChange={(e) => setShopSearch(e.target.value)}
                 placeholder="搜尋訪客 Email、姓名、目標商品名稱、夢境情境..."
-                className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-emerald-400"
+                className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-slate-900 text-xs placeholder:text-white/30 focus:outline-none focus:border-emerald-400"
               />
               <Search className="w-4 h-4 text-white/40 absolute left-3 top-2.5" />
             </div>
@@ -1123,7 +1123,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
               <select
                 value={shopSourceFilter}
                 onChange={(e) => setShopSourceFilter(e.target.value)}
-                className="px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-400 cursor-pointer"
+                className="keep-light-text px-2.5 py-1.5 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-400 cursor-pointer"
               >
                 <option value="all">全部導流渠道</option>
                 <option value="workspace_recommend">夢境解析報告推薦導流</option>
@@ -1149,7 +1149,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
           </div>
 
           {/* Detailed Shop Visits Table */}
-          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/40">
+          <div className="keep-light-text overflow-x-auto rounded-2xl border border-white/10 bg-black/40">
             <table className="w-full text-left text-xs text-[#cbd2ef]">
               <thead className="bg-white/5 border-b border-white/10 text-[#aab3d2] text-[11px] uppercase tracking-wider font-mono">
                 <tr>
@@ -1173,7 +1173,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                     const normRole = normalizeRole(record.userRole);
                     return (
                       <tr key={record.id} className="hover:bg-white/[0.03] transition-colors">
-                        <td className="py-3 px-3.5 font-mono text-white text-[11px] whitespace-nowrap">
+                        <td className="py-3 px-3.5 font-mono text-slate-900 text-[11px] whitespace-nowrap">
                           <div className="flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5 text-emerald-400" />
                             <span>{formatDateTime(record.enteredAt)}</span>
@@ -1181,7 +1181,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
                         </td>
 
                         <td className="py-3 px-3.5">
-                          <div className="font-semibold text-white">
+                          <div className="font-semibold text-slate-900">
                             {record.userDisplayName || record.userEmail?.split('@')[0] || '訪客'}
                           </div>
                           <div className="text-[11px] text-[#aab3d2] font-mono">
@@ -1218,7 +1218,7 @@ export const AdminAuditDashboard: React.FC<AdminAuditDashboardProps> = ({
 
                         <td className="py-3 px-3.5">
                           {record.targetProductName ? (
-                            <div className="font-semibold text-white max-w-[220px] truncate" title={record.targetProductName}>
+                            <div className="font-semibold text-slate-900 max-w-[220px] truncate" title={record.targetProductName}>
                               🌿 {record.targetProductName}
                             </div>
                           ) : (

@@ -147,7 +147,7 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
       id="therapeutic-support-modal-overlay"
     >
       <div
-        className="w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0d1022] border border-[#78e1b5]/35 rounded-3xl relative shadow-2xl overflow-hidden text-left"
+        className="keep-light-text w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0d1022] border border-[#78e1b5]/35 rounded-3xl relative shadow-2xl overflow-hidden text-left"
         id="therapeutic-support-modal-container"
       >
         {/* Glow Ambient */}
@@ -169,7 +169,7 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
                   根據客人需要、專長、地區與狀態智能推薦
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mt-1">
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 mt-1">
                 心靈、睡眠與夢境治療師推薦庫
               </h3>
             </div>
@@ -228,7 +228,7 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
           </div>
 
           {/* FILTER SECTION 2: 專長、地區、狀態、搜尋欄 */}
-          <div className="p-4 rounded-2xl bg-[#080a15] border border-white/10 space-y-3">
+          <div className="keep-light-text p-4 rounded-2xl bg-[#080a15] border border-white/10 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               {/* Filter: Specialty */}
               <div>
@@ -238,11 +238,11 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
                 <select
                   value={selectedSpecialty}
                   onChange={(e) => setSelectedSpecialty(e.target.value)}
-                  className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                  className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                 >
-                  <option value="all" className="bg-[#0e1224]">全部專長</option>
+                  <option value="all" className="keep-light-text bg-[#0e1224]">全部專長</option>
                   {allSpecialties.map((s) => (
-                    <option key={s} value={s} className="bg-[#0e1224]">{s}</option>
+                    <option key={s} value={s} className="keep-light-text bg-[#0e1224]">{s}</option>
                   ))}
                 </select>
               </div>
@@ -255,16 +255,16 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
                 <select
                   value={selectedRegion}
                   onChange={(e) => setSelectedRegion(e.target.value)}
-                  className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                  className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                 >
-                  <option value="all" className="bg-[#0e1224]">全部地區</option>
-                  <option value="香港" className="bg-[#0e1224]">香港全區</option>
-                  <option value="旺角" className="bg-[#0e1224]">香港 · 旺角</option>
-                  <option value="銅鑼灣" className="bg-[#0e1224]">香港 · 銅鑼灣</option>
-                  <option value="中環" className="bg-[#0e1224]">香港 · 中環</option>
-                  <option value="尖沙咀" className="bg-[#0e1224]">香港 · 尖沙咀</option>
-                  <option value="台灣" className="bg-[#0e1224]">台灣 · 台北</option>
-                  <option value="線上視像" className="bg-[#0e1224]">線上視像 (Zoom / Meet)</option>
+                  <option value="all" className="keep-light-text bg-[#0e1224]">全部地區</option>
+                  <option value="香港" className="keep-light-text bg-[#0e1224]">香港全區</option>
+                  <option value="旺角" className="keep-light-text bg-[#0e1224]">香港 · 旺角</option>
+                  <option value="銅鑼灣" className="keep-light-text bg-[#0e1224]">香港 · 銅鑼灣</option>
+                  <option value="中環" className="keep-light-text bg-[#0e1224]">香港 · 中環</option>
+                  <option value="尖沙咀" className="keep-light-text bg-[#0e1224]">香港 · 尖沙咀</option>
+                  <option value="台灣" className="keep-light-text bg-[#0e1224]">台灣 · 台北</option>
+                  <option value="線上視像" className="keep-light-text bg-[#0e1224]">線上視像 (Zoom / Meet)</option>
                 </select>
               </div>
 
@@ -276,12 +276,12 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                  className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                 >
-                  <option value="all" className="bg-[#0e1224]">全部狀態</option>
-                  <option value="available" className="bg-[#0e1224]">🟢 可即時預約</option>
-                  <option value="busy" className="bg-[#0e1224]">🟡 預約爆滿</option>
-                  <option value="rest" className="bg-[#0e1224]">⚪ 休假中</option>
+                  <option value="all" className="keep-light-text bg-[#0e1224]">全部狀態</option>
+                  <option value="available" className="keep-light-text bg-[#0e1224]">🟢 可即時預約</option>
+                  <option value="busy" className="keep-light-text bg-[#0e1224]">🟡 預約爆滿</option>
+                  <option value="rest" className="keep-light-text bg-[#0e1224]">⚪ 休假中</option>
                 </select>
               </div>
 
@@ -296,7 +296,7 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
                     value={searchKeyword}
                     onChange={(e) => setSearchKeyword(e.target.value)}
                     placeholder="如：頌缽、Amy、榮格..."
-                    className="w-full text-xs px-3 py-2 pr-8 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5] placeholder-[#626e8e]"
+                    className="w-full text-xs px-3 py-2 pr-8 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5] placeholder-[#626e8e]"
                   />
                   {searchKeyword && (
                     <button
@@ -343,7 +343,7 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
             {recommendedTherapists.length === 0 ? (
               <div className="p-8 text-center rounded-3xl bg-white/[0.02] border border-white/10 space-y-3">
                 <AlertCircle className="w-8 h-8 text-amber-400 mx-auto" />
-                <h4 className="text-base font-bold text-white">暫無完全符合該篩選組合的治療師</h4>
+                <h4 className="text-base font-bold text-slate-900">暫無完全符合該篩選組合的治療師</h4>
                 <p className="text-xs text-[#8d97b5]">
                   請嘗試放寬「專長」或「地區」篩選，或選擇「線上視像 (Zoom)」以瀏覽更多專家。
                 </p>
@@ -395,7 +395,7 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
 
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <h4 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <h4 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                               <span>{therapist.name}</span>
                               {therapist.rating && (
                                 <span className="inline-flex items-center gap-0.5 text-xs text-amber-300 font-semibold bg-amber-400/10 px-2 py-0.5 rounded-md">
@@ -530,21 +530,21 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
 
           {/* Self-Care Techniques & Emergency Help Accordion */}
           <div className="pt-4 border-t border-white/10 space-y-3">
-            <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#78e1b5]" />
               <span>日常自主撫平練習 (Self-Care Guide)</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
-                <b className="text-white block mb-1">意象重寫療法 (IRT)</b>
+                <b className="text-slate-900 block mb-1">意象重寫療法 (IRT)</b>
                 <p className="text-[#aab3d2] text-[11px] leading-relaxed">
                   在白天清醒時把噩夢結尾改寫成平安結局（如遇黑影追逐時轉身平靜對話或走進溫暖寺廟），每晚睡前於腦海預演。
                 </p>
               </div>
 
               <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
-                <b className="text-white block mb-1">睡前 4-7-8 腹式呼吸</b>
+                <b className="text-slate-900 block mb-1">睡前 4-7-8 腹式呼吸</b>
                 <p className="text-[#aab3d2] text-[11px] leading-relaxed">
                   吸氣 4 秒、屏氣 7 秒、吐氣 8 秒。讓副交感神經重新主導，向大腦釋放「此刻的我身在安全居所」的信號。
                 </p>
@@ -553,19 +553,19 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
 
             {/* 24-Hour Hotlines */}
             <div className="p-3.5 rounded-2xl bg-[#aa9cff]/10 border border-[#aa9cff]/20 text-xs">
-              <div className="font-bold text-white flex items-center gap-1.5 mb-2">
+              <div className="font-bold text-slate-900 flex items-center gap-1.5 mb-2">
                 <Phone className="w-3.5 h-3.5 text-[#aa9cff]" />
                 如感到極度痛苦或難以承受，請即撥打 24 小時免費求助熱線：
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="p-2 rounded-lg bg-black/40">
+                <div className="keep-light-text p-2 rounded-lg bg-black/40">
                   <span className="text-[10px] text-[#8d97b5] block">香港地區</span>
-                  <div className="text-white font-mono">情緒通熱線：18111 (24小時免費)</div>
+                  <div className="text-slate-900 font-mono">情緒通熱線：18111 (24小時免費)</div>
                   <div className="text-[#aab3d2] text-[11px]">撒瑪利亞防止自殺會：2389 2222</div>
                 </div>
-                <div className="p-2 rounded-lg bg-black/40">
+                <div className="keep-light-text p-2 rounded-lg bg-black/40">
                   <span className="text-[10px] text-[#8d97b5] block">台灣地區</span>
-                  <div className="text-white font-mono">衛生福利部安心專線：1925 (24小時)</div>
+                  <div className="text-slate-900 font-mono">衛生福利部安心專線：1925 (24小時)</div>
                   <div className="text-[#aab3d2] text-[11px]">生命線協談專線：1995</div>
                 </div>
               </div>
@@ -574,7 +574,7 @@ export const TherapeuticSupportModal: React.FC<TherapeuticSupportModalProps> = (
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-white/10 bg-[#080a15] flex items-center justify-between gap-3 shrink-0">
+        <div className="keep-light-text p-4 border-t border-white/10 bg-[#080a15] flex items-center justify-between gap-3 shrink-0">
           <span className="text-xs text-[#8d97b5] hidden sm:inline">
             所有資料由管理員審核把關 · 預約與收費由治療師直接對接
           </span>
