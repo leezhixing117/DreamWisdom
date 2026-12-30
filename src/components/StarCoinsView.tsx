@@ -835,7 +835,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
       </div>
 
       {/* 9. Bottom Navigation Callout */}
-      <div className="keep-light-text p-6 rounded-3xl bg-gradient-to-r from-purple-950/40 via-[#13112a] to-[#0c0d1c] border border-[#aa9cff]/30 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
+      <div className="keep-light-text p-6 rounded-3xl bg-gradient-to-r from-[#2a1848] via-[#13112a] to-[#0c0d1c] border border-[#aa9cff]/30 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
         <div className="space-y-1 text-center md:text-left">
           <div className="text-sm sm:text-base font-bold text-slate-900 flex items-center justify-center md:justify-start gap-2">
             <Compass className="w-4 h-4 text-amber-400" />
