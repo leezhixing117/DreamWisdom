@@ -39,10 +39,10 @@ interface HomeViewProps {
 // 夢境類型選項
 const DREAM_CATEGORIES = [
   { id: 'ordinary', label: '普通夢境' },
-  { id: 'nightmare', label: '惡夢 (Nightmare)' },
-  { id: 'recurrent', label: '重複夢 (Recurrent Dream)' },
-  { id: 'lucid', label: '清醒夢 (Lucid Dream)' },
-  { id: 'wish', label: '願望滿足夢 (Wish Fulfillment)' },
+  { id: 'nightmare', label: '惡夢' },
+  { id: 'recurrent', label: '重複夢' },
+  { id: 'lucid', label: '清醒夢' },
+  { id: 'wish', label: '願望滿足夢' },
 ];
 
 // 常用快速意象晶片
@@ -81,11 +81,26 @@ const TAG_CATEGORIES = [
   },
 ];
 
+const FULL_DISCLAIMER =
+  '⚠️重要聲明：DreamWisdom 係基於榮格心理學嘅自我反思工具，並非醫療診斷，亦唔提供吉凶預測、算命服務。如果長期受惡夢、焦慮、失眠影響日常生活，建議聯絡香港註冊心理專業人士尋求協助。';
+
+const SHORT_DISCLAIMER =
+  '本平台只做心理自我反思，並非醫療診斷，亦唔係算命或吉凶預測。';
+
+const PRIVACY_PROMISE = '絕不用於 AI 訓練・保證私隱安全';
+
+const STAR_CHART_NOTE =
+  '星圖共時性屬輔助視角，核心解讀仍然以榮格心理學為主，星圖內容不屬科學心理學範疇。';
+
+const DATA_HANDLING_NOTE =
+  '未登入使用網頁版時，夢境記錄會儲存在你目前瀏覽器的本地儲存。登入後，夢境記錄會同步儲存到你的雲端帳戶，並經 HTTPS 傳輸。你可以隨時刪除單條夢境記錄，或清空本機已儲存的夢境記錄。';
+
 export const HomeView: React.FC<HomeViewProps> = ({
   currentUser,
   onStartWithDream,
   onGoToApp,
   onGoToPricing,
+  onGoToPrivacy,
   therapists,
 }) => {
   // 本地 LocalStorage 草稿儲存與即時恢復
@@ -106,10 +121,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
   // 意象標籤選取狀態（高亮與可移除）
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
-  // 是否展開詳細四類意象標籤面板
-  const [showDetailedTags, setShowDetailedTags] = useState(false);
+  // 是否展開詳細四類意象標籤面板（預設展開）
+  const [showDetailedTags, setShowDetailedTags] = useState(true);
+  const [tagInsertFlash, setTagInsertFlash] = useState(false);
 
-  // 驗證失敗文字框晃動動畫視覺回饋（少於 30 字點擊時觸發）
+  // 驗證失敗文字框晃動動畫視覺回饋（少於 10 字點擊時觸發）
   const [isShaking, setIsShaking] = useState(false);
 
   const [isTherapeuticOpen, setIsTherapeuticOpen] = useState(false);
@@ -183,6 +199,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }
 
     setSelectedTags((prev) => [...prev, tagLabel]);
+    setTagInsertFlash(true);
+    window.setTimeout(() => setTagInsertFlash(false), 700);
 
     if (!textarea) {
       const nextText = draftDream ? `${draftDream} ${tagText}` : tagText;
@@ -190,6 +208,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
       try {
         localStorage.setItem('dreamwisdom_draft_dream', nextText);
       } catch {}
+      setTagInsertFlash(true);
+      window.setTimeout(() => setTagInsertFlash(false), 700);
       return;
     }
 
@@ -212,10 +232,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }
   };
 
-  // 提交解夢（不足30字時觸發 shake 動畫及焦點提示）
+  // 提交解夢（不足 10 字不可提交；10-29 字可提交並顯示溫和提示）
   const handleStartAnalysis = () => {
     const trimmed = draftDream.trim();
-    if (trimmed.length < 30) {
+    if (trimmed.length < 10) {
       setIsShaking(true);
       if (textareaRef.current) {
         textareaRef.current.focus();
@@ -227,6 +247,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
       return;
     }
     onStartWithDream(trimmed, includeStarChart);
+  };
+
+  const scrollToDreamForm = () => {
+    document.getElementById('recorddream')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => textareaRef.current?.focus(), 250);
   };
 
   // FAQ 展開/收起切換
@@ -245,28 +270,39 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const faqItems = [
     {
       id: 'theory',
-      q: 'DreamWisdom 解夢是基於甚麼理論？',
+      q: 'DreamWisdom 解夢係基於什麼理論？',
       a: 'DreamWisdom 嚴格立足於瑞士心理學泰斗卡爾·榮格（Carl Jung）的原型（Archetypes）與集體潛意識理論、心理投射與補償機轉。我哋將夢境視為「清醒自我的鏡像反思」，只做心理層面的自我反思，絕不涉及任何玄學吉凶、發達算命預測。',
     },
     {
       id: 'privacy',
       q: '我嘅夢境資料會唔會被公開或者用作 AI 訓練？',
-      a: '絕絕對對唔會！你輸入嘅夢境內容享有最高等級端對端個人私隱保護，絕不用於任何公開或商業 AI 大模型訓練，亦唔會交畀任何第三方。你可以隨時喺「我的夢庫」中刪除單條或全部記錄。',
+      a: `絕絕對對唔會！你輸入嘅夢境內容享有最高等級個人私隱保護，絕不用於任何公開或商業 AI 大模型訓練，亦唔會交畀任何第三方。${PRIVACY_PROMISE}。${DATA_HANDLING_NOTE}你可以隨時喺「我的夢庫」中刪除單條記錄。詳情請參閱私隱政策頁。`,
     },
     {
       id: 'length',
-      q: '點解夢境輸入限制喺 30 至 200 字？',
-      a: '心理學研究顯示，少於 30 字往往缺乏具體的情緒、人際或環境細節，容易產生空泛解讀；而 200 字以內的精煉文字，能幫助你喺醒來第一時間捕捉最核心嘅潛意識意象與主觀張力，令 AI 榮格分析更精確貼近你當下嘅心理狀態。',
+      q: '點解夢境輸入建議 30‑200 字，而唔係強制？',
+      a: '30‑200 字係建議範圍，並唔係強制門檻。只要寫低至少 10 個字，就算只係零碎片段都可以提交。寫得愈多人物、場景同情緒細節，AI 分析就愈貼近你當下嘅狀況。',
     },
     {
       id: 'star',
       q: '星圖解析係點樣運作？需要額外收費嗎？',
-      a: '星圖解析為可選附加功能，預設關閉。勾選後，AI 會結合天體宿位與榮格「共時性（Synchronicity）」視角解構夢境。付費會員更可進入專屬工作台使用旋轉星盤獲取今日生活小貼士，並自由選擇是否納入夢境作深入分析。',
+      a: `星圖解析為可選附加功能，預設關閉。勾選後，AI 會結合天體宿位與榮格「共時性（Synchronicity）」視角解構夢境。付費會員更可進入專屬工作台使用旋轉星盤獲取今日生活小貼士，並自由選擇是否納入夢境作深入分析。旋轉星盤屬付費會員專區功能；一般附加星圖解析本身係可選勾選，網站現有說明並無另外列出單次星圖收費。${STAR_CHART_NOTE}`,
+    },
+    {
+      id: 'medical',
+      q: '如果我長期被惡夢、失眠困擾，平台可以代替心理醫生嗎？',
+      a: '唔可以。DreamWisdom 只係自我反思工具，並非醫療診斷，亦不能代替心理學家或醫生。如果長期受惡夢、焦慮、失眠影響日常生活，請聯絡香港註冊心理專業人士尋求協助。',
+    },
+    {
+      id: 'app',
+      q: '網頁版同 App 版本有什麼分別？夢境記錄可以互通嗎？',
+      a: '目前 DreamWisdom 只提供網頁版，並沒有另外推出獨立手機 App。因此亦沒有網頁版與 App 之間的記錄互通功能。未登入時，記錄留在你而家用緊嘅瀏覽器；登入後，記錄會同步到你的雲端帳戶。',
     },
   ];
 
   const currentLength = draftDream.length;
-  const isTooShort = currentLength < 30;
+  const isBelowMinimum = currentLength < 10;
+  const isBelowRecommended = currentLength >= 10 && currentLength < 30;
   const isAtLimit = currentLength >= 200;
 
   return (
@@ -281,39 +317,44 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <p className="font-script text-[42px] sm:text-[56px] leading-none text-[#075985]">DreamWisdom</p>
             <h1
               id="hero-title"
-              className="dream-hero-title text-4xl sm:text-5xl md:text-6xl mt-1"
+              className="dream-hero-title text-2xl sm:text-3xl md:text-4xl mt-2 leading-snug"
             >
-              我的夢境
+              DreamWisdom｜廣東話記夢，用榮格心理學解讀你的潛意識
             </h1>
-            <p className="mt-3 text-sm sm:text-base font-semibold text-[#0C4A6E] flex items-center justify-center md:justify-start gap-2">
-              <span aria-hidden="true">✦</span>
-              <span>每一個夢，都是潛意識留給你的信</span>
-              <span aria-hidden="true">✦</span>
+            <p className="mt-3 text-sm sm:text-base font-semibold text-[#0C4A6E] leading-relaxed">
+              記低你的夢境片段，獲得潛意識自我反思。唔係算命，唔講吉凶，只做內心覺察；唔屬醫療診斷，夢魘困擾請尋求專業心理支援。
             </p>
           </div>
         </div>
 
-        {/* 副標題第一行：別人解讀你的夢。我們記得你的夢。 */}
-        <h2 className="font-sans font-bold text-lg sm:text-2xl text-[#0B3A5B] tracking-tight mt-3 mb-2 text-center">
-          別人解讀你的夢。我們記得你的夢。
-        </h2>
-
-        {/* 副標題第二行：核心理念說明 */}
-        <p className="font-sans text-xs sm:text-sm text-[#1E4A6D] max-w-2xl mx-auto leading-relaxed mb-4 text-center">
-          DreamWisdom 唔係憑空估，而係從榮格原型心理學找出相應理論，結合你過往夢境，整理可能值得留意嘅潛意識訊息。
-        </p>
-
-        {/* ============================================================ */}
-        {/* ⚠️ 重要提醒 合併到副標題下方，簡潔不顯眼（不用頁面太明顯） ⚠️ */}
-        {/* ============================================================ */}
-        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-[#24506E] max-w-2xl mx-auto mb-6 text-center px-2">
-          <span>⚠️ 溫馨提醒：本平台為榮格心理學自我反思工具，非醫療診斷。</span>
+        <div
+          id="first-screen-disclaimer"
+          className="max-w-3xl mx-auto mb-3 px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-left"
+        >
+          <p className="text-xs sm:text-sm text-[#12344D] leading-relaxed font-medium">
+            {SHORT_DISCLAIMER}
+          </p>
           <button
             type="button"
             onClick={() => setIsTherapeuticOpen(true)}
-            className="text-[#0C4A6E] hover:text-[#075985] underline underline-offset-2 transition-colors cursor-pointer shrink-0 font-medium"
+            className="mt-1 text-[#0C4A6E] hover:text-[#075985] underline underline-offset-2 transition-colors cursor-pointer font-medium text-xs"
           >
             若受夢魘困擾，可點此查看香港專業心理支援與熱線
+          </button>
+        </div>
+
+        <div
+          id="first-screen-privacy"
+          className="max-w-3xl mx-auto mb-4 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-left flex flex-wrap items-center gap-x-2 gap-y-1"
+        >
+          <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+          <span className="text-xs sm:text-sm font-semibold text-emerald-900">{PRIVACY_PROMISE}</span>
+          <button
+            type="button"
+            onClick={() => onGoToPrivacy?.()}
+            className="text-xs text-[#075985] underline underline-offset-2 cursor-pointer font-medium"
+          >
+            查看私隱政策
           </button>
         </div>
 
@@ -331,7 +372,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span>記錄今晨夢境片段</span>
               </div>
               <div className="text-xs text-sky-700 font-medium">
-                以廣東話口語輸入即可 · 建議 30-200 字
+                以廣東話口語輸入即可 · 建議 30‑200 字，寫越多細節，AI 分析越貼近；就算只記得零碎片段，都可以輸入。
               </div>
             </div>
 
@@ -384,45 +425,52 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
 
-            {/* 夢境類型選單 */}
-            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-sky-50/50 border border-sky-100 text-xs mb-3">
-              <div className="flex items-center gap-2">
+            {/* 夢境類型：單選卡片 */}
+            <div className="p-2.5 rounded-xl bg-sky-50/50 border border-sky-100 text-xs mb-3" id="home-dream-type-cards">
+              <div className="flex items-center gap-2 mb-2">
                 <Tag className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-                <label htmlFor="home-dream-category" className="font-semibold text-[#0C4A6E] whitespace-nowrap">
-                  夢境類型：
-                </label>
-                <select
-                  id="home-dream-category"
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-slate-800 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-sky-500 cursor-pointer shadow-2xs"
-                >
-                  {DREAM_CATEGORIES.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.label}
-                    </option>
-                  ))}
-                </select>
+                <span className="font-semibold text-[#0C4A6E]">夢境類型：</span>
               </div>
-
-              {draftDream.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (window.confirm('確定要清空當前輸入內容重寫嗎？')) {
-                      setDraftDream('');
-                      setSelectedTags([]);
-                      try {
-                        localStorage.removeItem('dreamwisdom_draft_dream');
-                      } catch {}
-                    }
-                  }}
-                  className="text-[11px] text-[#1E4A6D] hover:text-rose-700 transition-colors flex items-center gap-1 cursor-pointer"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>清空重寫</span>
-                </button>
-              )}
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 mb-2">
+                {DREAM_CATEGORIES.map((cat) => {
+                  const selected = selectedCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.id)}
+                      aria-pressed={selected}
+                      className={`min-h-[40px] px-2 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${
+                        selected
+                          ? 'bg-sky-600 text-white border-sky-700 shadow-sm ring-2 ring-sky-200'
+                          : 'bg-white text-[#0C4A6E] border-sky-200 hover:border-sky-400 hover:bg-sky-50'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex justify-end">
+                {draftDream.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (window.confirm('確定要清空當前輸入內容重寫嗎？')) {
+                        setDraftDream('');
+                        setSelectedTags([]);
+                        try {
+                          localStorage.removeItem('dreamwisdom_draft_dream');
+                        } catch {}
+                      }
+                    }}
+                    className="text-[11px] text-[#1E4A6D] hover:text-rose-700 transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>清空重寫</span>
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* 夢境主要輸入框（30-200字約束 + shake 晃動視覺回饋） */}
@@ -432,12 +480,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 value={draftDream}
                 onChange={handleDreamChange}
                 maxLength={200}
-                placeholder="寫低你醒來記得嘅夢境片段……夢見邊個、喺邊度、當時心情如何？（字數限制：最少 30 字，最多 200 字；亦可點擊上方引導或下方意象詞直接插入）"
+                placeholder="寫低你醒來記得嘅夢境片段……夢見邊個、喺邊度、當時心情如何？（建議 30‑200 字，最少 10 字即可提交；亦可點擊上方引導或下方意象詞直接插入）"
                 id="hero-dream-textarea"
                 rows={4}
                 className={`w-full bg-white/80 focus:bg-white border rounded-[22px] text-[#12344D] placeholder:text-[#24506E] text-sm sm:text-base p-4 focus:outline-none resize-none leading-relaxed transition-all shadow-inner ${
                   isShaking
                     ? 'animate-shake border-rose-500 ring-2 ring-rose-300 bg-rose-50/30'
+                    : tagInsertFlash
+                    ? 'border-sky-500 ring-4 ring-sky-200 bg-sky-50'
                     : 'border-sky-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
                 }`}
               />
@@ -445,13 +495,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
               {/* 實時字數顯示 */}
               <div className="flex flex-wrap items-center justify-between text-xs mt-1 px-1 gap-2">
                 <span className="text-[#1E4A6D] text-[11px]">
-                  {isTooShort ? (
+                  {isBelowMinimum ? (
                     <span className={`font-medium transition-colors ${isShaking ? 'text-rose-600 font-bold' : 'text-amber-800'}`}>
-                      ⚠️ 夢境需要30‑200字，寫多啲細節，AI分析更貼近你嘅狀況。
+                      建議 30‑200 字，寫越多細節，AI 分析越貼近；就算只記得零碎片段，都可以輸入。
+                    </span>
+                  ) : isBelowRecommended ? (
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-medium">
+                      已寫低片段，可以提交；再補充人物、場景或情緒，分析會更貼近。
                     </span>
                   ) : (
                     <span className="text-emerald-700 font-medium">
-                      ✓ 字數符合標準，可隨時點擊下方按鈕提交拆解
+                      ✓ 已達建議字數，可隨時點擊下方按鈕提交拆解
                     </span>
                   )}
                 </span>
@@ -459,32 +513,37 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   className={`font-mono font-bold px-2 py-0.5 rounded-md text-[11px] ${
                     isShaking
                       ? 'bg-rose-200 text-rose-900 animate-pulse'
-                      : isTooShort
+                      : isBelowMinimum
                       ? 'bg-amber-100 text-amber-900'
                       : isAtLimit
                       ? 'bg-rose-100 text-rose-800'
                       : 'bg-sky-100 text-sky-900'
                   }`}
                 >
-                  已輸入：{currentLength} / 30‑200字
+                  已輸入：{currentLength} /（建議 30‑200 字）
                 </span>
               </div>
             </div>
 
             {/* 補充意象詞快速晶片（可點擊插入/移除） */}
-            <div className="mt-3 pt-2.5 border-t border-slate-100">
+            <div className="mt-3 pt-2.5 border-t border-slate-100" id="home-imagery-tags">
               <div className="flex items-center justify-between text-xs text-slate-700 font-bold mb-1.5">
                 <span className="flex items-center gap-1">
-                  <span>✦ 補充意象詞（點擊帶入，高亮可移除）：</span>
+                  <span>補充意象詞（點擊帶入，高亮可移除）</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowDetailedTags(!showDetailedTags)}
-                  className="text-[11px] text-sky-700 hover:text-sky-900 cursor-pointer font-medium"
+                  className="text-[11px] text-sky-700 hover:text-sky-900 cursor-pointer font-medium inline-flex items-center gap-1"
+                  aria-expanded={showDetailedTags}
                 >
-                  {showDetailedTags ? '收起四類標籤 ▲' : '展開四類分類標籤 ▼'}
+                  {showDetailedTags ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  <span>{showDetailedTags ? '收起四類意象詞' : '展開四類意象詞'}</span>
                 </button>
               </div>
+              <p className="text-[11px] text-[#1E4A6D] mb-2 leading-relaxed">
+                點擊意象詞直接插入文字框，快速補充夢境細節，不用自己打字。
+              </p>
 
               {/* 常用快速意象詞 */}
               <div className="flex flex-wrap items-center gap-1.5 text-xs mb-2">
@@ -497,7 +556,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       onClick={() => handleToggleTag(tag.label)}
                       className={`px-2 py-1 rounded-lg border text-xs font-medium cursor-pointer transition-all flex items-center gap-1 ${
                         isSelected
-                          ? 'bg-sky-600 text-white border-sky-600 shadow-xs ring-1 ring-sky-200'
+                          ? 'bg-sky-600 text-white border-sky-700 shadow-md ring-2 ring-sky-300 scale-[1.03]'
                           : 'bg-slate-50 hover:bg-sky-50 text-slate-700 border-slate-200 hover:border-sky-300'
                       }`}
                       title={isSelected ? `點擊移除【${tag.label}】` : `點擊插入【${tag.label}】`}
@@ -559,32 +618,51 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <div className="text-slate-600 mt-0.5 leading-relaxed text-[11px]">
                     結合天體宿位與榮格共時性視角。手動勾選後納入 AI 報告章節；付費會員更可進入工作台使用旋轉星盤深入體驗。
                   </div>
+                  <p className="text-[11px] text-[#0C4A6E] mt-1 leading-relaxed" id="star-chart-note">
+                    {STAR_CHART_NOTE}
+                  </p>
                 </div>
               </label>
             </div>
 
             {/* 底部操作欄 */}
-            <div className="mt-5 pt-3.5 border-t border-sky-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="text-[11px] text-[#1E4A6D] flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                <span>絕不用於 AI 訓練 · 保證私隱安全</span>
-              </div>
+            <div className="mt-5 pt-3.5 border-t border-sky-100 space-y-3">
+              <p className="text-[11px] text-[#12344D] leading-relaxed" id="submit-disclaimer-reminder">
+                {SHORT_DISCLAIMER}
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="text-[11px] text-[#1E4A6D] flex flex-wrap items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  <span>{PRIVACY_PROMISE}</span>
+                  <button
+                    type="button"
+                    onClick={() => onGoToPrivacy?.()}
+                    className="text-[#075985] underline underline-offset-2 cursor-pointer font-medium"
+                  >
+                    查看私隱政策
+                  </button>
+                </div>
 
-              <div className="w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={handleStartAnalysis}
-                  className={`min-h-[46px] w-full sm:w-auto px-7 py-2.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm ${
-                    isTooShort
-                      ? 'bg-slate-200 hover:bg-rose-50 text-[#12344D] hover:text-rose-800 border border-slate-300 hover:border-rose-300'
-                      : 'dream-send-btn'
-                  }`}
-                  id="hero-cta-record-btn"
-                  title={isTooShort ? '未滿30字，點擊查看提示' : '開始AI榮格分析'}
-                >
-                  <Send className="w-4 h-4" />
-                  <span>記錄夢境開始分析</span>
-                </button>
+                <div className="w-full sm:w-auto text-center sm:text-right">
+                  <button
+                    type="button"
+                    onClick={handleStartAnalysis}
+                    disabled={isBelowMinimum}
+                    className={`min-h-[46px] w-full sm:w-auto px-7 py-2.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-sm ${
+                      isBelowMinimum
+                        ? 'bg-slate-200 text-[#12344D] border border-slate-300 cursor-not-allowed'
+                        : 'dream-send-btn cursor-pointer'
+                    }`}
+                    id="hero-cta-record-btn"
+                    title={isBelowMinimum ? '最少輸入 10 字方可提交' : '開始AI榮格分析'}
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>記錄夢境開始分析</span>
+                  </button>
+                  <p className="text-[11px] text-[#1E4A6D] mt-1.5">
+                    建議寫低人物、場景同情緒；至少 10 字即可開始。
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -617,10 +695,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="text-[11px] font-bold font-mono px-2 py-0.5 rounded-full bg-sky-100 text-[#0C4A6E] mb-2">
               STEP 01
             </span>
-            <h3 className="font-celestial-serif font-black text-xl text-[#075985] mb-1">記錄夢境</h3>
-            <p className="text-sm font-bold text-[#0B3A5B] mb-1">醒時速記夢境</p>
+            <h3 className="font-celestial-serif font-black text-xl text-[#075985] mb-1">醒來速記</h3>
             <p className="text-xs text-[#1E4A6D] leading-relaxed">
-              以廣東話寫低醒來第一瞬間嘅場景、人物或情緒片段（30-200字）。
+              一醒就用廣東話寫低夢境片段，幾句都得
             </p>
           </div>
 
@@ -632,10 +709,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="text-[11px] font-bold font-mono px-2 py-0.5 rounded-full bg-sky-100 text-[#0C4A6E] mb-2">
               STEP 02
             </span>
-            <h3 className="font-celestial-serif font-black text-xl text-[#075985] mb-1">AI分析</h3>
-            <p className="text-sm font-bold text-[#0B3A5B] mb-1">榮格心理學拆解</p>
+            <h3 className="font-celestial-serif font-black text-xl text-[#075985] mb-1">AI 拆解</h3>
             <p className="text-xs text-[#1E4A6D] leading-relaxed">
-              AI 根據榮格原型心理學理論，客觀剖析夢境背後的心理補償與壓抑情緒。
+              以榮格原型心理學，分析夢境帶出嘅情緒與補償訊息
             </p>
           </div>
 
@@ -648,11 +724,21 @@ export const HomeView: React.FC<HomeViewProps> = ({
               STEP 03
             </span>
             <h3 className="font-celestial-serif font-black text-xl text-[#075985] mb-1">獲得洞察</h3>
-            <p className="text-sm font-bold text-[#0B3A5B] mb-1">獲得心理反思建議</p>
             <p className="text-xs text-[#1E4A6D] leading-relaxed">
-              獲得【潛意識訊息】與【情緒反思建議】，作為當下生活覺察的溫柔鏡子。
+              得到潛意識訊息同反思建議，做自我參考鏡子
             </p>
           </div>
+        </div>
+
+        <div className="mt-8 flex justify-center" id="mid-page-cta">
+          <button
+            type="button"
+            onClick={scrollToDreamForm}
+            className="dream-send-btn cursor-pointer"
+          >
+            <Send className="w-4 h-4" />
+            <span>記錄夢境開始分析</span>
+          </button>
         </div>
       </section>
 
@@ -720,6 +806,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="text-xs text-[#1E4A6D] leading-relaxed">
                 將多個夢境意象連成心靈星系，結合二十八宿天體輪盤，提供生活調適建議與靈感提示。
               </p>
+              <p className="text-[11px] text-[#0C4A6E] mt-2 leading-relaxed">
+                {STAR_CHART_NOTE}
+              </p>
             </div>
             <div className="pt-4 mt-3 border-t border-sky-100">
               <button
@@ -767,6 +856,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
         </div>
+
+        <div className="mt-8 flex justify-center" id="three-modules-cta">
+          <button
+            type="button"
+            onClick={scrollToDreamForm}
+            className="dream-send-btn cursor-pointer"
+          >
+            <Send className="w-4 h-4" />
+            <span>記錄夢境開始分析</span>
+          </button>
+        </div>
       </section>
 
       {/* ============================================================ */}
@@ -782,6 +882,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
               <p className="text-xs text-slate-600 mt-1">
                 若重複夢魘、焦慮或失眠持續帶來生活困擾，請即向香港專業機構尋求協助。
+              </p>
+              <p className="text-xs text-[#12344D] mt-1 font-medium">
+                本平台只做自我反思工具，如有情緒困擾，請聯絡香港心理專業機構。
               </p>
             </div>
 
@@ -837,6 +940,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 🌟 5. 常見疑問 FAQ 🌟 */}
       {/* ============================================================ */}
       <section className="shell py-10 px-4 max-w-3xl mx-auto" id="faq">
+        <div id="faq-accordion-section" className="sr-only">常見問題</div>
         <div className="text-center mb-6">
           <p className="text-xs font-semibold text-sky-700 uppercase tracking-widest">FAQ</p>
           <h2 className="font-celestial-serif font-black text-2xl sm:text-3xl text-[#075985] mt-1">
@@ -868,6 +972,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 {isOpen && (
                   <div className="px-5 pb-4 text-xs sm:text-sm text-[#1E4A6D] leading-relaxed border-t border-sky-100 pt-3">
                     <p>{item.a}</p>
+                    {item.id === 'privacy' && (
+                      <button
+                        type="button"
+                        onClick={() => onGoToPrivacy?.()}
+                        className="mt-2 text-[#075985] underline underline-offset-2 cursor-pointer font-medium"
+                      >
+                        查看私隱政策
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
