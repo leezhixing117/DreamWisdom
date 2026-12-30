@@ -12,8 +12,6 @@ import {
   PhoneCall,
   Tag,
   RotateCcw,
-  Mic,
-  MicOff,
   Send,
 } from 'lucide-react';
 import { CelestialHeroMoon } from './CelestialLogo';
@@ -123,9 +121,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const [openFaqKeys, setOpenFaqKeys] = useState<Set<string>>(new Set(['theory', 'privacy']));
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const speechRef = useRef<any>(null);
-  const [isListening, setIsListening] = useState(false);
-  const [voiceHint, setVoiceHint] = useState('');
 
   // 實時儲存至 LocalStorage
   const handleDreamChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -269,55 +264,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
       a: '星圖解析為可選附加功能，預設關閉。勾選後，AI 會結合天體宿位與榮格「共時性（Synchronicity）」視角解構夢境。付費會員更可進入專屬工作台使用旋轉星盤獲取今日生活小貼士，並自由選擇是否納入夢境作深入分析。',
     },
   ];
-
-  const handleVoiceInput = () => {
-    const SpeechRecognitionCtor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognitionCtor) {
-      setVoiceHint('此瀏覽器暫不支援語音輸入，請改用文字輸入夢境。');
-      return;
-    }
-
-    if (isListening && speechRef.current) {
-      try {
-        speechRef.current.stop();
-      } catch {}
-      setIsListening(false);
-      return;
-    }
-
-    const recognition = new SpeechRecognitionCtor();
-    recognition.lang = 'zh-HK';
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.onresult = (event: any) => {
-      const transcript = Array.from(event.results || [])
-        .map((result: any) => result[0]?.transcript || '')
-        .join('')
-        .trim();
-      if (!transcript) return;
-      setDraftDream((prev) => {
-        const next = `${prev ? `${prev} ` : ''}${transcript}`.slice(0, 200);
-        try {
-          localStorage.setItem('dreamwisdom_draft_dream', next);
-        } catch {}
-        return next;
-      });
-    };
-    recognition.onerror = () => {
-      setIsListening(false);
-      setVoiceHint('語音輸入未能完成，請再試一次或改用文字輸入。');
-    };
-    recognition.onend = () => setIsListening(false);
-    speechRef.current = recognition;
-    setVoiceHint('');
-    setIsListening(true);
-    try {
-      recognition.start();
-    } catch {
-      setIsListening(false);
-      setVoiceHint('語音輸入未能開始，請改用文字輸入夢境。');
-    }
-  };
 
   const currentLength = draftDream.length;
   const isTooShort = currentLength < 30;
@@ -624,17 +570,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span>絕不用於 AI 訓練 · 保證私隱安全</span>
               </div>
 
-              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleVoiceInput}
-                  className={`dream-voice-btn cursor-pointer justify-center ${isListening ? 'is-listening' : ''}`}
-                  id="hero-voice-input-btn"
-                  aria-pressed={isListening}
-                >
-                  {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-                  <span>{isListening ? '停止語音輸入' : '語音輸入'}</span>
-                </button>
+              <div className="w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={handleStartAnalysis}
@@ -651,9 +587,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </button>
               </div>
             </div>
-            {voiceHint && (
-              <p className="mt-2 text-xs text-[#0C4A6E] font-medium">{voiceHint}</p>
-            )}
           </div>
         </div>
       </section>
