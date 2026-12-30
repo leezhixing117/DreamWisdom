@@ -303,14 +303,14 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
             {activeTimeData.map((pt, i) => (
               <span key={i} className="text-center">
                 {pt.date}
-                <span className="block text-[9px] text-slate-400 truncate max-w-[80px]">{pt.dream}</span>
+                <span className="block text-[9px] text-slate-600 truncate max-w-[80px]">{pt.dream}</span>
               </span>
             ))}
           </div>
 
           {/* Hover tooltip */}
           {hoveredPoint && (
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 text-xs px-3 py-1.5 rounded-xl shadow-xl text-white flex items-center gap-2 pointer-events-none">
+            <div className="keep-light-text absolute top-2 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 text-xs px-3 py-1.5 rounded-xl shadow-xl text-white flex items-center gap-2 pointer-events-none">
               <span className="text-sky-400 font-semibold">{hoveredPoint.date}</span>
               <span>{hoveredPoint.dreamTitle}</span>
               <span className="font-mono text-amber-300">
@@ -432,7 +432,7 @@ export const DreamDnaCard: React.FC<DreamDnaCardProps> = ({
                     className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between text-xs"
                   >
                     <div>
-                      <span className="text-slate-400 mr-2 font-mono">{evo.date}</span>
+                      <span className="text-slate-600 mr-2 font-mono">{evo.date}</span>
                       <b className="text-slate-800">{evo.dreamTitle}</b>
                     </div>
                     <span className="text-emerald-700 font-semibold shrink-0 ml-3">

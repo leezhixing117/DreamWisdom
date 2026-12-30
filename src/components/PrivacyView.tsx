@@ -105,7 +105,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>香港用戶私隱與數據承諾 · DATA PRIVACY & TRUST</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight leading-tight">
+        <h1 className="text-2xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight leading-tight">
           香港用戶私隱承諾與產品邊界政策
         </h1>
         <p className="text-xs sm:text-sm text-[#cbd2ef] mt-3 max-w-2xl mx-auto leading-relaxed">
@@ -124,7 +124,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
               <AlertTriangle className="w-3.5 h-3.5" />
               <span>明確產品邊界聲明 · 非醫療承諾</span>
             </div>
-            <h2 className="text-base sm:text-lg font-bold text-white leading-snug">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
               重要聲明：本平台不是心理治療、不是精神科服務；只做基於心理學的自我反思工具，不做吉凶預測
             </h2>
             <p className="text-xs text-amber-200/90 leading-relaxed">
@@ -135,7 +135,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
           {/* Boundary Item 1: 不是醫療 */}
-          <div className="p-3.5 rounded-2xl bg-black/40 border border-amber-400/30 space-y-1.5">
+          <div className="keep-light-text p-3.5 rounded-2xl bg-black/40 border border-amber-400/30 space-y-1.5">
             <div className="text-red-400 font-bold text-xs flex items-center gap-1.5">
               <span>❌ 不是心理治療／精神科服務</span>
             </div>
@@ -145,7 +145,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           </div>
 
           {/* Boundary Item 2: 不做吉凶預測 */}
-          <div className="p-3.5 rounded-2xl bg-black/40 border border-amber-400/30 space-y-1.5">
+          <div className="keep-light-text p-3.5 rounded-2xl bg-black/40 border border-amber-400/30 space-y-1.5">
             <div className="text-amber-300 font-bold text-xs flex items-center gap-1.5">
               <span>❌ 不做吉凶預測與玄學卜卦</span>
             </div>
@@ -185,7 +185,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
       <div className="space-y-4 mb-10">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-[#78e1b5]" />
-          <h2 className="text-lg font-bold text-white">私隱承諾四大核心重點（廣東話正文）</h2>
+          <h2 className="text-lg font-bold text-slate-900">私隱承諾四大核心重點（廣東話正文）</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
@@ -196,7 +196,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
               <div className="w-10 h-10 rounded-xl bg-[#78e1b5]/20 text-[#78e1b5] flex items-center justify-center shrink-0 font-bold text-lg">
                 ✅
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 1. 夢境數據絕不會用來訓練外部 AI 模型
               </h3>
             </div>
@@ -219,7 +219,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
               <div className="w-10 h-10 rounded-xl bg-[#71d9ff]/20 text-[#71d9ff] flex items-center justify-center shrink-0 font-bold text-lg">
                 ✅
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 2. 除你本人以外，沒有人可以閱讀你的夢境紀錄
               </h3>
             </div>
@@ -242,7 +242,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
               <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 font-bold text-lg">
                 ✅
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 3. 隨時單條刪除夢境，或一鍵刪除帳號連全部資料
               </h3>
             </div>
@@ -268,7 +268,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
               <div className="w-10 h-10 rounded-xl bg-[#aa9cff]/20 text-[#aa9cff] flex items-center justify-center shrink-0 font-bold text-lg">
                 ✅
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 4. 資料存儲位置明確，絕對零分享第三方
               </h3>
             </div>
@@ -291,7 +291,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <HardDrive className="w-5 h-5 text-[#78e1b5]" />
-            <h2 className="text-base sm:text-lg font-bold text-white">造夢者數據自主控制台</h2>
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">造夢者數據自主控制台</h2>
           </div>
           <span className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#aab3d2] font-mono">
             當前已保存夢境：{currentStoredDreamsCount} 條
@@ -302,7 +302,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
         <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-white">存儲位置模式切換：純本地儲存 (Local-Only)</span>
+              <span className="text-sm font-bold text-slate-900">存儲位置模式切換：純本地儲存 (Local-Only)</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#78e1b5]/20 text-[#78e1b5] font-semibold">
                 自主掌控
               </span>
@@ -337,7 +337,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
         {/* Feature 2: Single dream deletion guidance */}
         <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
+            <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <span>🗑️ 隨時單條刪除夢境</span>
             </h3>
             <p className="text-[11px] text-[#cbd2ef]">
@@ -347,7 +347,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           <button
             type="button"
             onClick={() => onGoToApp('history')}
-            className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
           >
             <span>前往夢境日記單條管理</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -357,7 +357,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
         {/* Feature 3: Clear all local dream data */}
         <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-white/10">
           <div>
-            <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
+            <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <Trash2 className="w-3.5 h-3.5 text-amber-400" />
               <span>行使被遺忘權 · 一鍵清空全部夢境紀錄</span>
             </h3>
@@ -401,7 +401,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
             <button
               type="button"
               onClick={() => setShowDeleteAccountModal(true)}
-              className="px-3.5 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 shadow-md transition-all shrink-0"
+              className="keep-light-text px-3.5 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 shadow-md transition-all shrink-0"
               id="privacy-delete-account-btn"
             >
               <UserX className="w-3.5 h-3.5" />
@@ -418,7 +418,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
             <HelpCircle className="w-3.5 h-3.5" />
             <span>常見疑問 · 廣東話淺白解答</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-serif font-bold text-white">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
             常見問題 (FAQ)
           </h2>
         </div>
@@ -440,7 +440,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#aa9cff]/15 text-[#aa9cff] font-mono shrink-0">
                       {item.tag}
                     </span>
-                    <h3 className="text-xs sm:text-sm font-bold text-white leading-snug">
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                       Q：{item.q}
                     </h3>
                   </div>
@@ -467,7 +467,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
         <button
           type="button"
           onClick={onGoBack}
-          className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer transition-colors"
+          className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 text-xs font-semibold cursor-pointer transition-colors"
         >
           返回首頁
         </button>
@@ -489,7 +489,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
           }}
         >
           <div
-            className="w-full max-w-md bg-[#0f1422] border-2 border-red-500/50 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative cursor-default"
+            className="keep-light-text w-full max-w-md bg-[#0f1422] border-2 border-red-500/50 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 text-red-400 flex items-center justify-center font-bold text-xl">
@@ -497,7 +497,7 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-white">確定要徹底刪除帳號及全部資料嗎？</h3>
+              <h3 className="text-lg font-bold text-slate-900">確定要徹底刪除帳號及全部資料嗎？</h3>
               <p className="text-xs text-[#cbd2ef] leading-relaxed">
                 你即將行使「被遺忘權」徹底註銷帳號 <span className="font-mono text-amber-300 font-bold">{currentUser?.email}</span>。
               </p>
@@ -512,14 +512,14 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowDeleteAccountModal(false)}
-                className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 text-xs font-semibold cursor-pointer"
               >
                 取消
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDeleteAccount}
-                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer shadow-lg shadow-red-600/30"
+                className="keep-light-text px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer shadow-lg shadow-red-600/30"
                 id="confirm-delete-account-permanently-btn"
               >
                 確認徹底刪除帳號及全部資料

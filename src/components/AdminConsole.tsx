@@ -1181,7 +1181,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             <span className="text-xs text-[#8d97b5]">已收錄 {books.length} 本典籍</span>
           </div>
 
-          <h2 style={{ fontSize: 24, marginTop: 12 }} className="text-white font-bold">
+          <h2 style={{ fontSize: 24, marginTop: 12 }} className="text-slate-900 font-bold">
             書本知識庫管理與索引
           </h2>
           <p className="text-xs sm:text-sm text-[#cbd2ef] leading-relaxed">
@@ -1194,7 +1194,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             id="book-upload-dropzone"
           >
             <div className="text-3xl mb-1">📚</div>
-            <b className="text-sm text-white block">
+            <b className="text-sm text-slate-900 block">
               {busy === 'upload' ? '上傳與解析中…' : '加入 PDF / 書籍掃描圖檔 (JPG, PNG, WebP)'}
             </b>
             <div className="tiny muted mt-1">
@@ -1240,7 +1240,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-bold text-white leading-snug line-clamp-2">{b.title}</h3>
+                    <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">{b.title}</h3>
                     <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden my-2.5">
                       <div
                         className="h-full bg-gradient-to-r from-[#71d9ff] to-[#78e1b5] transition-all"
@@ -1288,7 +1288,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <Edit3 className="w-3 h-3 text-[#78e1b5]" />
                 CONTENT EDITING & PSYCHOLOGICAL THEORIES
               </span>
-              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-white font-bold">
+              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-slate-900 font-bold">
                 心理學理論與核心象徵內容管理
               </h2>
               <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1">
@@ -1316,7 +1316,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               onSubmit={handleSaveTheory}
               className="p-5 rounded-2xl bg-white/[0.04] border border-[#78e1b5]/30 mt-4 space-y-3"
             >
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <Edit3 className="w-4 h-4 text-[#78e1b5]" />
                 <span>{editingTheory ? '編輯理論內容' : '新增理論內容'}</span>
               </h3>
@@ -1330,7 +1330,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={theoryForm.theoryName}
                     onChange={(e) => setTheoryForm({ ...theoryForm, theoryName: e.target.value })}
                     placeholder="例如：榮格原型理論、東方集體考場烙印"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
                 <div>
@@ -1341,7 +1341,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={theoryForm.bookTitle}
                     onChange={(e) => setTheoryForm({ ...theoryForm, bookTitle: e.target.value })}
                     placeholder="例如：Man and His Symbols (Carl G. Jung)"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
               </div>
@@ -1353,7 +1353,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={theoryForm.citation}
                   onChange={(e) => setTheoryForm({ ...theoryForm, citation: e.target.value })}
                   placeholder="例如：p. 168-175, 第二章"
-                  className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
+                  className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
                 />
               </div>
 
@@ -1365,7 +1365,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={theoryForm.coreInsight}
                   onChange={(e) => setTheoryForm({ ...theoryForm, coreInsight: e.target.value })}
                   placeholder="詳細說明該理論如何闡明特定夢境意象……"
-                  className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
+                  className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-[#78e1b5]"
                 />
               </div>
 
@@ -1399,7 +1399,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               >
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-white">{t.theoryName}</span>
+                    <span className="text-xs font-bold text-slate-900">{t.theoryName}</span>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-[#78e1b5]/10 text-[#78e1b5] font-mono">
                       {t.citation}
                     </span>
@@ -1449,7 +1449,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <Package className="w-3 h-3 text-emerald-400" />
                 POST-DREAM PRODUCTS DATABASE
               </span>
-              <h2 style={{ fontSize: 24, marginTop: 12 }} className="text-white font-bold">
+              <h2 style={{ fontSize: 24, marginTop: 12 }} className="text-slate-900 font-bold">
                 解夢選物店產品資料庫管理
               </h2>
               <p className="text-xs sm:text-sm text-[#cbd2ef] leading-relaxed mt-1">
@@ -1492,7 +1492,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               className="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 space-y-4 mb-6"
             >
               <div className="flex items-center justify-between border-b border-emerald-500/20 pb-2">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                   <Package className="w-4 h-4 text-emerald-400" />
                   <span>{editingProduct ? '編輯產品資料' : '新增選物產品條目'}</span>
                 </h3>
@@ -1510,7 +1510,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={productForm.name || ''}
                     onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
                     placeholder="例如：深眠白噪音薰衣草舒緩枕頭噴霧 / 白鼠尾草淨化杖"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1521,7 +1521,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={productForm.subTitle || ''}
                     onChange={(e) => setProductForm({ ...productForm, subTitle: e.target.value })}
                     placeholder="例如：助眠放鬆 · 撫平夜間焦慮 · 重整能量磁場"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1532,7 +1532,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={productForm.brand || ''}
                     onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
                     placeholder="例如：DreamWisdom Herbal Lab / Aura Crystals"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1544,7 +1544,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       required
                       value={productForm.priceHKD || 0}
                       onChange={(e) => setProductForm({ ...productForm, priceHKD: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                      className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                   <div>
@@ -1554,7 +1554,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       value={productForm.originalPriceHKD || ''}
                       onChange={(e) => setProductForm({ ...productForm, originalPriceHKD: Number(e.target.value) })}
                       placeholder="98"
-                      className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                      className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
@@ -1564,7 +1564,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   <select
                     value={productForm.category || 'purify'}
                     onChange={(e) => setProductForm({ ...productForm, category: e.target.value as any })}
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500 cursor-pointer"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500 cursor-pointer"
                   >
                     <option value="purify">🍃 淨化開運 · 氣場轉化 (草本噴霧等)</option>
                     <option value="sleep">🌙 深眠安神 · 夢境撫慰 (枕頭噴霧)</option>
@@ -1590,7 +1590,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         inStock: val === '現貨供應',
                       });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500 cursor-pointer"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500 cursor-pointer"
                   >
                     <option value="現貨供應">🟢 現貨供應 (全彩亮色 · 即刻下單)</option>
                     <option value="目前已售罄，正安排補貨，敬請稍候；補貨到貨後會通知您。">
@@ -1609,7 +1609,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={productForm.volumeOrSpec || ''}
                     onChange={(e) => setProductForm({ ...productForm, volumeOrSpec: e.target.value })}
                     placeholder="100ML 噴霧裝"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1620,7 +1620,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={productForm.imageUrl || ''}
                     onChange={(e) => setProductForm({ ...productForm, imageUrl: e.target.value })}
                     placeholder="圖片網址"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1631,7 +1631,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={productForm.recommendationReason || ''}
                     onChange={(e) => setProductForm({ ...productForm, recommendationReason: e.target.value })}
                     placeholder="例如：醒來若感心神不寧或沉重滯塞，推薦睡前枕畔噴灑或煙燻淨化空間..."
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -1681,7 +1681,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 }`}
               >
                 <span>⏳ 待高級管理員審批</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-black/40 text-[10px] font-mono font-bold">
+                <span className="keep-light-text px-1.5 py-0.5 rounded-full bg-black/40 text-[10px] font-mono font-bold">
                   {products.filter((p) => p.status === 'pending').length}
                 </span>
               </button>
@@ -1757,7 +1757,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         src={p.imageUrl}
                         alt={p.name}
                         referrerPolicy="no-referrer"
-                        className="w-22 h-22 rounded-xl object-cover bg-black/40 shrink-0 border border-white/10"
+                        className="keep-light-text w-22 h-22 rounded-xl object-cover bg-black/40 shrink-0 border border-white/10"
                       />
 
                       <div className="flex-1 min-w-0 space-y-1.5">
@@ -1791,12 +1791,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                               </span>
                             )}
                           </div>
-                          <span className="text-xs font-black text-white font-mono shrink-0">
+                          <span className="text-xs font-black text-slate-900 font-mono shrink-0">
                             HK${p.priceHKD}
                           </span>
                         </div>
 
-                        <h4 className="text-xs font-bold text-white truncate">
+                        <h4 className="text-xs font-bold text-slate-900 truncate">
                           {p.name}
                         </h4>
                         <p className="text-[11px] text-[#aab3d2] line-clamp-1">
@@ -1810,7 +1810,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         {p.submittedByUserName && (
                           <div className="text-[10px] text-amber-200/90 bg-amber-500/10 px-2 py-1 rounded-lg border border-amber-500/20 flex flex-wrap items-center justify-between gap-1">
                             <span>
-                              👤 會員提交：<strong className="text-white">{p.submittedByUserName}</strong>
+                              👤 會員提交：<strong className="text-slate-900">{p.submittedByUserName}</strong>
                               {p.submittedByUserEmail ? ` (${p.submittedByUserEmail})` : ''}
                             </span>
                             {p.submittedAt && (
@@ -1883,7 +1883,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                 setIsAddingProduct(false);
                                 setProductForm(p);
                               }}
-                              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white text-xs cursor-pointer"
+                              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-900 text-xs cursor-pointer"
                               title="編輯此產品"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -1916,7 +1916,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <Tv className="w-3 h-3 text-amber-400" />
                 ADVERTISEMENT & SPONSOR VIDEO DATABASE
               </span>
-              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-white font-bold">
+              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-slate-900 font-bold">
                 賺星星廣告資料庫管理
               </h2>
               <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1">
@@ -1962,7 +1962,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               id="advideo-form"
             >
               <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                   <Tv className="w-4 h-4 text-amber-400" />
                   <span>{editingAd ? '編輯廣告短片內容' : '新增廣告短片資料'}</span>
                 </h3>
@@ -1980,7 +1980,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={adForm.title || ''}
                     onChange={(e) => setAdForm({ ...adForm, title: e.target.value })}
                     placeholder="例如：👽 星際對話 · 外星導師解密夢境的唯一真實"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -1992,7 +1992,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={adForm.advertiser || ''}
                     onChange={(e) => setAdForm({ ...adForm, advertiser: e.target.value })}
                     placeholder="例如：Intergalactic Consciousness Lab 或 零離 LINGLI"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -2003,7 +2003,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={adForm.tagline || ''}
                     onChange={(e) => setAdForm({ ...adForm, tagline: e.target.value })}
                     placeholder="例如：「做夢才是真的？夢境是來自真實心靈的投射，它比你自認為的內心還要真實。」"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -2016,7 +2016,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       max={60}
                       value={adForm.durationSeconds || 10}
                       onChange={(e) => setAdForm({ ...adForm, durationSeconds: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                      className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                     />
                   </div>
 
@@ -2028,7 +2028,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       max={10}
                       value={adForm.rewardStars || 1}
                       onChange={(e) => setAdForm({ ...adForm, rewardStars: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                      className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                     />
                   </div>
                 </div>
@@ -2039,7 +2039,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <select
                       value={adForm.category || 'alien_philosophy'}
                       onChange={(e) => setAdForm({ ...adForm, category: e.target.value as any })}
-                      className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                      className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                     >
                       <option value="alien_philosophy">👽 星際哲學 / 心靈對話</option>
                       <option value="brand_sponsor">🌿 選物商品 / 品牌贊助</option>
@@ -2053,7 +2053,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <select
                       value={adForm.isActive ? 'true' : 'false'}
                       onChange={(e) => setAdForm({ ...adForm, isActive: e.target.value === 'true' })}
-                      className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                      className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                     >
                       <option value="true">✓ 啟用中 (客人隨機觀看)</option>
                       <option value="false">⏸️ 下架停播 (不提供觀看)</option>
@@ -2068,7 +2068,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={adForm.posterUrl || ''}
                     onChange={(e) => setAdForm({ ...adForm, posterUrl: e.target.value })}
                     placeholder="https://images.unsplash.com/..."
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -2079,7 +2079,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={adForm.videoUrl || ''}
                     onChange={(e) => setAdForm({ ...adForm, videoUrl: e.target.value })}
                     placeholder="可選填影片網址或留空使用沉浸式聲畫"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
@@ -2113,7 +2113,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           setDialogueRows(updated);
                         }}
                         placeholder="說話者 (如 外星導師)"
-                        className="w-28 px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-amber-300 font-bold text-xs"
+                        className="keep-light-text w-28 px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-amber-300 font-bold text-xs"
                       />
                       <input
                         type="text"
@@ -2124,7 +2124,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           setDialogueRows(updated);
                         }}
                         placeholder="字幕內容 (如：我們認為夢境是唯一的真實，夢境來自真實心靈的投射...)"
-                        className="flex-1 px-3 py-1.5 rounded-lg bg-black/50 border border-white/15 text-white text-xs"
+                        className="keep-light-text flex-1 px-3 py-1.5 rounded-lg bg-black/50 border border-white/15 text-white text-xs"
                       />
                       {dialogueRows.length > 1 && (
                         <button
@@ -2200,7 +2200,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     </div>
                   </div>
 
-                  <h3 className="text-sm font-bold text-white leading-snug">
+                  <h3 className="text-sm font-bold text-slate-900 leading-snug">
                     {ad.title}
                   </h3>
 
@@ -2210,7 +2210,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
                   {/* Subtitle dialogue count preview */}
                   {ad.dialogueDialogue && ad.dialogueDialogue.length > 0 && (
-                    <div className="mt-2.5 p-2 rounded-xl bg-black/40 border border-white/10 text-[11px] text-[#cbd2ef] flex items-center gap-2">
+                    <div className="keep-light-text mt-2.5 p-2 rounded-xl bg-black/40 border border-white/10 text-[11px] text-[#cbd2ef] flex items-center gap-2">
                       <span className="text-amber-400 font-semibold shrink-0">
                         💬 {ad.dialogueDialogue[0].speaker}：
                       </span>
@@ -2249,7 +2249,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             : [{ speaker: '外星導師', text: '' }]
                         );
                       }}
-                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white text-xs cursor-pointer"
+                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-900 text-xs cursor-pointer"
                       title="編輯廣告內容"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -2281,7 +2281,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <Sliders className="w-3 h-3 text-[#ffd27a]" />
                 AI ENGINE PERSONALITY & INTERPRETATION STUDIO
               </span>
-              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-white font-bold flex items-center gap-2">
+              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-slate-900 font-bold flex items-center gap-2">
                 <span>AI 引擎個性參數與解夢風格調校</span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#ffd27a]/20 text-[#ffd27a] font-normal border border-[#ffd27a]/30">
                   即時雙向聯動
@@ -2308,7 +2308,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           {/* Section 1: Preset Style Templates */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <span>⚡ 經典風格模板一鍵套用</span>
                 <span className="text-xs text-[#8d97b5] font-normal">（可一鍵套用或於下方微調）</span>
               </h3>
@@ -2333,7 +2333,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-1 mb-1.5">
-                        <span className="text-xs font-bold text-white group-hover:text-[#ffd27a] transition-colors">
+                        <span className="text-xs font-bold text-slate-900 group-hover:text-[#ffd27a] transition-colors">
                           {preset.name}
                         </span>
                         <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-[#cbd2ef] font-mono whitespace-nowrap">
@@ -2365,7 +2365,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
           {/* Section 2: Fine-Tuning Multi-Dimensional Sliders */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <span>🎚️ 六大核心維度精細微調</span>
               <span className="text-xs text-[#8d97b5] font-normal">（手動拉動任一滑桿將自動轉為自訂模式）</span>
             </h3>
@@ -2374,7 +2374,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               {/* 1. 親和與共情溫度 */}
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <HeartHandshake className="w-4 h-4 text-[#aa9cff]" />
                     <span>親和與共情溫度</span>
                   </span>
@@ -2401,7 +2401,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               {/* 2. 決斷性與行動指引 */}
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <Compass className="w-4 h-4 text-[#71d9ff]" />
                     <span>決斷性與行動指引</span>
                   </span>
@@ -2428,7 +2428,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               {/* 3. 典籍學理溯源深度 */}
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <BookMarked className="w-4 h-4 text-[#78e1b5]" />
                     <span>典籍學理溯源深度</span>
                   </span>
@@ -2455,7 +2455,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               {/* 4. 當代東方文化共鳴 */}
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4 text-amber-400" />
                     <span>當代東方文化共鳴</span>
                   </span>
@@ -2482,7 +2482,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               {/* 5. 意象修辭與詩意感 */}
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <Feather className="w-4 h-4 text-violet-400" />
                     <span>意象修辭與詩意感</span>
                   </span>
@@ -2509,7 +2509,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               {/* 6. 噩夢心理安全防護 */}
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-teal-400" />
                     <span>噩夢心理安全防護</span>
                   </span>
@@ -2536,8 +2536,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* Section 3: Model & Inference Controls */}
-          <div className="p-4 rounded-2xl bg-black/30 border border-white/10 space-y-4">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider text-[#8d97b5] flex items-center gap-2">
+          <div className="keep-light-text p-4 rounded-2xl bg-black/30 border border-white/10 space-y-4">
+            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#8d97b5] flex items-center gap-2">
               <Sliders className="w-3.5 h-3.5 text-[#ffd27a]" />
               <span>推論底層模型與發散度配置</span>
             </h3>
@@ -2550,7 +2550,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <select
                   value={settings.model}
                   onChange={(e) => setSettings({ ...settings, model: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/20 text-white text-xs focus:outline-none focus:border-[#ffd27a]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/20 text-slate-900 text-xs focus:outline-none focus:border-[#ffd27a]"
                 >
                   <option value="gemini-3.8-flash">gemini-3.8-flash (極速響應 · 當代東方文化深度融合 · 推薦)</option>
                   <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (超深度榮格原型與複雜情結分析)</option>
@@ -2592,7 +2592,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
                 <Eye className="w-4 h-4 text-[#ffd27a]" />
-                <h3 className="text-sm font-bold text-white">
+                <h3 className="text-sm font-bold text-slate-900">
                   即時解夢風格模擬效果預覽 (Live Simulation)
                 </h3>
               </div>
@@ -2616,7 +2616,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
             {/* Simulated Outputs */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
+              <div className="keep-light-text p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
                 <span className="text-[11px] font-bold text-[#aa9cff] uppercase tracking-wider block">
                   ① 心理主題摘要開場語氣
                 </span>
@@ -2625,7 +2625,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
+              <div className="keep-light-text p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
                 <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider block">
                   ② 東方文化與象徵剖析深度
                 </span>
@@ -2634,7 +2634,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
+              <div className="keep-light-text p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
                 <span className="text-[11px] font-bold text-[#78e1b5] uppercase tracking-wider block">
                   ③ 生活轉化行動指南語氣
                 </span>
@@ -2673,7 +2673,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <Users className="w-3 h-3 text-[#aa9cff]" />
                 MEMBER ROLES, SECURITY & ACCESS CONTROL
               </span>
-              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-white font-bold">
+              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-slate-900 font-bold">
                 會員等級、安全封禁與星星管理
               </h2>
               <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1 leading-relaxed">
@@ -2691,8 +2691,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
             {/* Total Stats Counters */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-white font-mono">
-                總會員：<b className="text-white">{users.length}</b> 名
+              <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-900 font-mono">
+                總會員：<b className="text-slate-900">{users.length}</b> 名
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 font-mono">
                 黑名單/封禁：<b className="text-red-400">{bannedRecordsState.length}</b> 筆
@@ -2704,7 +2704,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* Search & Filter Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/30 border border-white/10">
+          <div className="keep-light-text flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/30 border border-white/10">
             <div className="flex items-center gap-2 flex-1 min-w-[240px]">
               <div className="relative w-full">
                 <input
@@ -2712,7 +2712,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={userSearchTerm}
                   onChange={(e) => setUserSearchTerm(e.target.value)}
                   placeholder="搜尋會員 Email 或姓名..."
-                  className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-[#aa9cff]"
+                  className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-slate-900 text-xs placeholder:text-white/30 focus:outline-none focus:border-[#aa9cff]"
                 />
                 <Search className="w-4 h-4 text-white/40 absolute left-3 top-2.5" />
               </div>
@@ -2723,7 +2723,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <select
                 value={userRoleFilter}
                 onChange={(e) => setUserRoleFilter(e.target.value as any)}
-                className="px-3 py-2 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-[#aa9cff] cursor-pointer"
+                className="keep-light-text px-3 py-2 rounded-xl bg-[#0e1224] border border-white/20 text-white text-xs focus:outline-none focus:border-[#aa9cff] cursor-pointer"
               >
                 <option value="all">全部會員 ({users.length})</option>
                 <option value="banned">🚫 僅看已停權封禁</option>
@@ -2797,7 +2797,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         {/* 1. Member Information */}
                         <td className="py-3.5 px-3">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-white text-xs">
+                            <span className="font-bold text-slate-900 text-xs">
                               {u.display_name || u.email.split('@')[0]}
                             </span>
                             {isBanned && (
@@ -2937,7 +2937,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                 value={roleNorm}
                                 disabled={busy === u.id}
                                 onChange={(e) => handleRoleChange(u, e.target.value as UserRole)}
-                                className="px-2.5 py-1 rounded-lg bg-[#0e1224] border border-white/25 text-white text-xs font-medium focus:outline-none focus:border-[#aa9cff] cursor-pointer"
+                                className="keep-light-text px-2.5 py-1 rounded-lg bg-[#0e1224] border border-white/25 text-white text-xs font-medium focus:outline-none focus:border-[#aa9cff] cursor-pointer"
                                 id={`select-role-${u.id}`}
                               >
                                 <option value="free">🌱 一般會員 (睇片儲星)</option>
@@ -3044,14 +3044,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
           {/* PERMANENT BLACKLIST REPOSITORY (禁止再次登記 & 登入) */}
           {isSuperAdmin && (
-            <div className="p-5 rounded-2xl bg-[#090d1a] border border-red-500/25 space-y-4" id="admin-blacklist-section">
+            <div className="keep-light-text p-5 rounded-2xl bg-[#090d1a] border border-red-500/25 space-y-4" id="admin-blacklist-section">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-xl bg-red-500/20 border border-red-500/40 text-red-400 flex items-center justify-center">
                     <ShieldBan className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                       <span>永久封禁黑名單庫（禁止再次登記與登入）</span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono">
                         {bannedRecordsState.length} 個已封禁 Email
@@ -3073,7 +3073,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={newBannedEmailInput}
                     onChange={(e) => setNewBannedEmailInput(e.target.value)}
                     placeholder="輸入欲封鎖之 Email (例如 spammer@domain.com)..."
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-red-400"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-red-400"
                   />
                 </div>
                 <div className="flex-1 min-w-[200px]">
@@ -3082,12 +3082,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={newBannedReasonInput}
                     onChange={(e) => setNewBannedReasonInput(e.target.value)}
                     placeholder="封禁原因 (例如：濫用服務 / 灌水攻擊)..."
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-red-400"
+                    className="keep-light-text w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-red-400"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-red-600/25 transition-colors cursor-pointer shrink-0"
+                  className="keep-light-text px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-red-600/25 transition-colors cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>＋ 加入封禁黑名單</span>

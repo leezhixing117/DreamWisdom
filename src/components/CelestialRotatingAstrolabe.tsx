@@ -415,7 +415,7 @@ export const CelestialRotatingAstrolabe: React.FC<CelestialRotatingAstrolabeProp
             }}
           >
             {/* 軌道上的兩顆微型公轉衛星 (Orbiting Crystal Nodes) */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shadow-sm" />
+            <div className="keep-light-text absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shadow-sm" />
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2.5 h-2.5 rounded-full bg-cyan-500 border border-white shadow-sm" />
           </div>
 
@@ -446,7 +446,7 @@ export const CelestialRotatingAstrolabe: React.FC<CelestialRotatingAstrolabeProp
             }}
           >
             {/* 核心安眠白眼 */}
-            <div className="text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)]">
+            <div className="text-slate-900 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)]">
               <svg width="40" height="26" viewBox="0 0 40 26" fill="none" className="shrink-0">
                 <path d="M 6 12 Q 20 22 34 12" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
                 <line x1="12" y1="15" x2="10" y2="21" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
@@ -463,7 +463,7 @@ export const CelestialRotatingAstrolabe: React.FC<CelestialRotatingAstrolabeProp
           {/* 頂部固定對齊指針 (Celestial Needle Pointer) */}
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex flex-col items-center z-30 pointer-events-none">
             <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[10px] border-t-blue-700 drop-shadow-sm" />
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-700 -mt-1" />
+            <div className="keep-light-text w-1.5 h-1.5 rounded-full bg-blue-700 -mt-1" />
           </div>
         </div>
 
@@ -538,7 +538,7 @@ export const CelestialRotatingAstrolabe: React.FC<CelestialRotatingAstrolabeProp
                       <button
                         type="button"
                         onClick={onNavigateToWorkspace}
-                        className="flex-1 py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer"
+                        className="keep-light-text flex-1 py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer"
                       >
                         <span>前往工作台深入分析</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -559,7 +559,7 @@ export const CelestialRotatingAstrolabe: React.FC<CelestialRotatingAstrolabeProp
                     <button
                       type="button"
                       onClick={() => handleToggleAdd(activeArchetype, true)}
-                      className="py-2 px-2.5 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-xs transition-all cursor-pointer active:scale-98"
+                      className="keep-light-text py-2 px-2.5 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-xs transition-all cursor-pointer active:scale-98"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                       <span>加入夢境深入分析</span>
@@ -592,7 +592,7 @@ export const CelestialRotatingAstrolabe: React.FC<CelestialRotatingAstrolabeProp
                 type="button"
                 onClick={handleRandomSpin}
                 disabled={isAligning}
-                className="w-full py-3 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-98 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60"
+                className="keep-light-text w-full py-3 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-98 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60"
                 id="btn-spin-astrolabe"
               >
                 <RotateCw className={`w-4 h-4 ${isAligning ? 'animate-spin' : ''}`} />
@@ -676,7 +676,7 @@ export const CelestialRotatingAstrolabe: React.FC<CelestialRotatingAstrolabeProp
                     onRequirePaid();
                   }
                 }}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white font-bold text-sm shadow-md shadow-blue-700/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="keep-light-text w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white font-bold text-sm shadow-md shadow-blue-700/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
                 <span>前往升級付費會員 (HK$ 89 / 月起)</span>
                 <ArrowUpRight className="w-4 h-4" />

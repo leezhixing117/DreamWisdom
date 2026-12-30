@@ -24,9 +24,9 @@ export const DreamAtmosphereController: React.FC<DreamAtmosphereControllerProps>
     <div className="fixed bottom-5 right-5 z-40" id="atmosphere-control-widget">
       {/* Expanded Control Box */}
       {isOpen && (
-        <div className="mb-3 p-4 rounded-2xl bg-[#0b0e1e]/90 backdrop-blur-2xl border border-[#aa9cff]/30 shadow-2xl shadow-[#aa9cff]/20 w-72 text-left animate-fadeIn text-xs space-y-3.5">
+        <div className="keep-light-text mb-3 p-4 rounded-2xl bg-[#0b0e1e]/90 backdrop-blur-2xl border border-[#aa9cff]/30 shadow-2xl shadow-[#aa9cff]/20 w-72 text-left animate-fadeIn text-xs space-y-3.5">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
-            <span className="font-bold text-white flex items-center gap-1.5 font-serif">
+            <span className="font-bold text-slate-900 flex items-center gap-1.5 font-serif">
               <Sparkles className="w-3.5 h-3.5 text-[#aa9cff]" />
               <span>全屏沉浸夢境氛圍 (Cover Mode)</span>
             </span>
@@ -105,7 +105,7 @@ export const DreamAtmosphereController: React.FC<DreamAtmosphereControllerProps>
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="px-3.5 py-2.5 rounded-full bg-[#0d1226]/85 hover:bg-[#141b3a] backdrop-blur-xl border border-[#aa9cff]/40 text-white shadow-xl shadow-[#aa9cff]/20 flex items-center gap-2 cursor-pointer transition-all active:scale-95 group text-xs font-medium"
+        className="keep-light-text px-3.5 py-2.5 rounded-full bg-[#0d1226]/85 hover:bg-[#141b3a] backdrop-blur-xl border border-[#aa9cff]/40 text-white shadow-xl shadow-[#aa9cff]/20 flex items-center gap-2 cursor-pointer transition-all active:scale-95 group text-xs font-medium"
         title="自訂全屏畫布與氛圍"
       >
         <Sliders className="w-3.5 h-3.5 text-[#aa9cff] group-hover:rotate-45 transition-transform" />

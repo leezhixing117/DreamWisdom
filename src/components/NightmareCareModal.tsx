@@ -52,7 +52,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-2xl bg-gradient-to-b from-[#1c1218] via-[#120f1a] to-[#0a0a14] border border-[#ff8b9d]/35 rounded-3xl shadow-2xl shadow-[#ff8b9d]/15 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div className="keep-light-text relative w-full max-w-2xl bg-gradient-to-b from-[#1c1218] via-[#120f1a] to-[#0a0a14] border border-[#ff8b9d]/35 rounded-3xl shadow-2xl shadow-[#ff8b9d]/15 overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Header */}
         <div className="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between gap-4 bg-white/[0.02]">
           <div className="flex items-center gap-3">
@@ -66,7 +66,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
                   溫柔關懷
                 </span>
               </div>
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-white flex items-center gap-2 mt-0.5">
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-slate-900 flex items-center gap-2 mt-0.5">
                 重複噩夢自助梳理小工具
               </h2>
             </div>
@@ -87,7 +87,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
           <div className="flex items-start gap-2.5">
             <ShieldAlert className="w-5 h-5 text-[#ff8b9d] shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs">
-              <b className="text-white block font-bold">平台邊界重要聲明與轉介提示：</b>
+              <b className="text-slate-900 block font-bold">平台邊界重要聲明與轉介提示：</b>
               <p className="text-[#fed2d9] leading-relaxed">
                 本產品為<b>潛意識象徵與自我探索工具，並非心理治療或醫療診斷服務</b>。如果噩夢造成持續困擾、頻繁驚醒、白天嚴重焦慮或創傷後壓力反應，強烈建議尋找<b>註冊臨床心理學家、精神科醫生或具備牌照之心理諮商專業人員</b>獲取專業診斷與協助。
               </p>
@@ -111,7 +111,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
         {/* Self-Help Toolkit Steps */}
         <div className="p-5 sm:p-7 overflow-y-auto flex-1 space-y-5">
           <div className="flex items-center justify-between text-xs pb-3 border-b border-white/10">
-            <span className="font-bold text-white flex items-center gap-1.5">
+            <span className="font-bold text-slate-900 flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-amber-300" />
               <span>意象演練療法 (IRT) 四步梳理法</span>
             </span>
@@ -122,7 +122,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
           {step === 1 && (
             <div className="space-y-4 animate-fade-in">
               <div className="space-y-1">
-                <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                   <span>1. 驚醒當下的身體感受覺察</span>
                 </h3>
                 <p className="text-xs text-[#cbd2ef] leading-relaxed">
@@ -181,7 +181,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
           {step === 2 && (
             <div className="space-y-4 animate-fade-in">
               <div className="space-y-1">
-                <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                   <span>2. 重複噩夢中的核心威脅物</span>
                 </h3>
                 <p className="text-xs text-[#cbd2ef] leading-relaxed">
@@ -238,7 +238,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
           {step === 3 && (
             <div className="space-y-4 animate-fade-in">
               <div className="space-y-1">
-                <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                   <span>3. 意象演練療法 (IRT)：清醒改寫噩夢結局</span>
                 </h3>
                 <p className="text-xs text-[#cbd2ef] leading-relaxed">
@@ -255,7 +255,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
                   onChange={(e) => setRewrittenEnding(e.target.value)}
                   placeholder="例如：我不再逃跑，轉身直視黑影，發現它是一隻迷路的小狗；或者在下墜時我長出了金色羽翼，穩穩地降落在一片開滿鮮花的原野上……"
                   rows={4}
-                  className="w-full p-3 rounded-2xl bg-white/[0.04] border border-white/15 text-white placeholder-[#6e779b] text-xs sm:text-sm focus:outline-none focus:border-[#aa9cff] leading-relaxed"
+                  className="w-full p-3 rounded-2xl bg-white/[0.04] border border-white/15 text-slate-900 placeholder-[#6e779b] text-xs sm:text-sm focus:outline-none focus:border-[#aa9cff] leading-relaxed"
                 />
               </div>
 
@@ -340,7 +340,7 @@ export const NightmareCareModal: React.FC<NightmareCareModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="py-2 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs cursor-pointer"
+                    className="py-2 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 font-bold text-xs cursor-pointer"
                   >
                     完成關閉
                   </button>

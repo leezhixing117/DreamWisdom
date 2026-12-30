@@ -59,7 +59,7 @@ export const DetectiveInquiryModal: React.FC<DetectiveInquiryModalProps> = ({
       <div className="absolute bottom-10 right-10 w-[300px] h-[300px] rounded-full bg-[#71d9ff]/10 blur-[100px] pointer-events-none" />
 
       <div
-        className="w-full max-w-2xl bg-[#0b0e1e]/95 border border-[#aa9cff]/30 shadow-2xl shadow-indigo-950/60 rounded-3xl p-6 sm:p-8 relative overflow-hidden text-left"
+        className="keep-light-text w-full max-w-2xl bg-[#0b0e1e]/95 border border-[#aa9cff]/30 shadow-2xl shadow-indigo-950/60 rounded-3xl p-6 sm:p-8 relative overflow-hidden text-left"
         id="detective-inquiry-card"
       >
         {/* Top Header Badge */}
@@ -76,7 +76,7 @@ export const DetectiveInquiryModal: React.FC<DetectiveInquiryModalProps> = ({
         </div>
 
         {/* Cinematic intro text */}
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-wide mb-2">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 tracking-wide mb-2">
           進一步解夢：請回答 3 條有關問題
         </h2>
         <p className="text-xs sm:text-sm text-[#aab3d2] leading-relaxed mb-6">
@@ -104,7 +104,7 @@ export const DetectiveInquiryModal: React.FC<DetectiveInquiryModalProps> = ({
         {/* Current Question Block */}
         <div className="space-y-4 min-h-[220px]">
           <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-            <h3 className="text-base sm:text-lg font-medium text-white mb-4 leading-snug">
+            <h3 className="text-base sm:text-lg font-medium text-slate-900 mb-4 leading-snug">
               {currentQ?.question}
             </h3>
 

@@ -740,7 +740,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                 </div>
                 <div>
                   <h2 className="font-bold text-slate-900 text-base">記錄夢境片段</h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-700">
                     寫低你記得嘅夢境，透過榮格心理學拆解潛意識
                   </p>
                 </div>
@@ -855,7 +855,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                       <span>💭</span>
                       <span>心境標籤 (Mood Tags)</span>
                     </span>
-                    <span className="text-[10px] text-slate-400">點擊選取或輸入新增</span>
+                    <span className="text-[10px] text-slate-600 font-medium">點擊選取或輸入新增</span>
                   </div>
 
                   {/* 常用預設情緒 */}
@@ -897,7 +897,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={handleAddCustomMoodTag}
-                      className="px-2.5 py-1 text-xs bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-medium cursor-pointer transition-colors"
+                      className="px-2.5 py-1 text-xs bg-amber-600 hover:bg-amber-700 text-slate-900 rounded-lg font-medium cursor-pointer transition-colors"
                     >
                       新增
                     </button>
@@ -933,7 +933,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                       <span>🗝️</span>
                       <span>象徵標籤 (Symbol Tags)</span>
                     </span>
-                    <span className="text-[10px] text-slate-400">點擊選取或輸入新增</span>
+                    <span className="text-[10px] text-slate-600 font-medium">點擊選取或輸入新增</span>
                   </div>
 
                   {/* 常用預設意象 */}
@@ -975,7 +975,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={handleAddCustomSymbolTag}
-                      className="px-2.5 py-1 text-xs bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-medium cursor-pointer transition-colors"
+                      className="keep-light-text px-2.5 py-1 text-xs bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-medium cursor-pointer transition-colors"
                     >
                       新增
                     </button>
@@ -1021,7 +1021,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                   maxLength={200}
                   placeholder="寫低你記得嘅夢境……醒來時看見甚麼？心情如何？身邊有甚麼人或物件？（最少 30 字，上限 200 字）"
                   rows={5}
-                  className={`w-full p-4 rounded-2xl bg-white border text-sm leading-relaxed text-slate-900 placeholder-slate-400 focus:outline-none transition-all shadow-inner resize-y ${
+                  className={`w-full p-4 rounded-2xl bg-white border text-sm leading-relaxed text-slate-900 placeholder-slate-600 focus:outline-none transition-all shadow-inner resize-y ${
                     isShaking
                       ? 'animate-shake border-rose-500 ring-2 ring-rose-400 bg-rose-50/20'
                       : 'border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100'
@@ -1053,7 +1053,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                   )}
                 </div>
 
-                <div className="text-slate-400">
+                <div className="text-slate-600">
                   內容會暫存瀏覽器，唔會上傳，直到你按提交。頁面刷新、意外關閉重新打開可恢復草稿。
                 </div>
               </div>
@@ -1070,7 +1070,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                   type="button"
                   onClick={handleSubmitDream}
                   disabled={isSubmitting || charCount < 30}
-                  className="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shrink-0 cursor-pointer disabled:opacity-50"
+                  className="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-slate-900 font-bold text-xs shrink-0 cursor-pointer disabled:opacity-50"
                 >
                   重新提交
                 </button>
@@ -1079,7 +1079,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
 
             {/* 提交按鈕列 */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-600">
                 本工具基於榮格分析心理學，只做自我反思，不做吉凶算命。
               </span>
 
@@ -1089,7 +1089,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                 disabled={isSubmitting || charCount < 30}
                 className={`py-3 px-6 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm ${
                   isSubmitting || charCount < 30
-                    ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    ? 'bg-slate-200 text-slate-600 cursor-not-allowed'
                     : 'bg-blue-700 hover:bg-blue-800 text-white active:scale-98'
                 }`}
                 id="workspace-analyze-btn"
@@ -1257,7 +1257,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                           onClick={() => {
                             if (onGoToStore) onGoToStore(prod.id);
                           }}
-                          className="w-full py-1.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                          className="keep-light-text w-full py-1.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                         >
                           <span>查看詳情 / 前往選物店</span>
                           <ArrowRight className="w-3 h-3" />

@@ -499,7 +499,13 @@ button, input, textarea, select {
 }
 
 .muted {
-  color: var(--muted);
+  color: #334155;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #475569;
+  opacity: 1;
 }
 
 .tiny {
@@ -1059,4 +1065,90 @@ button, input, textarea, select {
   background: rgba(16, 185, 129, 0.18);
   border-color: rgba(52, 211, 153, 0.45);
   color: #A7F3D0;
+}
+
+/* Leftover dark-theme copy is too pale on the light site. Dark panels opt out. */
+.text-\[\#cbd2ef\],
+.text-\[\#aab3d2\],
+.text-\[\#8d97b5\],
+.text-\[\#d8ddf0\],
+.text-\[\#c3b9ff\],
+.text-\[\#8e98b7\] {
+  color: #334155 !important;
+}
+.text-\[\#78e1b5\] { color: #065f46 !important; }
+.text-\[\#71d9ff\] { color: #075985 !important; }
+.text-\[\#aa9cff\] { color: #5b21b6 !important; }
+.text-\[\#ffd27a\] { color: #92400e !important; }
+.text-amber-200,
+.text-amber-300 { color: #92400e !important; }
+.text-emerald-300 { color: #065f46 !important; }
+.text-purple-300 { color: #6b21a8 !important; }
+.text-white\/40,
+.text-white\/50,
+.text-white\/60,
+.text-white\/65,
+.text-white\/70,
+.text-white\/80,
+.text-white\/90 { color: #334155 !important; }
+
+.shop-dark-panel .text-\[\#cbd2ef\],
+.shop-dark-panel .text-\[\#aab3d2\],
+.shop-dark-panel .text-\[\#8d97b5\],
+.shop-dark-panel .text-\[\#d8ddf0\],
+.shop-dark-panel .text-\[\#c3b9ff\],
+.keep-light-text .text-\[\#cbd2ef\],
+.keep-light-text .text-\[\#aab3d2\],
+.keep-light-text .text-\[\#8d97b5\],
+.keep-light-text .text-\[\#d8ddf0\],
+.keep-light-text .text-\[\#c3b9ff\],
+.keep-light-text .text-\[\#8e98b7\] {
+  color: #e2e8f0 !important;
+}
+.shop-dark-panel .text-\[\#78e1b5\],
+.keep-light-text .text-\[\#78e1b5\],
+.shop-dark-panel .text-emerald-300,
+.keep-light-text .text-emerald-300 { color: #6ee7b7 !important; }
+.shop-dark-panel .text-\[\#71d9ff\],
+.keep-light-text .text-\[\#71d9ff\] { color: #7dd3fc !important; }
+.shop-dark-panel .text-\[\#aa9cff\],
+.keep-light-text .text-\[\#aa9cff\],
+.shop-dark-panel .text-purple-300,
+.keep-light-text .text-purple-300 { color: #c4b5fd !important; }
+.shop-dark-panel .text-\[\#ffd27a\],
+.keep-light-text .text-\[\#ffd27a\],
+.shop-dark-panel .text-amber-200,
+.keep-light-text .text-amber-200,
+.shop-dark-panel .text-amber-300,
+.keep-light-text .text-amber-300 { color: #fcd34d !important; }
+.shop-dark-panel .text-white\/40,
+.shop-dark-panel .text-white\/50,
+.shop-dark-panel .text-white\/60,
+.shop-dark-panel .text-white\/65,
+.shop-dark-panel .text-white\/70,
+.keep-light-text .text-white\/40,
+.keep-light-text .text-white\/50,
+.keep-light-text .text-white\/60,
+.keep-light-text .text-white\/65,
+.keep-light-text .text-white\/70,
+.shop-dark-panel .text-white\/80,
+.shop-dark-panel .text-white\/90,
+.keep-light-text .text-white\/80,
+.keep-light-text .text-white\/90 { color: #e2e8f0 !important; }
+
+.keep-light-text,
+.shop-dark-panel {
+  color: #f8fafc;
+}
+.keep-light-text .text-slate-900,
+.keep-light-text.text-slate-900,
+.shop-dark-panel .text-slate-900,
+.shop-dark-panel.text-slate-900,
+.keep-light-text h1,
+.keep-light-text h2,
+.keep-light-text h3,
+.keep-light-text h4,
+.keep-light-text p,
+.keep-light-text label {
+  color: #f8fafc !important;
 }

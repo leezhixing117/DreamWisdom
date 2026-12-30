@@ -55,7 +55,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
             <button
               type="button"
               onClick={() => setIsShareModalOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#aa9cff]/20 to-[#71d9ff]/20 border border-[#aa9cff]/40 text-white hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
+              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#aa9cff]/20 to-[#71d9ff]/20 border border-[#aa9cff]/40 text-slate-900 hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
               title="分享打碼隱去個人內容的洞察報告（社交傳播）"
               id="report-detail-share-btn"
             >
@@ -98,7 +98,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
         </div>
 
         {/* Title */}
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-4 mb-2">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-4 mb-2">
           {report.title}
         </h2>
 
@@ -124,9 +124,9 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-[#cbd2ef]">
               {Object.entries(report.detectiveAnswers).map(([k, val], i) => (
-                <div key={i} className="bg-black/30 p-2 rounded-lg">
+                <div key={i} className="keep-light-text bg-black/30 p-2 rounded-lg">
                   <span className="text-[#8d97b5] block text-[10px]">校準維度 {i + 1}</span>
-                  <b className="text-white">{val}</b>
+                  <b className="text-slate-900">{val}</b>
                 </div>
               ))}
             </div>
@@ -135,7 +135,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
 
         {/* Core Subconscious Summary */}
         <div className="callout my-4 text-sm leading-relaxed border-[#aa9cff]/30 bg-[#aa9cff]/10">
-          <b className="text-white block mb-1">潛意識核心信號：</b>
+          <b className="text-slate-900 block mb-1">潛意識核心信號：</b>
           {report.summary}
         </div>
 
@@ -154,7 +154,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
                       {report.bookBrainTheory.citation}
                     </span>
                   </div>
-                  <div className="text-xs font-semibold text-white">
+                  <div className="text-xs font-semibold text-slate-900">
                     {report.bookBrainTheory.theoryName}
                     <span className="text-[#aab3d2] font-normal block text-[11px] mt-0.5">
                       《{report.bookBrainTheory.bookTitle}》
@@ -181,7 +181,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-[10px] text-[#8d97b5]">吻合意象：</span>
                       {report.pastDreamComparison.matchedPatterns.map((pat, idx) => (
-                        <span key={idx} className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">
+                        <span key={idx} className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-900 font-mono">
                           {pat}
                         </span>
                       ))}
@@ -213,14 +213,14 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
           <div className="space-y-4 my-6">
             <div className="flex items-center gap-2 border-b border-white/10 pb-2">
               <Layers className="w-4 h-4 text-[#aa9cff]" />
-              <h3 className="text-base font-bold text-white uppercase tracking-wider">
+              <h3 className="text-base font-bold text-slate-900 uppercase tracking-wider">
                 四層立體解夢架構 (Four-Layer Reading)
               </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Layer 1: Asian Cultural Layer */}
-              <div className="p-4 rounded-2xl bg-[#0e1227] border border-[#71d9ff]/30 space-y-2">
+              <div className="keep-light-text p-4 rounded-2xl bg-[#0e1227] border border-[#71d9ff]/30 space-y-2">
                 <span className="text-xs font-bold text-[#71d9ff] flex items-center gap-1.5">
                   🏮 {report.fourLayers.asianCulturalLayer.title}
                 </span>
@@ -239,7 +239,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
               </div>
 
               {/* Layer 2: Jungian Layer */}
-              <div className="p-4 rounded-2xl bg-[#0e1227] border border-[#aa9cff]/30 space-y-2">
+              <div className="keep-light-text p-4 rounded-2xl bg-[#0e1227] border border-[#aa9cff]/30 space-y-2">
                 <span className="text-xs font-bold text-[#c3b9ff] flex items-center gap-1.5">
                   🧠 {report.fourLayers.jungianLayer.title}
                 </span>
@@ -252,7 +252,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
               </div>
 
               {/* Layer 3: Personal Life Layer */}
-              <div className="p-4 rounded-2xl bg-[#0e1227] border border-white/10 space-y-2">
+              <div className="keep-light-text p-4 rounded-2xl bg-[#0e1227] border border-white/10 space-y-2">
                 <span className="text-xs font-bold text-[#ffd27a] flex items-center gap-1.5">
                   🧬 {report.fourLayers.personalLayer.title}
                 </span>
@@ -262,7 +262,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
               </div>
 
               {/* Layer 4: Integration Action */}
-              <div className="p-4 rounded-2xl bg-[#0e1227] border border-[#78e1b5]/30 space-y-2">
+              <div className="keep-light-text p-4 rounded-2xl bg-[#0e1227] border border-[#78e1b5]/30 space-y-2">
                 <span className="text-xs font-bold text-[#78e1b5] flex items-center gap-1.5">
                   🌱 {report.fourLayers.integrationAction.title}
                 </span>
@@ -300,7 +300,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {report.symbols.map((sym, idx) => (
                 <div key={idx} className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
-                  <div className="text-sm font-semibold text-white mb-1">{sym.symbol}</div>
+                  <div className="text-sm font-semibold text-slate-900 mb-1">{sym.symbol}</div>
                   <p className="text-xs text-[#aab3d2] leading-relaxed">{sym.meaning}</p>
                   {sym.culturalContext && (
                     <div className="text-[11px] text-[#71d9ff] mt-1 italic">
@@ -337,7 +337,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
         {/* Book Brain Sources */}
         {report.sources && report.sources.length > 0 && (
           <div className="mt-6 pt-4 border-t border-white/10 text-xs text-[#8d97b5]">
-            <div className="flex items-center gap-1.5 mb-2 text-white font-medium">
+            <div className="flex items-center gap-1.5 mb-2 text-slate-900 font-medium">
               <BookOpen className="w-3.5 h-3.5 text-[#aa9cff]" />
               <span>Book Brain 典籍引用依據：</span>
             </div>
@@ -358,7 +358,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
         <div className="mt-6 p-3.5 rounded-2xl bg-[#aa9cff]/10 border border-[#aa9cff]/25 text-xs text-[#d8ddf8] flex items-start gap-2.5">
           <ShieldCheck className="w-4 h-4 text-[#aa9cff] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <b className="text-white">免責提示：</b>本工具提供啟發思考的心理角度解讀，不是絕對答案，最終感受由你自己判斷。
+            <b className="text-slate-900">免責提示：</b>本工具提供啟發思考的心理角度解讀，不是絕對答案，最終感受由你自己判斷。
           </p>
         </div>
       </div>

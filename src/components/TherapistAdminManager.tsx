@@ -303,7 +303,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
               <span>僅管理員及高級管理員可增減與更改</span>
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
             心靈與睡眠治療師資料庫管理
           </h2>
           <p className="text-xs text-[#aab3d2] mt-1">
@@ -334,7 +334,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
       )}
 
       {/* SEARCH & FILTERS BAR */}
-      <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-3">
+      <div className="keep-light-text p-4 rounded-2xl bg-black/40 border border-white/10 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* Search box */}
           <div className="relative">
@@ -343,7 +343,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜尋姓名、專長、地區或夢境關鍵字..."
-              className="w-full text-xs px-3 py-2 pl-8 rounded-xl bg-white/5 border border-white/10 text-white placeholder-[#707c9d] focus:outline-none focus:border-[#78e1b5]"
+              className="w-full text-xs px-3 py-2 pl-8 rounded-xl bg-white/5 border border-white/10 text-slate-900 placeholder-[#707c9d] focus:outline-none focus:border-[#78e1b5]"
             />
             <Search className="w-3.5 h-3.5 text-[#707c9d] absolute left-2.5 top-1/2 -translate-y-1/2" />
           </div>
@@ -353,15 +353,15 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
             <select
               value={filterRegion}
               onChange={(e) => setFilterRegion(e.target.value)}
-              className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+              className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
             >
-              <option value="all" className="bg-[#0e1122]">全部地區</option>
-              <option value="旺角" className="bg-[#0e1122]">旺角</option>
-              <option value="銅鑼灣" className="bg-[#0e1122]">銅鑼灣</option>
-              <option value="中環" className="bg-[#0e1122]">中環</option>
-              <option value="尖沙咀" className="bg-[#0e1122]">尖沙咀</option>
-              <option value="台北" className="bg-[#0e1122]">台北</option>
-              <option value="線上視像" className="bg-[#0e1122]">線上視像</option>
+              <option value="all" className="keep-light-text bg-[#0e1122]">全部地區</option>
+              <option value="旺角" className="keep-light-text bg-[#0e1122]">旺角</option>
+              <option value="銅鑼灣" className="keep-light-text bg-[#0e1122]">銅鑼灣</option>
+              <option value="中環" className="keep-light-text bg-[#0e1122]">中環</option>
+              <option value="尖沙咀" className="keep-light-text bg-[#0e1122]">尖沙咀</option>
+              <option value="台北" className="keep-light-text bg-[#0e1122]">台北</option>
+              <option value="線上視像" className="keep-light-text bg-[#0e1122]">線上視像</option>
             </select>
           </div>
 
@@ -370,12 +370,12 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+              className="w-full text-xs px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
             >
-              <option value="all" className="bg-[#0e1122]">全部狀態</option>
-              <option value="available" className="bg-[#0e1122]">🟢 可即時預約 (Available)</option>
-              <option value="busy" className="bg-[#0e1122]">🟡 預約爆滿 (Busy)</option>
-              <option value="rest" className="bg-[#0e1122]">⚪ 休假中 (Rest)</option>
+              <option value="all" className="keep-light-text bg-[#0e1122]">全部狀態</option>
+              <option value="available" className="keep-light-text bg-[#0e1122]">🟢 可即時預約 (Available)</option>
+              <option value="busy" className="keep-light-text bg-[#0e1122]">🟡 預約爆滿 (Busy)</option>
+              <option value="rest" className="keep-light-text bg-[#0e1122]">⚪ 休假中 (Rest)</option>
             </select>
           </div>
         </div>
@@ -391,7 +391,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
         {filteredTherapists.length === 0 ? (
           <div className="p-8 text-center rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
             <AlertCircle className="w-7 h-7 text-amber-400 mx-auto" />
-            <p className="text-sm text-white font-semibold">找不到符合條件的治療師</p>
+            <p className="text-sm text-slate-900 font-semibold">找不到符合條件的治療師</p>
             <p className="text-xs text-[#8d97b5]">請調整搜尋關鍵字或篩選地區。</p>
           </div>
         ) : (
@@ -411,7 +411,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base font-bold text-white flex items-center gap-2">
+                      <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                         <span>{t.name}</span>
                         {t.rating && (
                           <span className="inline-flex items-center gap-0.5 text-xs text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-md">
@@ -506,7 +506,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[11px] text-[#8d97b5]">專長：</span>
                   {t.specialties.map((s, i) => (
-                    <span key={i} className="text-[11px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white">
+                    <span key={i} className="text-[11px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-900">
                       {s}
                     </span>
                   ))}
@@ -536,7 +536,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
       </div>
 
       {/* RECOMMENDATION SIMULATOR: See how guests will be matched */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0d1226] to-[#0a0d1c] border border-[#aa9cff]/30 space-y-3">
+      <div className="keep-light-text p-5 rounded-2xl bg-gradient-to-r from-[#0d1226] to-[#0a0d1c] border border-[#aa9cff]/30 space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold text-[#c3b9ff]">
           <Sparkles className="w-4 h-4 text-[#aa9cff]" />
           <span>客端推薦演算沙盒預覽 (Recommendation Sandbox Simulator)</span>
@@ -547,11 +547,11 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white">模擬客人需求：</span>
+            <span className="text-xs text-slate-900">模擬客人需求：</span>
             <select
               value={simNeed}
               onChange={(e) => setSimNeed(e.target.value)}
-              className="text-xs px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/10 text-white"
+              className="keep-light-text text-xs px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/10 text-white"
             >
               <option value="噩夢驚醒">😱 噩夢驚醒 (被追／窒息)</option>
               <option value="失眠與睡眠障礙">🌙 長期失眠 (頻繁做夢)</option>
@@ -562,11 +562,11 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white">地區限定：</span>
+            <span className="text-xs text-slate-900">地區限定：</span>
             <select
               value={simRegion}
               onChange={(e) => setSimRegion(e.target.value)}
-              className="text-xs px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/10 text-white"
+              className="keep-light-text text-xs px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/10 text-white"
             >
               <option value="all">不限地區</option>
               <option value="旺角">香港 · 旺角</option>
@@ -595,7 +595,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
           if (!top) return null;
 
           return (
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs text-white">
+            <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs text-slate-900">
               <div className="flex items-center gap-3">
                 <span className="text-amber-300 font-bold">🥇 演算首選推薦：</span>
                 <span className="font-bold">{top.name}</span>
@@ -616,11 +616,11 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in"
           id="admin-therapist-form-modal"
         >
-          <div className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-[#0d1022] border border-[#78e1b5]/30 rounded-3xl shadow-2xl overflow-hidden text-left">
+          <div className="keep-light-text w-full max-w-2xl max-h-[90vh] flex flex-col bg-[#0d1022] border border-[#78e1b5]/30 rounded-3xl shadow-2xl overflow-hidden text-left">
             <div className="p-5 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Heart className="w-5 h-5 text-[#78e1b5]" />
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="text-lg font-bold text-slate-900">
                   {editingTherapist ? `更改治療師「${editingTherapist.name}」` : '新增推薦治療師'}
                 </h3>
               </div>
@@ -644,7 +644,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="如：Amy (頌缽音療師)"
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
 
@@ -656,7 +656,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="如：西藏頌缽資深導師 · 睡眠障礙修復引導師"
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
               </div>
@@ -669,7 +669,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   value={avatarUrl}
                   onChange={(e) => setAvatarUrl(e.target.value)}
                   placeholder="https://... 或 /Amy34.jpeg"
-                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                 />
                 <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                   <span className="text-[10px] text-[#8d97b5]">快速選用：</span>
@@ -697,11 +697,11 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as 'available' | 'busy' | 'rest')}
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                   >
-                    <option value="available" className="bg-[#0e1122]">🟢 可即時預約 (Available)</option>
-                    <option value="busy" className="bg-[#0e1122]">🟡 預約爆滿 (Busy)</option>
-                    <option value="rest" className="bg-[#0e1122]">⚪ 休假中 (Rest)</option>
+                    <option value="available" className="keep-light-text bg-[#0e1122]">🟢 可即時預約 (Available)</option>
+                    <option value="busy" className="keep-light-text bg-[#0e1122]">🟡 預約爆滿 (Busy)</option>
+                    <option value="rest" className="keep-light-text bg-[#0e1122]">⚪ 休假中 (Rest)</option>
                   </select>
                 </div>
 
@@ -712,7 +712,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                     value={consultationFee}
                     onChange={(e) => setConsultationFee(e.target.value)}
                     placeholder="如：HK$ 780 / 60分鐘"
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
 
@@ -724,7 +724,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                     onChange={(e) => setExperienceYears(Number(e.target.value))}
                     min={1}
                     max={50}
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
               </div>
@@ -738,7 +738,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   value={specialtiesText}
                   onChange={(e) => setSpecialtiesText(e.target.value)}
                   placeholder="如：頌缽音療, 睡眠障礙修復, 夜間驚醒平復"
-                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                 />
                 <div className="flex flex-wrap items-center gap-1 mt-1">
                   {PRESET_SPECIALTIES.slice(0, 6).map((spec, i) => (
@@ -767,7 +767,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   value={regionsText}
                   onChange={(e) => setRegionsText(e.target.value)}
                   placeholder="如：香港 · 旺角, 香港 · 銅鑼灣, 線上視像 (Zoom)"
-                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                 />
                 <div className="flex flex-wrap items-center gap-1 mt-1">
                   {PRESET_REGIONS.map((reg, i) => (
@@ -797,7 +797,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                     value={bookingUrl}
                     onChange={(e) => setBookingUrl(e.target.value)}
                     placeholder="https://wa.me/85291234567"
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
 
@@ -808,7 +808,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="+852 9123 4567"
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                   />
                 </div>
               </div>
@@ -823,7 +823,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   value={matchKeywordsText}
                   onChange={(e) => setMatchKeywordsText(e.target.value)}
                   placeholder="如：噩夢, 驚醒, 被追, 失眠, 胸口發悶, 窒息"
-                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5]"
+                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5]"
                 />
                 <div className="flex flex-wrap items-center gap-1 mt-1">
                   {PRESET_KEYWORDS.slice(0, 8).map((kw, i) => (
@@ -851,7 +851,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="詳細描述治療師之手法理念、受訓背景、專長解決之身心問題..."
-                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#78e1b5] resize-none"
+                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-900 focus:outline-none focus:border-[#78e1b5] resize-none"
                 />
               </div>
 
@@ -864,7 +864,7 @@ export const TherapistAdminManager: React.FC<TherapistAdminManagerProps> = ({
                   onChange={(e) => setFeatured(e.target.checked)}
                   className="rounded text-[#78e1b5] focus:ring-[#78e1b5]"
                 />
-                <label htmlFor="featured-checkbox" className="text-white cursor-pointer select-none">
+                <label htmlFor="featured-checkbox" className="text-slate-900 cursor-pointer select-none">
                   設為首頁／彈窗精選置頂推薦 (Featured)
                 </label>
               </div>

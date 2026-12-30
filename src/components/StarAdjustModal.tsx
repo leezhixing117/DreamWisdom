@@ -46,7 +46,7 @@ export const StarAdjustModal: React.FC<StarAdjustModalProps> = ({
       }}
     >
       <div
-        className="w-full max-w-md bg-[#0f1422] border-2 border-amber-500/40 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative cursor-default animate-in fade-in zoom-in-95 duration-200"
+        className="keep-light-text w-full max-w-md bg-[#0f1422] border-2 border-amber-500/40 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative cursor-default animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
@@ -68,14 +68,14 @@ export const StarAdjustModal: React.FC<StarAdjustModalProps> = ({
           <span className="badge bg-amber-500/20 text-amber-300 border-amber-500/40 text-[10px]">
             SUPER ADMIN · 星星點數管理
           </span>
-          <h3 className="text-lg font-black text-white mt-1">增減會員星星點數</h3>
+          <h3 className="text-lg font-black text-slate-900 mt-1">增減會員星星點數</h3>
           <p className="text-xs text-[#aab3d2] mt-0.5">
             高級管理員專屬權限：為會員手動儲值、扣減或自訂星星餘額。
           </p>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/10 mt-3 text-xs flex items-center justify-between">
+          <div className="keep-light-text p-3 rounded-xl bg-black/40 border border-white/10 mt-3 text-xs flex items-center justify-between">
             <div>
-              <span className="font-bold text-white block">{user.display_name || user.email.split('@')[0]}</span>
+              <span className="font-bold text-slate-900 block">{user.display_name || user.email.split('@')[0]}</span>
               <span className="text-[11px] text-[#8d97b5] font-mono">{user.email}</span>
             </div>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-[#cbd2ef] border border-white/15">
@@ -96,7 +96,7 @@ export const StarAdjustModal: React.FC<StarAdjustModalProps> = ({
                 max={99999}
                 value={stars}
                 onChange={(e) => setStars(Math.max(0, parseInt(e.target.value) || 0))}
-                className="flex-1 px-4 py-3 rounded-2xl bg-black/50 border border-amber-500/40 text-white text-xl font-bold font-mono focus:outline-none focus:border-amber-400"
+                className="keep-light-text flex-1 px-4 py-3 rounded-2xl bg-black/50 border border-amber-500/40 text-white text-xl font-bold font-mono focus:outline-none focus:border-amber-400"
               />
               <span className="text-amber-300 font-bold text-lg pr-2">⭐ 星</span>
             </div>
@@ -197,7 +197,7 @@ export const StarAdjustModal: React.FC<StarAdjustModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition-all cursor-pointer border border-white/10"
+              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-900 text-xs font-bold transition-all cursor-pointer border border-white/10"
             >
               取消
             </button>

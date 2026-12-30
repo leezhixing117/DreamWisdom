@@ -76,7 +76,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="text-[10px] text-[#5C7A9E] pt-0.5 flex items-center justify-between">
+              <div className="text-[10px] text-slate-700 pt-0.5 flex items-center justify-between">
                 <span>
                   {normRole === 'paid' && '✨ 全功能直接解鎖免儲星'}
                   {normRole === 'admin' && '⚙️ 全功能 + 內容管理'}
@@ -102,7 +102,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="w-full py-1.5 px-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                className="keep-light-text w-full py-1.5 px-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors"
                 id="sidebar-login-prompt-btn"
               >
                 <span>🔑 立即登入 / 註冊</span>
@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Dna className="w-4 h-4 text-[#0284C7]" />
           <div className="text-left leading-tight">
             <div className="font-semibold">🧬 DREAM DNA™️</div>
-            <div className="text-[10px] text-[#5C7A9E] font-normal">夢境指紋</div>
+            <div className="text-[10px] text-slate-700 font-normal">夢境指紋</div>
           </div>
         </button>
 
@@ -145,7 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Compass className="w-4 h-4 text-[#0284C7]" />
           <div className="text-left leading-tight">
             <div className="font-semibold">🌌 星圖 CONSTELLATION™️</div>
-            <div className="text-[10px] text-[#5C7A9E] font-normal">夢境連線</div>
+            <div className="text-[10px] text-slate-700 font-normal">夢境連線</div>
           </div>
         </button>
 
@@ -159,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <Key className="w-4 h-4 text-amber-500" />
           <div className="text-left leading-tight">
             <div className="font-semibold">🗝️ 30 NIGHTS™️</div>
-            <div className="text-[10px] text-[#5C7A9E] font-normal">30晚潛意識檔案</div>
+            <div className="text-[10px] text-slate-700 font-normal">30晚潛意識檔案</div>
           </div>
         </button>
 
