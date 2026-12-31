@@ -72,7 +72,11 @@ export function getStoredLoginToken() {
 
 function persistLoginToken(data) {
   const token = readTokenCandidate(
-    data?.token || data?.access_token || data?.accessToken || data?.data?.token
+    data?.token ||
+      data?.access_token ||
+      data?.accessToken ||
+      data?.data?.token ||
+      data?.user?.token
   );
   if (token) {
     localStorage.setItem('token', token);
@@ -92,14 +96,17 @@ function getAuthHeader() {
 }
 
 function apiError(err, fallback) {
-  const status = err?.response?.status;
+  const status = err?.response?.status ?? err?.status;
   const data = err?.response?.data;
   if (data && typeof data === 'object') {
     return {
       ...data,
       status: status ?? data.status,
-      message: data.message || data.error || fallback,
+      message: data.message || data.error || err?.message || fallback,
     };
+  }
+  if (err && typeof err === 'object' && typeof err.message === 'string' && err.message.trim()) {
+    return { status, message: err.message };
   }
   return { status, message: fallback };
 }
@@ -135,26 +142,27 @@ async function adminApiRequest(method, flaskPath, data, fallback) {
     Authorization: `Bearer ${token}`,
     'Content-Type': 'application/json',
   };
-  try {
-    return await axios({
-      method,
-      url: `${API_BASE_URL}${flaskPath}`,
-      data,
-      headers,
-    });
-  } catch (err) {
-    // Local or preview origins may be blocked by Flask CORS. Retry through the
-    // same-origin Node proxy, still sending the stored login Bearer token.
-    if (!err?.response && typeof window !== 'undefined') {
-      return await axios({
-        method,
-        url: `/api${flaskPath}`,
-        data,
-        headers,
-      });
+  const send = (url) => axios({ method, url, data, headers });
+
+  // Prefer the same-origin proxy on the deployed site so the stored login
+  // Bearer token is sent even if a browser blocks the cross-origin Flask call.
+  if (typeof window !== 'undefined') {
+    try {
+      return await send(`/api${flaskPath}`);
+    } catch (proxyErr) {
+      const proxyStatus = proxyErr?.response?.status;
+      const proxyData = proxyErr?.response?.data;
+      const proxyLooksMissing =
+        !proxyErr?.response ||
+        proxyStatus === 404 ||
+        (typeof proxyData === 'string' && proxyData.includes('<!doctype html>'));
+      if (!proxyLooksMissing) {
+        throw proxyErr;
+      }
     }
-    throw err;
   }
+
+  return await send(`${API_BASE_URL}${flaskPath}`);
 }
 
 export async function getAdminUsers() {
@@ -167,7 +175,10 @@ export async function getAdminUsers() {
     );
     const raw = Array.isArray(res.data)
       ? res.data
-      : (res.data?.users || res.data?.data || []);
+      : (res.data?.users || res.data?.data || null);
+    if (!Array.isArray(raw)) {
+      throw { status: res.status, message: '會員名單回應格式不正確，未能載入真實會員。' };
+    }
     return raw.map(mapAdminUser).filter(Boolean);
   } catch (err) {
     const parsed = apiError(err, '讀取真實會員名單失敗');

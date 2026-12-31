@@ -72,7 +72,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     if (normalized.display_name && normalized.display_name !== emailPrefix) {
       rememberDisplayName(normalized.email, normalized.display_name);
     }
-    localStorage.setItem('dream_auth', JSON.stringify(normalized));
+    const storedToken = localStorage.getItem('token');
+    localStorage.setItem(
+      'dream_auth',
+      JSON.stringify(storedToken ? { ...normalized, token: storedToken } : normalized)
+    );
     onLogin(normalized as User);
     onClose();
   };

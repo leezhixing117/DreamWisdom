@@ -2840,8 +2840,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* Users Table */}
-          <div className="overflow-x-auto rounded-2xl border border-white/10">
-            <table className="table w-full text-left" id="admin-users-table">
+          <div className="overflow-x-auto rounded-2xl border border-white/10 max-w-full">
+            <table className="table w-full text-left min-w-[720px]" id="admin-users-table">
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.02] text-xs text-[#8d97b5]">
                   <th className="py-3 px-3">會員資訊</th>

@@ -1547,12 +1547,24 @@ textarea::placeholder {
   border: 1px solid #B9DFF5 !important;
 }
 
-#admin-page-layout .btn,
+#admin-page-layout .btn:not(.dark),
 #admin-page-layout .bg-red-600,
 #admin-page-layout button.bg-red-600,
 #admin-page-layout .bg-red-600.text-white,
 #admin-page-layout button.bg-\[\#78e1b5\] {
   color: #FFFFFF !important;
+}
+
+#admin-page-layout .btn.dark,
+#admin-page-layout .btn.dark span {
+  background: #FFFFFF !important;
+  color: #0C4A6E !important;
+  border: 1px solid #7DD3FC !important;
+}
+
+#admin-page-layout .btn.dark.text-red-400,
+#admin-page-layout .btn.dark.text-red-400 span {
+  color: #9F1239 !important;
 }
 
 #admin-page-layout button.bg-\[\#78e1b5\] {
@@ -1585,4 +1597,59 @@ textarea::placeholder {
 
 #nav-links-group {
   flex-wrap: nowrap;
+}
+
+#admin-page-layout,
+#admin-console-content,
+#admin-console-wrapper,
+#admin-page-layout .layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#admin-page-layout .overflow-x-auto {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+#admin-page-layout.page.shell {
+  width: calc(100% - 32px);
+  max-width: none;
+}
+
+@media (min-width: 861px) {
+  body:has(#admin-page-layout) #atmosphere-control-widget {
+    top: auto;
+    bottom: 16px;
+  }
+}
+
+#admin-page-layout table th,
+#admin-page-layout table td {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+#admin-page-layout table th {
+  white-space: nowrap;
+}
+
+#admin-page-layout .content h1 {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  #admin-page-layout.page.shell {
+    width: calc(100% - 24px);
+    max-width: 100%;
+  }
+
+  #admin-page-layout .content h1 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  #admin-page-layout .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
