@@ -13,6 +13,7 @@ import { getLocalLoginRecords, getLocalAdWatchRecords, getLocalShopVisitRecords 
 import {
   deleteAdminUser,
   getAdminUsers,
+  getStoredLoginToken,
   isProtectedSuperAdminEmail,
   updateAdminUserRole,
 } from '../services/dreamApi';
@@ -74,6 +75,8 @@ interface AdminConsoleProps {
   currentUserId: string;
   currentUserEmail?: string;
   currentUserRole?: UserRole;
+  authRevision?: number;
+  onRequestLogin?: () => void;
   onUpdateSettings: (settings: EngineSettings) => void;
   onUpdateUsers?: (users: User[]) => void;
   onUpdateBooks?: (books: BookBrainItem[]) => void;
@@ -95,6 +98,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   currentUserId,
   currentUserEmail = '',
   currentUserRole = 'super_admin',
+  authRevision = 0,
+  onRequestLogin,
   onUpdateSettings,
   onUpdateUsers,
   onUpdateBooks,
@@ -300,6 +305,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
   async function loadRealMembers() {
     if (!isSuperAdmin) return;
+    if (!getStoredLoginToken()) {
+      realUsersLoadedRef.current = false;
+      setUsers([]);
+      setUsersLoadError('');
+      onRequestLogin?.();
+      return;
+    }
     setUsersLoading(true);
     setUsersLoadError('');
     try {
@@ -328,7 +340,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
     }
     // Load whenever a super admin opens the member management tab.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab, isSuperAdmin]);
+  }, [activeTab, isSuperAdmin, authRevision]);
 
   // Synchronize settings when initialSettings changes
   const isSettingsMountedRef = useRef(false);
@@ -2754,12 +2766,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         <section className="card p-6 space-y-6" id="admin-access-control-card">
           {/* Header & Permissions Notice */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <span className="badge">
                 <Users className="w-3 h-3 text-[#aa9cff]" />
                 MEMBER ROLES, SECURITY & ACCESS CONTROL
               </span>
-              <h2 style={{ fontSize: 24, marginTop: 8 }} className="text-slate-900 font-bold">
+              <h2 className="admin-member-heading text-slate-900 font-bold">
                 會員等級、安全封禁與星星管理
               </h2>
               <p className="text-xs sm:text-sm text-[#cbd2ef] mt-1 leading-relaxed">
@@ -3173,8 +3185,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <ShieldBan className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                      <span>永久封禁黑名單庫（禁止再次登記與登入）</span>
+                    <h3 className="admin-blacklist-heading text-sm font-bold text-slate-900">
+                      <span className="admin-blacklist-title">永久封禁黑名單庫</span>
+                      <span className="admin-blacklist-note">禁止再次登記與登入</span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono">
                         {bannedRecordsState.length} 個已封禁 Email
                       </span>

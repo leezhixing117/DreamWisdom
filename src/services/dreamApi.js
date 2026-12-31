@@ -165,6 +165,38 @@ async function adminApiRequest(method, flaskPath, data, fallback) {
   return await send(`${API_BASE_URL}${flaskPath}`);
 }
 
+function proxyLooksMissing(err) {
+  const status = err?.response?.status;
+  const data = err?.response?.data;
+  return (
+    !err?.response ||
+    status === 404 ||
+    (typeof data === 'string' && data.includes('<!doctype html>'))
+  );
+}
+
+async function flaskAuthRequest(method, flaskPath, data) {
+  const headers = {
+    'Content-Type': 'application/json',
+    ...getAuthHeader(),
+  };
+  const send = (url) => axios({ method, url, data, headers });
+
+  // Prefer the same-origin proxy so email/password login can store the Flask
+  // JWT even when the page origin is blocked by Flask CORS.
+  if (typeof window !== 'undefined') {
+    try {
+      return await send(`/api${flaskPath}`);
+    } catch (proxyErr) {
+      if (!proxyLooksMissing(proxyErr)) {
+        throw proxyErr;
+      }
+    }
+  }
+
+  return await send(`${API_BASE_URL}${flaskPath}`);
+}
+
 export async function getAdminUsers() {
   try {
     const res = await adminApiRequest(
@@ -430,7 +462,7 @@ export async function verifyRegister(payload) {
 
 export async function loginUser(payload) {
   try {
-    const res = await axios.post(`${API_BASE_URL}/login`, payload);
+    const res = await flaskAuthRequest('post', '/login', payload);
     const data = res.data || {};
     persistLoginToken(data);
     let user = data.user ? normalizeUser(data.user, data) : null;
@@ -452,9 +484,7 @@ export async function loginUser(payload) {
 
 export async function getMe() {
   try {
-    const res = await axios.get(`${API_BASE_URL}/me`, {
-      headers: getAuthHeader(),
-    });
+    const res = await flaskAuthRequest('get', '/me');
     const data = res.data || {};
     const user = normalizeUser(data.user || data);
     return { ...data, user };

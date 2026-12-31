@@ -72,11 +72,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     if (normalized.display_name && normalized.display_name !== emailPrefix) {
       rememberDisplayName(normalized.email, normalized.display_name);
     }
-    const storedToken = localStorage.getItem('token');
+    const storedToken = localStorage.getItem('token') || user?.token || '';
     localStorage.setItem(
       'dream_auth',
       JSON.stringify(storedToken ? { ...normalized, token: storedToken } : normalized)
     );
+    if (storedToken) {
+      localStorage.setItem('token', storedToken);
+    }
     onLogin(normalized as User);
     onClose();
   };
@@ -100,6 +103,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       } catch {}
       finishLogin({
         ...(res.user || { email: trimEmail, star_coins: res.star_coins }),
+        token: res.token,
         display_name: display,
         displayName: display,
       });
@@ -153,12 +157,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         password
       });
       if (res.token && res.user) {
-        finishLogin(res.user);
+        finishLogin({ ...res.user, token: res.token });
         return;
       }
       const loginRes = await loginUser({ email: trimEmail, password });
       finishLogin({
         ...(loginRes.user || {}),
+        token: loginRes.token,
         email: trimEmail,
         display_name: displayName.trim(),
         displayName: displayName.trim(),

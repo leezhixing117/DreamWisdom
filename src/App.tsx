@@ -27,7 +27,7 @@ import { trackLoginEvent } from './utils/auditLogger';
 import DreamDeepAnalyze from './DreamDeepAnalyze';
 // ✅ 新增 import 我哋新建嘅解夢主頁 DreamPage
 import DreamPage from './components/DreamPage';
-import { dreamRecordToEntry, getDreamHistory, getMe, normalizeUser } from './services/dreamApi';
+import { dreamRecordToEntry, getDreamHistory, getMe, getStoredLoginToken, normalizeUser } from './services/dreamApi';
 
 export default function App() {
   // Load or initialize state from localStorage
@@ -35,6 +35,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
   const [activeSection, setActiveSection] = useState<'workspace' | 'dna' | 'constellation' | 'mystery' | 'history' | 'patterns'>('workspace');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isAdminSecurityOpen, setIsAdminSecurityOpen] = useState(false);
+  const [authRevision, setAuthRevision] = useState(0);
   const [isStarVideoOpen, setIsStarVideoOpen] = useState(false);
   const [prefilledDream, setPrefilledDream] = useState('');
   const [targetProductId, setTargetProductId] = useState<string | undefined>(undefined);
@@ -198,7 +199,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
   useEffect(() => {
     async function loadDataFromDb() {
       try {
-        const token = localStorage.getItem('token');
+        const token = getStoredLoginToken();
         if (token) {
           const me = await getMe();
           if (me?.user) {
@@ -211,6 +212,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
               }
             } catch {}
             setCurrentUser(restored);
+            setAuthRevision((value) => value + 1);
           }
           const records = await getDreamHistory();
           const mapped = (records || []).map(dreamRecordToEntry).filter(Boolean);
@@ -866,6 +868,8 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                 currentUserId={currentUser.id}
                 currentUserEmail={currentUser.email}
                 currentUserRole={currentUser.role}
+                authRevision={authRevision}
+                onRequestLogin={() => setIsLoginOpen(true)}
                 onUpdateSettings={handleUpdateSettings}
                 onUpdateUsers={handleUpdateUsers}
                 onUpdateBooks={handleUpdateBooks}
@@ -890,6 +894,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
           const mapped = normalizeUser(user) as User;
           delete mapped.password;
           handleSwitchUser(mapped);
+          setAuthRevision((value) => value + 1);
           getDreamHistory()
             .then((records) => {
               const mappedHistory = (records || []).map(dreamRecordToEntry).filter(Boolean);
