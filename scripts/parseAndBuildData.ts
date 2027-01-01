@@ -284,9 +284,16 @@ const fullSymbols = parsedRawSymbols.map((item, idx) => {
 
 // Output TypeScript data file
 const tsContent = `/**
- * DreamAstra 完整主庫數據 (22 經典著作 + 7 標籤 + ${fullSymbols.length} 權威心理意象)
+ * DreamAstra 完整主庫數據 (經典著作 + 標籤 + ${fullSymbols.length} 權威心理意象)
  * 涵蓋榮格派、精神分析、本土意象、生理夢理論與夢工作實務
+ * 分析檢索實際讀取本檔匯出的 DREAM_BOOKS / DREAM_SYMBOLS；啟動時亦會寫入 dream_book / dream_symbol。
  */
+
+import {
+  ADDITIONAL_DREAM_BOOKS,
+  ADDITIONAL_DREAM_SYMBOLS,
+  applySourceCatalogLinks,
+} from './dreamSourceCatalog';
 
 export interface DreamBookRecord {
   book_id: number;
@@ -320,11 +327,17 @@ export interface DreamSymbolRecord {
   tag_ids: number[];
 }
 
-export const DREAM_BOOKS: DreamBookRecord[] = ${JSON.stringify(fullBooks, null, 2)};
+const CORE_DREAM_BOOKS: DreamBookRecord[] = ${JSON.stringify(fullBooks, null, 2)};
+
+export const DREAM_BOOKS: DreamBookRecord[] = [...CORE_DREAM_BOOKS, ...ADDITIONAL_DREAM_BOOKS];
 
 export const DREAM_TAGS: DreamTagRecord[] = ${JSON.stringify(fullTags, null, 2)};
 
-export const DREAM_SYMBOLS: DreamSymbolRecord[] = ${JSON.stringify(fullSymbols, null, 2)};
+const CORE_DREAM_SYMBOLS: DreamSymbolRecord[] = ${JSON.stringify(fullSymbols, null, 2)};
+
+export const DREAM_SYMBOLS: DreamSymbolRecord[] = [...CORE_DREAM_SYMBOLS, ...ADDITIONAL_DREAM_SYMBOLS];
+
+applySourceCatalogLinks(DREAM_SYMBOLS);
 `;
 
 fs.writeFileSync(path.join(process.cwd(), 'server', 'dreamAstraData.ts'), tsContent, 'utf8');

@@ -1105,6 +1105,7 @@ app.post('/api/dream/master-analyze', antiScrapeRateLimiter, async (req, res) =>
       word_count: analysisText.length,
       disclaimer: '本工具提供啟發思考的心理角度解讀，不是絕對答案，最終感受由你自己判斷',
       retrieved_data_used: retrievedData,
+      retrieved_books: retrieved.booksAndRules.map((b) => b.source_title),
       retrieved_counts: {
         symbols: retrieved.symbols.length,
         themes: retrieved.themes.length,
@@ -1182,7 +1183,7 @@ app.get('/api/dream/master-knowledge', async (req, res) => {
         success: true,
         protected: true,
         security_policy: 'DreamAstra Proprietary Knowledge Base Protection Policy v2.6',
-        message: '22部典籍與152個心理學核心意象庫受智慧財產權與專利黑盒隔離保護，底層規則僅由伺服器端大模型內部調用，禁止公網批量抽取。',
+        message: `${dreamBooks.length}部典籍與${dreamSymbols.length}個心理學核心意象庫受智慧財產權與專利黑盒隔離保護，底層規則僅由伺服器端大模型內部調用，禁止公網批量抽取。`,
         stats: {
           dream_books_count: dreamBooks.length,
           dream_tags_count: dreamTags.length,

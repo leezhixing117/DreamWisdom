@@ -153,6 +153,20 @@ export const SEED_THEMES = [
     description: '在複雜的建築物、陌生街道或地鐵中迷航，找不到回家的路。',
     psychological_meaning: '象徵人生方向的不確定性與階段過渡期的迷茫。找不到門反映舊的生活模式已不再適用，但新的自我認同尚未建立。',
     keywords: ['迷路', '找不到', '出口', '迷宮', '街道', '走廊', '門', '樓梯']
+  },
+  {
+    id: 'theme_food_household',
+    theme_name: '飲食家宅與日常照顧 (Food, Kitchen & Household Care)',
+    description: '夢見吃飯、煮飯、廚房、食物不足或家宅日常安排。',
+    psychological_meaning: '飲食與廚灶常對照滋養、匱乏與家庭照顧。先看夢者是被餵養、忙於煮飯，還是找不到食物，再回到現實中的休息與關係支持。民俗飲食夢象只作文化參照，不作吉凶。',
+    keywords: ['吃飯', '食物', '米飯', '廚房', '煮飯', '肚餓', '饑餓']
+  },
+  {
+    id: 'theme_mirror_lateness_accident',
+    theme_name: '鏡子遲到與意外失控 (Mirror, Lateness & Accident)',
+    description: '夢見照鏡、遲到、趕不上，或遇上車禍與交通意外。',
+    psychological_meaning: '這類現代重複夢多對照自我評價、時間壓力與失控感。先記錄夢者看見什麼、錯過什麼、誰在掌控，再討論清醒生活中的節奏與支持。',
+    keywords: ['鏡子', '照鏡', '遲到', '趕不上', '車禍', '撞車', '意外', '失控']
   }
 ];
 
@@ -283,6 +297,48 @@ export const SEED_ANALYSIS_RULES = [
     rule_category: '現代夢工作',
     content_snippet: '夢的情節可能是荒誕且超現實的，但醒來時心頭殘留的情緒（驚恐、悲傷、如釋重負）是百分之百真實的，應以此情緒為解碼核心。',
     keywords: ['情緒', '真實', '感覺', '醒來', '心跳']
+  },
+  {
+    id: 'rule_archetype_layer',
+    rule_name: '原型層次分辨法則',
+    rule_category: '榮格分析心理學派',
+    content_snippet: '先分辨夢中素材屬於個人經驗還是集體原型母題。陰影、智慧老人、母親與海洋等強烈意象，需對照夢者生活，而不是直接貼上原型標籤。',
+    keywords: ['陰影', '洞穴', '海洋', '智者', '原型', '龍', '蛇']
+  },
+  {
+    id: 'rule_folk_cultural_reference',
+    rule_name: '民俗夢占僅作文化參照',
+    rule_category: '古典民俗夢占派',
+    content_snippet: '敦煌夢書、《夢林玄解》、《黃帝內經》與《左傳》只提供文化與身心參照。解讀必須回到心理與現實處境，禁止吉凶、禍福或命運預測。',
+    keywords: ['周公', '夢林', '內經', '左傳', '祖先', '祭祀', '求籤']
+  },
+  {
+    id: 'rule_content_analysis',
+    rule_name: '夢內容先描述後詮釋',
+    rule_category: '現代夢境心理學派',
+    content_snippet: '先客觀記錄夢中人物、互動、情緒、場景與結局，再進行象徵詮釋。內容類別用來整理夢報告，不是病理診斷，也不是命運判斷。',
+    keywords: ['陌生人', '追逐', '墜落', '裸體', '攻擊', '朋友', '家人']
+  },
+  {
+    id: 'rule_freud_body_family',
+    rule_name: '身體家庭與壓抑慾望法則',
+    rule_category: '弗洛伊德潛意識派',
+    content_snippet: '身體、父母、前任、裸體與說不出口的情節，可對照被壓抑的願望與家庭衝突。先收集夢者聯想，再區分顯夢與隱含情緒，不作道德定罪。',
+    keywords: ['父親', '母親', '裸體', '壓抑', '禁忌', '前任', '地下室', '秘密']
+  },
+  {
+    id: 'rule_folk_food_household',
+    rule_name: '民俗動物飲食家宅參照法則',
+    rule_category: '古典民俗夢占派',
+    content_snippet: '動物、飲食、廚房、家宅與傳統場景只作文化參照，用來理解華人生活語彙。解讀回到照顧、匱乏、家庭責任與安全感，禁止吉凶預測。',
+    keywords: ['雞', '食物', '吃飯', '廚房', '房屋', '祖先', '龍', '蛇']
+  },
+  {
+    id: 'rule_modern_recurring',
+    rule_name: '現代重複夢主題法則',
+    rule_category: '現代夢境心理學派',
+    content_snippet: '追逐、墜落、遲到、鏡子與車禍是常見重複夢。先記錄每次的人物、場景、結局與醒來情緒，再對照清醒生活中的壓力與失控感。',
+    keywords: ['追逐', '墜落', '遲到', '鏡子', '車禍', '重複', '意外', '撞車']
   }
 ];
 
@@ -329,7 +385,7 @@ export async function initDreamMasterTables(pool: Pool | null) {
         keywords JSONB DEFAULT '[]'::jsonb
       );
 
-      -- DreamAstra Master Schema (22 本權威心理學書籍 + 7 標籤 + 92 意象 + 標籤關聯)
+      -- DreamAstra Master Schema (權威心理學與文化參照典籍 + 標籤 + 意象 + 標籤關聯)
       CREATE TABLE IF NOT EXISTS dream_book (
         book_id SERIAL PRIMARY KEY,
         book_name VARCHAR(255) NOT NULL UNIQUE,
@@ -378,7 +434,7 @@ export async function initDreamMasterTables(pool: Pool | null) {
       );
     `);
 
-    // Seed DreamAstra Books (22 books)
+    // Seed DreamAstra Books (analysis knowledge base; includes later catalog additions)
     for (const b of DREAM_BOOKS) {
       await client.query(
         `INSERT INTO dream_book (book_id, book_name, title_zh, title_en, book_name_en, author, school, global_weight, core_theory, process, forbidden, scene_match, description)
@@ -461,16 +517,18 @@ export async function initDreamMasterTables(pool: Pool | null) {
       }
     }
 
-    // Seed themes if empty
-    const themeCount = await client.query('SELECT COUNT(*) FROM dream_themes');
-    if (parseInt(themeCount.rows[0].count, 10) === 0) {
-      for (const t of SEED_THEMES) {
-        await client.query(
-          `INSERT INTO dream_themes (id, theme_name, description, psychological_meaning, keywords)
-           VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO NOTHING`,
-          [t.id, t.theme_name, t.description, t.psychological_meaning, JSON.stringify(t.keywords)]
-        );
-      }
+    // Upsert themes so later catalog additions remain available to retrieval
+    for (const t of SEED_THEMES) {
+      await client.query(
+        `INSERT INTO dream_themes (id, theme_name, description, psychological_meaning, keywords)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (id) DO UPDATE
+         SET theme_name = EXCLUDED.theme_name,
+             description = EXCLUDED.description,
+             psychological_meaning = EXCLUDED.psychological_meaning,
+             keywords = EXCLUDED.keywords`,
+        [t.id, t.theme_name, t.description, t.psychological_meaning, JSON.stringify(t.keywords)]
+      );
     }
 
     // Seed symbols if empty
@@ -485,16 +543,18 @@ export async function initDreamMasterTables(pool: Pool | null) {
       }
     }
 
-    // Seed analysis_rules if empty
-    const ruleCount = await client.query('SELECT COUNT(*) FROM analysis_rules');
-    if (parseInt(ruleCount.rows[0].count, 10) === 0) {
-      for (const r of SEED_ANALYSIS_RULES) {
-        await client.query(
-          `INSERT INTO analysis_rules (id, rule_name, rule_category, content_snippet, keywords)
-           VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO NOTHING`,
-          [r.id, r.rule_name, r.rule_category, r.content_snippet, JSON.stringify(r.keywords)]
-        );
-      }
+    // Upsert analysis rules so later catalog additions remain available to retrieval
+    for (const r of SEED_ANALYSIS_RULES) {
+      await client.query(
+        `INSERT INTO analysis_rules (id, rule_name, rule_category, content_snippet, keywords)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (id) DO UPDATE
+         SET rule_name = EXCLUDED.rule_name,
+             rule_category = EXCLUDED.rule_category,
+             content_snippet = EXCLUDED.content_snippet,
+             keywords = EXCLUDED.keywords`,
+        [r.id, r.rule_name, r.rule_category, r.content_snippet, JSON.stringify(r.keywords)]
+      );
     }
   } finally {
     client.release();
@@ -581,7 +641,6 @@ export async function executeSqlRetrieval(
   const origLower = cleanedDream.toLowerCase();
   const tradLower = s2tConverter(cleanedDream).toLowerCase();
   const simpLower = t2sConverter(cleanedDream).toLowerCase();
-  const lower = origLower;
 
   // Multi-variant keyword matcher: checks Original, Traditional, and Simplified forms
   function textContains(keyword: string): boolean {
@@ -610,6 +669,43 @@ export async function executeSqlRetrieval(
       }
     }
     return score;
+  }
+
+  function parseBookInterpret(raw: any): Record<string, any> {
+    if (!raw) return {};
+    if (typeof raw === 'string') {
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return {};
+      }
+    }
+    return raw;
+  }
+
+  function interpretNoteTexts(bookInterpret: any): string[] {
+    const parsed = parseBookInterpret(bookInterpret);
+    return Object.values(parsed)
+      .map((value: any) => {
+        if (!value) return '';
+        if (typeof value === 'string') return value;
+        return String(value.text || '');
+      })
+      .filter(Boolean);
+  }
+
+  function formatSchoolLabel(school?: string): string {
+    const value = String(school || '').trim();
+    if (!value) return '未標學派';
+    return value.endsWith('派') ? value : `${value}學派`;
+  }
+
+  function composePrimaryMeaning(notes: string, bookInterpret: any): string {
+    const texts = interpretNoteTexts(bookInterpret);
+    const base = notes || '';
+    if (texts.length === 0) return base;
+    const joined = texts.slice(0, 4).join('；');
+    return base ? `${base}。${joined}` : joined;
   }
 
   // Helper for symbol emojis
@@ -650,10 +746,13 @@ export async function executeSqlRetrieval(
       '躲藏': '🫣', '殺人': '🔪', '死亡': '💀', '奔跑': '🏃', '迷路': '🧭',
       '受傷': '🩹', '結婚': '💍', '分手': '💔', '開槍': '🔫', '被綁': '⛓️',
       '斷電': '🔌', '裸體': '👤', '漂浮': '🫧', '哭泣': '😭', '窒息': '😮‍💨',
-      '重逢': '🤝', '洪水': '🌊', '火災': '🔥', '地震': '🌋', '海嘯': '🌊', '車禍／墜機': '💥'
+      '重逢': '🤝', '洪水': '🌊', '火災': '🔥', '地震': '🌋', '海嘯': '🌊', '車禍／墜機': '💥',
+      '阿尼瑪／阿尼姆斯': '🌓', '自性': '🔯', '壓抑／禁忌': '🤐',
+      '米飯／食物': '🍚', '廚房／灶頭': '🍳', '雞／家禽': '🐔', '重複夢': '🔁'
     };
-    for (const [k, v] of Object.entries(map)) {
-      if (sym.includes(k) || k.includes(sym)) return v;
+    const keys = Object.keys(map).sort((a, b) => b.length - a.length);
+    for (const k of keys) {
+      if (sym.includes(k) || k.includes(sym)) return map[k];
     }
     return '🔮';
   }
@@ -673,12 +772,13 @@ export async function executeSqlRetrieval(
             for (const a of aliases) {
               if (textContains(String(a))) score += 3;
             }
+            const bookInterpret = parseBookInterpret(r.book_interpret_json);
             return {
               symbol_name: r.symbol,
               symbol_emoji: getSymbolEmoji(r.symbol),
-              primary_meaning: r.notes || '',
+              primary_meaning: composePrimaryMeaning(r.notes || '', bookInterpret),
               cultural_meaning: r.source_ref || '',
-              book_interpret: typeof r.book_interpret_json === 'string' ? JSON.parse(r.book_interpret_json) : r.book_interpret_json,
+              book_interpret: bookInterpret,
               score,
             };
           })
@@ -703,7 +803,7 @@ export async function executeSqlRetrieval(
         return {
           symbol_name: s.symbol,
           symbol_emoji: getSymbolEmoji(s.symbol),
-          primary_meaning: s.notes,
+          primary_meaning: composePrimaryMeaning(s.notes, s.book_interpret_json),
           cultural_meaning: s.source_ref,
           book_interpret: s.book_interpret_json,
           score,
@@ -761,13 +861,14 @@ export async function executeSqlRetrieval(
         matchedBooks = dbBooks.rows
           .map((b) => {
             let score = 0;
-            if (lower.includes(b.book_name.toLowerCase())) score += 5;
-            if (b.title_zh && lower.includes(b.title_zh.toLowerCase())) score += 5;
-            if (b.author && lower.includes(b.author.toLowerCase())) score += 4;
-            if (b.school && lower.includes(b.school.toLowerCase())) score += 3;
+            if (textContains(b.book_name)) score += 5;
+            if (b.title_zh && textContains(b.title_zh)) score += 5;
+            if (b.title_en && textContains(b.title_en)) score += 4;
+            if (b.author && textContains(b.author)) score += 4;
+            if (b.school && textContains(b.school)) score += 3;
             const sceneMatches = Array.isArray(b.scene_match) ? b.scene_match : (typeof b.scene_match === 'string' ? JSON.parse(b.scene_match) : []);
             for (const sm of sceneMatches) {
-              if (lower.includes(String(sm).toLowerCase())) score += 4;
+              if (textContains(String(sm))) score += 4;
             }
             // Bonus score if matched symbols reference this book
             for (const sym of matchedSymbols) {
@@ -780,7 +881,7 @@ export async function executeSqlRetrieval(
             const forb = Array.isArray(b.forbidden) && b.forbidden.length > 0 ? ` [禁忌: ${b.forbidden.join('、')}]` : '';
 
             return {
-              source_title: `${b.book_name} (${b.author || ''} · ${b.school || ''}學派)`,
+              source_title: `${b.book_name} (${b.author || ''} · ${formatSchoolLabel(b.school)})`,
               category: 'DreamAstra 權威典籍',
               snippet: `${theory}${proc}${forb}`.trim(),
               score,
@@ -798,12 +899,13 @@ export async function executeSqlRetrieval(
     matchedBooks = DREAM_BOOKS
       .map((b) => {
         let score = 0;
-        if (lower.includes(b.book_name.toLowerCase())) score += 5;
-        if (b.title_zh && lower.includes(b.title_zh.toLowerCase())) score += 5;
-        if (b.author && lower.includes(b.author.toLowerCase())) score += 4;
-        if (b.school && lower.includes(b.school.toLowerCase())) score += 3;
+        if (textContains(b.book_name)) score += 5;
+        if (b.title_zh && textContains(b.title_zh)) score += 5;
+        if (b.title_en && textContains(b.title_en)) score += 4;
+        if (b.author && textContains(b.author)) score += 4;
+        if (b.school && textContains(b.school)) score += 3;
         for (const sm of b.scene_match || []) {
-          if (lower.includes(String(sm).toLowerCase())) score += 4;
+          if (textContains(String(sm))) score += 4;
         }
         for (const sym of matchedSymbols) {
           if (sym.book_interpret && (sym.book_interpret[String(b.book_id)] || sym.book_interpret[b.book_name])) {
@@ -815,7 +917,7 @@ export async function executeSqlRetrieval(
         const forb = b.forbidden && b.forbidden.length > 0 ? ` [禁忌: ${b.forbidden.join('、')}]` : '';
 
         return {
-          source_title: `${b.book_name} (${b.author} · ${b.school}學派)`,
+          source_title: `${b.book_name} (${b.author} · ${formatSchoolLabel(b.school)})`,
           category: 'DreamAstra 權威典籍',
           snippet: `${theory}${proc}${forb}`.trim(),
           score,
@@ -882,7 +984,6 @@ export async function executeSqlRetrieval(
     const parts: string[] = [];
 
     if (matchedSymbols.length > 0) {
-      // 最小化 Prompt 注入：僅保留最關鍵前 4 項核心意象與一筆精要寓意
       const topSymbols = matchedSymbols.slice(0, 4);
       parts.push('【SQL 核心意象】: ' + topSymbols.map(s => `${s.symbol_emoji} ${s.symbol_name}(${s.primary_meaning})`).join('；'));
     }
@@ -891,9 +992,7 @@ export async function executeSqlRetrieval(
       parts.push(`【SQL 夢境主題】: ${topTheme.theme_name}（${topTheme.psychological_meaning}）`);
     }
     if (combinedBooksAndRules.length > 0) {
-      // 最小化書籍規則：僅保留前 2 條代表性古典心理學理論精簡片段（60字以內）
-      const topBooks = combinedBooksAndRules.slice(0, 2);
-      parts.push('【SQL 典籍理論】: ' + topBooks.map(b => `《${b.source_title}》: ${b.snippet.slice(0, 60)}...`).join('；'));
+      parts.push('【SQL 典籍理論】: ' + combinedBooksAndRules.map(b => `《${b.source_title}》: ${b.snippet.slice(0, 120)}`).join('；'));
     }
 
     formattedSnippet = parts.join('\n');
