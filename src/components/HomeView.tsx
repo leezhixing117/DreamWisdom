@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { CelestialHeroMoon } from './CelestialLogo';
 import { TherapeuticSupportModal } from './TherapeuticSupportModal';
+import { FourSchoolImageryLibrary } from './FourSchoolImageryLibrary';
 import { TherapistItem, User, normalizeRole } from '../types';
 import {
   StepNotepadIcon,
@@ -541,6 +542,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </div>
               )}
             </div>
+
+            <FourSchoolImageryLibrary
+              selectedTags={selectedTags}
+              draftDream={draftDream}
+              onToggleWord={handleToggleTag}
+            />
 
             {/* 星圖解析手動勾選（預設關閉） */}
             <div className="mt-3 pt-2.5 border-t border-slate-100">
