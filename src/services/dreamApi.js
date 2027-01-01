@@ -575,10 +575,28 @@ export async function submitLogout() {
 
 export const submitDreamQuiz = getDeepDreamAnalysis;
 export const deepDreamAnalyze = getDeepDreamAnalysis;
+export async function startAdWatch(adId) {
+  try {
+    const res = await axios.post('/api/dream/ad-watch/start', { ad_id: adId }, { headers: analysisAuthHeaders() });
+    return res.data;
+  } catch (err) {
+    throw apiError(err, '未能開始廣告觀看時段');
+  }
+}
+
+export async function completeAdWatch(sessionId) {
+  try {
+    const res = await axios.post('/api/dream/ad-watch/complete', { session_id: sessionId }, { headers: analysisAuthHeaders() });
+    return res.data;
+  } catch (err) {
+    throw apiError(err, '未能領取廣告星星幣');
+  }
+}
+
 export async function watchAdGetStars() {
   throw {
     status: 410,
-    message: '廣告完成情況未能在伺服器核實，因此不會自行增加星星幣。',
+    message: '未開始廣告觀看時段，不能增加星星幣。',
   };
 }
 

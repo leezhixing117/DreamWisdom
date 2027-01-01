@@ -32,7 +32,13 @@ import {
   refundStars,
   setRemainingStars,
   syncWalletFromAuthoritativeStars,
+  creditStars,
 } from './starLedger';
+import {
+  getAdWatchSession,
+  markAdWatchCredited,
+  startAdWatchSession,
+} from './adWatchSessions';
 import { getDbPool } from './db';
 
 const FLASK_API_BASE = 'https://dream-api-gfrb.onrender.com/api';
@@ -296,9 +302,87 @@ export function registerDreamAnalysisRoutes(app: Express, rateLimiter: any) {
   app.post('/api/dream/earn-star', async (_req, res) => {
     return res.status(410).json({
       success: false,
-      error: 'ad_completion_unproven',
+      error: 'watch_session_required',
       credited: 0,
-      message: '廣告完成情況未能在伺服器核實，因此不會自行增加星星幣。',
+      message: '未開始廣告觀看時段，不能增加星星幣。',
+    });
+  });
+
+  app.post('/api/dream/ad-watch/start', async (req, res) => {
+    const user = await resolveAnalysisUser(req);
+    if (!user) return unauthorized(res);
+    const adId = String(req.body?.ad_id || req.body?.adId || '').trim();
+    const session = startAdWatchSession(user.id, adId);
+    if (!session) {
+      return res.status(400).json({
+        success: false,
+        error: 'unknown_ad',
+        message: '找不到這則廣告的規定觀看時間，未能開始觀看時段。',
+      });
+    }
+    return res.json({
+      success: true,
+      session_id: session.id,
+      ad_id: session.adId,
+      duration_seconds: session.durationSeconds,
+      started_at: new Date(session.startedAt).toISOString(),
+    });
+  });
+
+  app.post('/api/dream/ad-watch/complete', async (req, res) => {
+    const user = await resolveAnalysisUser(req);
+    if (!user) return unauthorized(res);
+    const sessionId = String(req.body?.session_id || req.body?.sessionId || '').trim();
+    if (!sessionId) {
+      return res.status(400).json({
+        success: false,
+        error: 'watch_session_required',
+        credited: 0,
+        message: '未開始廣告觀看時段，不能增加星星幣。',
+      });
+    }
+    const session = getAdWatchSession(sessionId);
+    if (!session) {
+      return res.status(404).json({
+        success: false,
+        error: 'watch_session_missing',
+        credited: 0,
+        message: '找不到這個廣告觀看時段。',
+      });
+    }
+    if (session.userId !== user.id) {
+      return res.status(403).json({
+        success: false,
+        error: 'watch_session_owner_mismatch',
+        credited: 0,
+        message: '這個廣告觀看時段不屬於目前會員。',
+      });
+    }
+    if (session.credited) {
+      return res.status(409).json({
+        success: false,
+        error: 'watch_session_already_credited',
+        credited: 0,
+        message: '這個廣告觀看時段已經領取過星星幣。',
+      });
+    }
+    const elapsedMs = Date.now() - session.startedAt;
+    if (elapsedMs < session.durationSeconds * 1000) {
+      return res.status(425).json({
+        success: false,
+        error: 'watch_session_too_early',
+        credited: 0,
+        remaining_seconds: Math.ceil((session.durationSeconds * 1000 - elapsedMs) / 1000),
+        message: '廣告規定觀看時間未到，不能領取星星幣。',
+      });
+    }
+    markAdWatchCredited(session.id);
+    const remaining = await creditStars(user.id, 1);
+    return res.json({
+      success: true,
+      credited: 1,
+      remaining_stars: remaining,
+      session_id: session.id,
     });
   });
 

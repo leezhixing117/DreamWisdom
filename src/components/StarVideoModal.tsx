@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AdVideoItem, User } from '../types';
 import { trackAdWatchEvent } from '../utils/auditLogger';
+import { completeAdWatch, startAdWatch } from '../services/dreamApi';
 import { X, Sparkles, Volume2, VolumeX, CheckCircle, Star, Tv, Info, MessageSquare, Play, Pause, RotateCcw } from 'lucide-react';
 
 interface StarVideoModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onEarnStar: () => void;
+  onEarnStar: (remainingStars: number) => void;
   currentStars: number;
   currentUser?: User | null;
   adVideos?: AdVideoItem[];
@@ -28,6 +29,9 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
   const [isMuted, setIsMuted] = useState(true);
   const [activeDialogueIndex, setActiveDialogueIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [watchSessionId, setWatchSessionId] = useState('');
+  const [claimError, setClaimError] = useState('');
+  const [creditedStars, setCreditedStars] = useState<number | null>(null);
 
   const audioContextRef = useRef<AudioContext | null>(null);
   const oscRef = useRef<OscillatorNode | null>(null);
@@ -50,6 +54,22 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
       setHasClaimed(false);
       setActiveDialogueIndex(0);
       setIsPlaying(true);
+      setWatchSessionId('');
+      setClaimError('');
+      setCreditedStars(null);
+      if (chosenAd?.id) {
+        startAdWatch(chosenAd.id)
+          .then((session) => {
+            setWatchSessionId(session.session_id || '');
+            if (session.duration_seconds) {
+              setTotalDuration(session.duration_seconds);
+              setSecondsRemaining(session.duration_seconds);
+            }
+          })
+          .catch((err) => {
+            setClaimError(err?.message || '未能開始廣告觀看時段。請先登入。');
+          });
+      }
     } else {
       stopAmbientAudio();
     }
@@ -141,17 +161,31 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
     }
   };
 
-  const handleClaim = () => {
+  const handleClaim = async () => {
     if (hasClaimed) return;
-    setHasClaimed(true);
+    setClaimError('');
     stopAmbientAudio();
-    if (currentAd) {
-      trackAdWatchEvent(currentUser, currentAd, true);
+    if (!watchSessionId) {
+      setClaimError('未開始廣告觀看時段，不能領取星星幣。');
+      return;
     }
-    onEarnStar();
-    setTimeout(() => {
-      onClose();
-    }, 1200);
+    try {
+      const credited = await completeAdWatch(watchSessionId);
+      if (!credited?.success || credited.credited !== 1 || typeof credited.remaining_stars !== 'number') {
+        throw { message: credited?.message || '伺服器未有確認星星幣入帳。' };
+      }
+      setHasClaimed(true);
+      setCreditedStars(credited.remaining_stars);
+      if (currentAd) {
+        trackAdWatchEvent(currentUser, currentAd, true);
+      }
+      onEarnStar(credited.remaining_stars);
+      setTimeout(() => {
+        onClose();
+      }, 1200);
+    } catch (err: any) {
+      setClaimError(err?.message || '未能領取星星幣。');
+    }
   };
 
   if (!isOpen) return null;
@@ -334,6 +368,10 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
             </div>
           </div>
 
+          {claimError && (
+            <p className="text-xs text-rose-300 leading-relaxed">{claimError}</p>
+          )}
+
           {/* Action Button */}
           {isCompleted ? (
             <button
@@ -350,7 +388,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
               {hasClaimed ? (
                 <>
                   <CheckCircle className="w-4 h-4 text-[#78e1b5]" />
-                  <span>廣告倒數已完成。伺服器未能核實觀看，星星幣沒有增加。</span>
+                  <span>已成功入帳！星星 +1 ⭐（現有 {creditedStars ?? currentStars} 顆）</span>
                 </>
               ) : (
                 <>
@@ -361,7 +399,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
             </button>
           ) : (
             <div className="flex items-center justify-between text-xs text-[#8d97b5] px-1">
-              <span>廣告倒數只在瀏覽器進行。伺服器未能核實觀看完成，因此不會自行派發星星幣。</span>
+              <span>倒數完成後，伺服器確認觀看時段已滿，先會派發 1 顆星星幣。</span>
               <button
                 type="button"
                 onClick={onClose}

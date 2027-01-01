@@ -525,10 +525,11 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     setBooks(newBooks);
   };
 
-  const handleEarnStar = async () => {
-    // Ad completion is only a browser countdown. The server cannot prove it,
-    // so this click must not credit stars.
-    console.warn('Ad completion cannot be proven server-side; stars were not credited.');
+  const handleEarnStar = (remainingStars: number) => {
+    if (!currentUser || typeof remainingStars !== 'number') return;
+    const updatedUser: User = { ...currentUser, stars: remainingStars };
+    setCurrentUser(updatedUser);
+    setUsers((prev) => prev.map((u) => (u.id === currentUser.id ? updatedUser : u)));
   };
 
   const handleUpdateUserStars = (newStars: number) => {

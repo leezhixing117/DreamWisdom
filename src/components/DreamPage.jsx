@@ -4,7 +4,8 @@ import {
   getDreamAnalysis,
   saveDreamRecord,
   deepDreamAnalyze,
-  watchAdGetStars,
+  startAdWatch,
+  completeAdWatch,
   getMe,
   extractAnalysisText,
 } from '../services/dreamApi.js';
@@ -126,7 +127,19 @@ export default function DreamPage({ initialDream = '' }) {
   const handleWatchAd = async () => {
     setLoading(true);
     try {
-      await watchAdGetStars();
+      const session = await startAdWatch('ad_deep_sleep_herbal');
+      const waitMs = Math.max(1, Number(session.duration_seconds) || 10) * 1000;
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+      const credited = await completeAdWatch(session.session_id);
+      if (!credited?.success || credited.credited !== 1 || typeof credited.remaining_stars !== 'number') {
+        throw { message: credited?.message || '伺服器未有確認星星幣入帳。' };
+      }
+      setUserInfo((prev) => ({
+        ...prev,
+        stars: credited.remaining_stars,
+        star_coins: credited.remaining_stars,
+        adWatchCount: (prev?.adWatchCount || 0) + 1,
+      }));
     } catch (err) {
       alert(err.message || '觀看廣告獎星失敗');
     } finally {
