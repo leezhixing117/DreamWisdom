@@ -654,6 +654,11 @@ async function proxyFlaskAdmin(req: express.Request, res: express.Response) {
   }
 }
 
+// Email/password login and session restore must work on this origin.
+// Flask CORS only allows the production site, so the browser cannot read a
+// cross-origin login response from localhost or other hosts.
+app.post('/api/login', proxyFlaskAdmin);
+app.get('/api/me', proxyFlaskAdmin);
 app.get('/api/admin/users', proxyFlaskAdmin);
 app.put('/api/admin/users/:id/role', proxyFlaskAdmin);
 app.patch('/api/admin/users/:id/role', proxyFlaskAdmin);
