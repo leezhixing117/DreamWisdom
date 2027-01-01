@@ -159,7 +159,7 @@ export const SEED_THEMES = [
     theme_name: '飲食家宅與日常照顧 (Food, Kitchen & Household Care)',
     description: '夢見吃飯、煮飯、廚房、食物不足或家宅日常安排。',
     psychological_meaning: '飲食與廚灶常對照滋養、匱乏與家庭照顧。先看夢者是被餵養、忙於煮飯，還是找不到食物，再回到現實中的休息與關係支持。民俗飲食夢象只作文化參照，不作吉凶。',
-    keywords: ['吃飯', '食物', '米飯', '廚房', '煮飯', '肚餓', '饑餓']
+    keywords: ['吃飯', '食物', '米飯', '廚房', '煮飯', '肚餓', '饑餓', '魚肉', '糕點', '鍋', '碗', '酒', '茶']
   },
   {
     id: 'theme_mirror_lateness_accident',
@@ -167,6 +167,41 @@ export const SEED_THEMES = [
     description: '夢見照鏡、遲到、趕不上，或遇上車禍與交通意外。',
     psychological_meaning: '這類現代重複夢多對照自我評價、時間壓力與失控感。先記錄夢者看見什麼、錯過什麼、誰在掌控，再討論清醒生活中的節奏與支持。',
     keywords: ['鏡子', '照鏡', '遲到', '趕不上', '車禍', '撞車', '意外', '失控']
+  },
+  {
+    id: 'theme_archetype_opposition',
+    theme_name: '惡魔英雄與對立整合 (Demon, Hero & Opposition)',
+    description: '夢見惡魔、英雄、面具、陌生雙生或對立雙方同時出現。',
+    psychological_meaning: '這類夢常把內在衝突外化成對立角色。先看惡魔追什麼、英雄如何出現、面具保護了什麼，再討論陰影、勇氣與人格面具如何互相補償。',
+    keywords: ['惡魔', '英雄', '面具', '人格面具', '陌生雙生', '對立雙方', '對峙', '分身']
+  },
+  {
+    id: 'theme_family_childhood_departed',
+    theme_name: '手足童年與已故親人 (Siblings, Childhood Self & Departed Kin)',
+    description: '夢見兄弟、姊妹、童年的自己或已故親人。',
+    psychological_meaning: '家庭人物夢多對照手足位置、早期需要與未完成告別。先記錄誰出現、誰缺席、夢者如何回應，再回到真實關係與生命史。',
+    keywords: ['兄弟', '姊妹', '姐妹', '童年的自己', '已故親人', '過身', '哥哥', '弟弟', '妹妹']
+  },
+  {
+    id: 'theme_modern_life_scenes',
+    theme_name: '現代生活場景與表現壓力 (Modern Scenes & Performance Pressure)',
+    description: '夢見辦公室、塞車、機場、地鐵、電腦當機、找不到座位或公開演講。',
+    psychological_meaning: '這些現代場景多與工作角色、時間受阻、歸屬感和被評價有關。先編碼人物、任務、結局與醒來情緒，再對照清醒生活。',
+    keywords: ['辦公室', '塞車', '機場', '地鐵', '電腦當機', '找不到座位', '公開演講', '飛機', '商場迷路']
+  },
+  {
+    id: 'theme_sleep_fragmented',
+    theme_name: '睡眠品質與破碎夢 (Sleep Quality & Fragmented Dreams)',
+    description: '夢境混亂破碎，或伴隨睡得很差、失眠、醒來心跳很快。',
+    psychological_meaning: '先評估睡眠背景與生理喚起，再保留夢的心理意義。破碎情節不必立刻譯成象徵，也不作超自然解釋。',
+    keywords: ['睡得很差', '瞓得唔好', '失眠', '混亂破碎', '心跳很快', '睡眠品質', 'REM']
+  },
+  {
+    id: 'theme_hidden_forbidden',
+    theme_name: '隱藏信件與被禁止空間 (Hidden Letters & Forbidden Rooms)',
+    description: '夢見鎖住的房間、隱藏的信件、被禁止的門或說不出口的秘密。',
+    psychological_meaning: '這類情節常把壓抑內容安置在進不去或不能打開的地方。先收集夢者聯想，再區分顯夢物件與隱含衝突。',
+    keywords: ['鎖住的房間', '隱藏的信件', '被禁止的門', '秘密', '信件', '鎖住']
   }
 ];
 
@@ -310,7 +345,7 @@ export const SEED_ANALYSIS_RULES = [
     rule_name: '民俗夢占僅作文化參照',
     rule_category: '古典民俗夢占派',
     content_snippet: '敦煌夢書、《夢林玄解》、《黃帝內經》與《左傳》只提供文化與身心參照。解讀必須回到心理與現實處境，禁止吉凶、禍福或命運預測。',
-    keywords: ['周公', '夢林', '內經', '左傳', '祖先', '祭祀', '求籤']
+    keywords: ['周公', '夢林', '內經', '左傳', '夢占', '祖先', '祭祀', '求籤']
   },
   {
     id: 'rule_content_analysis',
@@ -339,6 +374,55 @@ export const SEED_ANALYSIS_RULES = [
     rule_category: '現代夢境心理學派',
     content_snippet: '追逐、墜落、遲到、鏡子與車禍是常見重複夢。先記錄每次的人物、場景、結局與醒來情緒，再對照清醒生活中的壓力與失控感。',
     keywords: ['追逐', '墜落', '遲到', '鏡子', '車禍', '重複', '意外', '撞車']
+  },
+  {
+    id: 'rule_jung_dream_analysis',
+    rule_name: '榮格夢分析與個體化法則',
+    rule_category: '榮格分析心理學派',
+    content_snippet: '先跟隨夢的序列與補償作用，再分辨個人聯想與原型母題。惡魔、英雄、面具與對立雙方需放回個體化歷程，不作命運角色判斷。',
+    keywords: ['惡魔', '英雄', '面具', '人格面具', '個體化', '補償', '對立雙方', '陌生雙生']
+  },
+  {
+    id: 'rule_freud_on_dreams',
+    rule_name: '顯夢隱夢與凝縮置換法則',
+    rule_category: '弗洛伊德潛意識派',
+    content_snippet: '先分開顯夢情節與夢者聯想，再辨識凝縮、置換與二次修飾。身體、手足、童年自己、已故親人與被禁止空間，需回到隱含衝突，不作道德定罪。',
+    keywords: ['嘴巴', '傷口', '兄弟', '姊妹', '童年的自己', '已故親人', '鎖住的房間', '隱藏的信件', '被禁止的門', '凝縮', '置換']
+  },
+  {
+    id: 'rule_hall_vandecastle',
+    rule_name: '夢內容編碼先於詮釋',
+    rule_category: '現代夢境心理學派',
+    content_snippet: '先把夢報告編碼為人物、互動、活動、場景、物件、情緒與結局，再進行象徵詮釋。編碼類別用來整理內容，不是病理診斷。',
+    keywords: ['辦公室', '機場', '公開演講', '找不到座位', '陌生人', '攻擊', '家人', '朋友']
+  },
+  {
+    id: 'rule_domhoff_recurrent',
+    rule_name: '重複夢主題連續性法則',
+    rule_category: '現代夢境心理學派',
+    content_snippet: '重複出現的追逐、迷路、考試、遲到與公開暴露，通常與清醒生活保持連續。先比較多次夢的結局變化，不作預兆判斷。',
+    keywords: ['重複夢', '又夢見', '成日夢到', '公開演講', '找不到出口', '塞車', '遲到', '考試']
+  },
+  {
+    id: 'rule_gestalt_projection',
+    rule_name: '完形夢投射整合法則',
+    rule_category: '完形治療夢工作',
+    content_snippet: '夢中人物、物件與場景都可視為夢者自身部分。可讓夢者輪流成為惡魔、英雄、面具或房間，重新認領被割裂的感受。',
+    keywords: ['惡魔', '英雄', '面具', '對立雙方', '投射', '怪物', '牆', '追逐']
+  },
+  {
+    id: 'rule_mengzhan_yizhi',
+    rule_name: '夢占逸旨僅作文化參照',
+    rule_category: '古典民俗夢占派',
+    content_snippet: '《夢占逸旨》與《夢林玄解》一樣，只提供古典夢象分類的文化參照。鶴、飲食、器物與祠堂市集田地等意象，必須回到心理與生活脈絡，禁止吉凶預測。',
+    keywords: ['夢占', '鶴', '魚肉', '糕點', '鍋', '碗', '床', '衣裳', '祠堂', '市集', '田地']
+  },
+  {
+    id: 'rule_hobson_physiology',
+    rule_name: '生理素材與心理意義並存',
+    rule_category: '生理夢理論',
+    content_snippet: '睡眠品質差、夢境混亂破碎或醒來心跳很快時，先評估睡眠與生理喚起，再保留心理意義。不可用生理理論否定夢，也不可把破碎夢講成超自然訊息。',
+    keywords: ['睡得很差', '失眠', '混亂破碎', '心跳很快', 'REM', '睡眠品質', '窒息', '床']
   }
 ];
 
@@ -505,16 +589,19 @@ export async function initDreamMasterTables(pool: Pool | null) {
       }
     }
 
-    // Seed books if empty
-    const bookCount = await client.query('SELECT COUNT(*) FROM books');
-    if (parseInt(bookCount.rows[0].count, 10) === 0) {
-      for (const b of SEED_BOOKS) {
-        await client.query(
-          `INSERT INTO books (id, title, author, core_theory, snippet, keywords)
-           VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (id) DO NOTHING`,
-          [b.id, b.title, b.author, b.core_theory, b.snippet, JSON.stringify(b.keywords)]
-        );
-      }
+    // Upsert fallback books so later catalog additions remain available
+    for (const b of SEED_BOOKS) {
+      await client.query(
+        `INSERT INTO books (id, title, author, core_theory, snippet, keywords)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (id) DO UPDATE
+         SET title = EXCLUDED.title,
+             author = EXCLUDED.author,
+             core_theory = EXCLUDED.core_theory,
+             snippet = EXCLUDED.snippet,
+             keywords = EXCLUDED.keywords`,
+        [b.id, b.title, b.author, b.core_theory, b.snippet, JSON.stringify(b.keywords)]
+      );
     }
 
     // Upsert themes so later catalog additions remain available to retrieval
@@ -531,16 +618,19 @@ export async function initDreamMasterTables(pool: Pool | null) {
       );
     }
 
-    // Seed symbols if empty
-    const symbolCount = await client.query('SELECT COUNT(*) FROM dream_symbols');
-    if (parseInt(symbolCount.rows[0].count, 10) === 0) {
-      for (const s of SEED_SYMBOLS) {
-        await client.query(
-          `INSERT INTO dream_symbols (id, symbol_name, symbol_emoji, primary_meaning, cultural_meaning, keywords)
-           VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (id) DO NOTHING`,
-          [s.id, s.symbol_name, s.symbol_emoji, s.primary_meaning, s.cultural_meaning, JSON.stringify(s.keywords)]
-        );
-      }
+    // Upsert fallback symbols so later catalog additions remain available
+    for (const s of SEED_SYMBOLS) {
+      await client.query(
+        `INSERT INTO dream_symbols (id, symbol_name, symbol_emoji, primary_meaning, cultural_meaning, keywords)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (id) DO UPDATE
+         SET symbol_name = EXCLUDED.symbol_name,
+             symbol_emoji = EXCLUDED.symbol_emoji,
+             primary_meaning = EXCLUDED.primary_meaning,
+             cultural_meaning = EXCLUDED.cultural_meaning,
+             keywords = EXCLUDED.keywords`,
+        [s.id, s.symbol_name, s.symbol_emoji, s.primary_meaning, s.cultural_meaning, JSON.stringify(s.keywords)]
+      );
     }
 
     // Upsert analysis rules so later catalog additions remain available to retrieval
@@ -748,7 +838,14 @@ export async function executeSqlRetrieval(
       '斷電': '🔌', '裸體': '👤', '漂浮': '🫧', '哭泣': '😭', '窒息': '😮‍💨',
       '重逢': '🤝', '洪水': '🌊', '火災': '🔥', '地震': '🌋', '海嘯': '🌊', '車禍／墜機': '💥',
       '阿尼瑪／阿尼姆斯': '🌓', '自性': '🔯', '壓抑／禁忌': '🤐',
-      '米飯／食物': '🍚', '廚房／灶頭': '🍳', '雞／家禽': '🐔', '重複夢': '🔁'
+      '米飯／食物': '🍚', '廚房／灶頭': '🍳', '雞／家禽': '🐔', '重複夢': '🔁',
+      '惡魔': '😈', '英雄': '🦸', '陌生雙生': '🪞', '神殿': '🏛️', '十字路口': '🚸',
+      '對立雙方': '⚔️', '嘴巴': '👄', '傷口': '🩹', '兄弟': '👬', '姊妹': '👭',
+      '童年的自己': '🧒', '已故親人': '🕯️', '隱藏的信件': '✉️', '鎖住的房間': '🔒',
+      '鶴': '🦢', '魚肉': '🐟', '糕點': '🍰', '鍋': '🍳', '碗': '🥣', '床': '🛏️',
+      '祠堂': '🏯', '市集': '🏪', '田地': '🌾', '酒': '🍷', '茶': '🍵',
+      '辦公室': '🏢', '塞車': '🚗', '機場': '🛫', '電腦當機': '💻', '找不到座位': '💺',
+      '公開演講': '🎤', '地鐵': '🚇', '飛機': '✈️'
     };
     const keys = Object.keys(map).sort((a, b) => b.length - a.length);
     for (const k of keys) {

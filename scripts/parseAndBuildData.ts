@@ -7,7 +7,7 @@ const rawBooks = [
   { "book_id": 2, "title_zh": "榮格解夢書：夢的理論與解析", "title_en": "", "author": "榮格", "school": "榮格派", "global_weight": 0.80, "core_theory": "夢來自無意識，具有補償功能；需區分個人無意識內容與集體無意識原型。", "process": [ "區分個人素材與原型素材", "辨識夢的補償作用", "象徵擴充", "關聯自性化歷程" ], "forbidden": [ "所有意象硬套原型", "忽略個人經驗", "把夢當預言" ], "scene_match": ["神話感夢", "原型夢", "轉折期夢境"] },
   { "book_id": 3, "title_zh": "人及其象徵", "title_en": "Man and His Symbols", "author": "Carl Gustav Jung", "school": "榮格派", "global_weight": 0.85, "core_theory": "象徵是人類共通心靈語言，原型透過夢、神話、民俗顯現。", "process": [ "辨識原型象徵", "參考跨文化象徵", "對照夢者主觀感受" ], "forbidden": [ "機械查表解夢", "跳過夢者主觀感受" ], "scene_match": ["古老神聖意象夢", "跨文化象徵夢"] },
   { "book_id": 4, "title_zh": "夢的解析", "title_en": "The Interpretation of Dreams", "author": "Sigmund Freud", "school": "精神分析", "global_weight": 0.60, "core_theory": "夢是被壓抑願望的滿足；需分顯夢與隱夢，透過自由聯想拆解夢的工作機制。", "process": [ "分離顯夢與隱夢", "自由聯想", "辨識凝縮、置換、象徵、二次修飾", "回溯早年經驗" ], "forbidden": [ "全部意象歸為性象徵", "只挖童年創傷", "所有夢都解為願望達成" ], "scene_match": ["壓抑衝突夢", "扭曲劇情夢"] },
-  { "book_id": 5, "title_zh": "夢：牛津通識讀本", "title_en": "Dreaming : A Very Short Introduction", "author": "J. Allan Hobson", "school": "生理夢理論", "global_weight": 0.40, "core_theory": "REM睡眠期大腦隨機神經激發，心智將雜訊編織成故事；可同時保留心理意義。", "process": [ "評估睡眠背景", "區分生理素材與心理建構", "拒絕超自然預測" ], "forbidden": [ "全盤否定心理意義", "用生理理論取代心理解析", "神秘主義" ], "scene_match": ["混亂破碎夢", "睡眠品質差的夢"] },
+  { "book_id": 5, "title_zh": "夢：牛津通識讀本", "title_en": "Dreaming : A Very Short Introduction", "author": "J. Allan Hobson", "school": "生理夢理論", "global_weight": 0.40, "core_theory": "REM睡眠期大腦隨機神經激發，心智將雜訊編織成故事；可同時保留心理意義。", "process": [ "評估睡眠背景", "區分生理素材與心理建構", "拒絕超自然預測" ], "forbidden": [ "全盤否定心理意義", "用生理理論取代心理解析", "神秘主義" ], "scene_match": ["混亂破碎夢", "睡眠品質差的夢", "睡得很差", "瞓得唔好", "失眠", "混亂破碎", "心跳很快", "REM", "快速動眼"] },
   { "book_id": 6, "title_zh": "Inner Work", "title_en": "Inner Work", "author": "Robert A. Johnson", "school": "榮格派", "global_weight": 0.75, "core_theory": "把榮格原型理論落實到日常夢，強調區分外在人物與內在人格面向投射。", "process": [ "完整紀錄夢與感受", "自由聯想人物與意象", "區分現實人物與內在投射", "轉化為現實行動" ], "forbidden": [ "只做理論不解行動", "把內在投射當現實他人" ], "scene_match": ["人物眾多的夢", "人際關係夢"] },
   { "book_id": 7, "title_zh": "你是做夢大師", "title_en": "Living Your Dreams", "author": "Gayle Delaney", "school": "夢工作實務", "global_weight": 0.70, "core_theory": "夢屬於做夢者本人；強調主觀感受與孵夢技術，反對通用意象表硬套。", "process": [ "紀錄夢境細節", "詢問意象對自己的意義", "孵夢", "回應現實疑問" ], "forbidden": [ "解夢師替夢者下定義", "忽略個人聯想" ], "scene_match": ["重複夢", "噩夢", "有現實困惑的夢"] },
   { "book_id": 8, "title_zh": "夢的工作：榮格取向實務", "title_en": "", "author": "James A. Hall", "school": "榮格派", "global_weight": 0.72, "core_theory": "榮格派臨床夢解析，重視原型與個人聯想結合。", "process": [ "建立安全探索氛圍", "區分原型與個人經驗", "探索夢中人物的內在面向", "整合到自我認知" ], "forbidden": [ "過度抽象化", "忽略夢者情緒" ], "scene_match": ["長期重複夢", "原型感強的夢"] },
@@ -292,6 +292,7 @@ const tsContent = `/**
 import {
   ADDITIONAL_DREAM_BOOKS,
   ADDITIONAL_DREAM_SYMBOLS,
+  applyBookCatalogPatches,
   applySourceCatalogLinks,
 } from './dreamSourceCatalog';
 
@@ -338,6 +339,7 @@ const CORE_DREAM_SYMBOLS: DreamSymbolRecord[] = ${JSON.stringify(fullSymbols, nu
 export const DREAM_SYMBOLS: DreamSymbolRecord[] = [...CORE_DREAM_SYMBOLS, ...ADDITIONAL_DREAM_SYMBOLS];
 
 applySourceCatalogLinks(DREAM_SYMBOLS);
+applyBookCatalogPatches(DREAM_BOOKS);
 `;
 
 fs.writeFileSync(path.join(process.cwd(), 'server', 'dreamAstraData.ts'), tsContent, 'utf8');
