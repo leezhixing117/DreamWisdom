@@ -8,6 +8,7 @@
 import {
   ADDITIONAL_DREAM_BOOKS,
   ADDITIONAL_DREAM_SYMBOLS,
+  applyBookCatalogPatches,
   applySourceCatalogLinks,
 } from './dreamSourceCatalog';
 
@@ -177,7 +178,14 @@ export const DREAM_BOOKS: DreamBookRecord[] = [
     ],
     "scene_match": [
       "混亂破碎夢",
-      "睡眠品質差的夢"
+      "睡眠品質差的夢",
+      "睡得很差",
+      "瞓得唔好",
+      "失眠",
+      "混亂破碎",
+      "心跳很快",
+      "REM",
+      "快速動眼"
     ],
     "description": "REM睡眠期大腦隨機神經激發，心智將雜訊編織成故事；可同時保留心理意義。"
   },
@@ -8449,3 +8457,4 @@ export const DREAM_SYMBOLS: DreamSymbolRecord[] = [
 ];
 
 applySourceCatalogLinks(DREAM_SYMBOLS);
+applyBookCatalogPatches(DREAM_BOOKS);
