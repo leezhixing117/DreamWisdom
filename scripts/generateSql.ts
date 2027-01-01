@@ -9,7 +9,7 @@ function escapeSql(str: string | undefined | null): string {
 
 let sql = `-- ============================================
 -- DreamAstra 完整主庫 SQL
--- 22 本經典文獻 + 7 標籤 + ${DREAM_SYMBOLS.length} 核心意象 + 標籤關聯
+-- ${DREAM_BOOKS.length} 本經典文獻 + ${DREAM_TAGS.length} 標籤 + ${DREAM_SYMBOLS.length} 核心意象 + 標籤關聯
 -- ============================================
 
 DROP TABLE IF EXISTS dream_symbol_tag;
@@ -113,4 +113,4 @@ fs.mkdirSync(path.join(process.cwd(), 'public'), { recursive: true });
 fs.writeFileSync(path.join(process.cwd(), 'server', 'sql', 'dreamastra_master.sql'), sql, 'utf8');
 fs.writeFileSync(path.join(process.cwd(), 'public', 'dreamastra_master.sql'), sql, 'utf8');
 
-console.log(`✅ Generated dreamastra_master.sql successfully with 22 books, 7 tags, ${DREAM_SYMBOLS.length} symbols, and ${tagMappings.length} symbol-tag links.`);
+console.log(`✅ Generated dreamastra_master.sql successfully with ${DREAM_BOOKS.length} books, ${DREAM_TAGS.length} tags, ${DREAM_SYMBOLS.length} symbols, and ${tagMappings.length} symbol-tag links.`);

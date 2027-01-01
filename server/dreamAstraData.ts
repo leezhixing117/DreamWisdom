@@ -1,8 +1,15 @@
 /**
- * DreamAstra 完整主庫數據 (22 經典著作 + 9 標籤 + 152 權威心理意象)
+ * DreamAstra 完整主庫數據 (經典著作 + 9 標籤 + 權威心理意象)
  * 涵蓋榮格派、精神分析、本土意象、自然物象、動物原型、香港本土場景、生理夢理論與夢工作實務
  * 支援繁體中文、簡體中文雙向檢索與同義詞對照
+ * 分析檢索實際讀取本檔匯出的 DREAM_BOOKS / DREAM_SYMBOLS；啟動時亦會寫入 dream_book / dream_symbol。
  */
+
+import {
+  ADDITIONAL_DREAM_BOOKS,
+  ADDITIONAL_DREAM_SYMBOLS,
+  applySourceCatalogLinks,
+} from './dreamSourceCatalog';
 
 export interface DreamBookRecord {
   book_id: number;
@@ -590,7 +597,8 @@ export const DREAM_BOOKS: DreamBookRecord[] = [
       "創傷重複夢"
     ],
     "description": "創傷夢具有重複性，是大腦試圖處理未完成創傷的訊號。"
-  }
+  },
+  ...ADDITIONAL_DREAM_BOOKS,
 ];
 
 export const DREAM_TAGS: DreamTagRecord[] = [
@@ -8436,5 +8444,8 @@ export const DREAM_SYMBOLS: DreamSymbolRecord[] = [
     "tag_ids": [
       6
     ]
-  }
+  },
+  ...ADDITIONAL_DREAM_SYMBOLS,
 ];
+
+applySourceCatalogLinks(DREAM_SYMBOLS);
