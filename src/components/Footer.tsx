@@ -27,8 +27,18 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-[11px] font-semibold">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>絕不用作用戶數據訓練 AI</span>
+              <span>絕不用於 AI 訓練・保證私隱安全</span>
             </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="text-[12px] text-[#075985] underline underline-offset-2 cursor-pointer font-medium"
+            >
+              查看私隱政策
+            </button>
+            <p className="text-[12px] leading-relaxed text-[#1E4A6D]">
+              未登入使用網頁版時，夢境記錄會儲存在你目前瀏覽器的本地儲存。登入後，夢境記錄會同步儲存到你的雲端帳戶，並經 HTTPS 傳輸。你可以隨時刪除單條夢境記錄，或清空本機已儲存的夢境記錄。
+            </p>
           </div>
 
           {/* Navigation Col */}
@@ -162,8 +172,19 @@ export const Footer: React.FC<FooterProps> = ({
           <p className="font-bold text-amber-900 flex items-center gap-1.5 mb-1">
             <span>⚠️ 重要提醒：</span>
           </p>
-          <p className="text-[#12344D]">
-            本平台只提供心理學角度自我反思，並非心理治療、精神科醫療服務。如果長期被夢魘、情緒困擾，請尋求香港註冊心理學家或精神科醫生協助。
+          <p className="text-[#12344D]" id="footer-full-disclaimer">
+            ⚠️重要聲明：DreamWisdom 係基於榮格心理學嘅自我反思工具，並非醫療診斷，亦唔提供吉凶預測、算命服務。如果長期受惡夢、焦慮、失眠影響日常生活，建議聯絡香港註冊心理專業人士尋求協助。
+          </p>
+          <p className="text-[#12344D] mt-2 font-medium">
+            絕不用於 AI 訓練・保證私隱安全
+            {' '}
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="text-[#075985] underline underline-offset-2 cursor-pointer"
+            >
+              查看私隱政策
+            </button>
           </p>
           <div className="mt-2 pt-2 border-t border-amber-200/80 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-amber-900 font-medium">
             <span>香港情緒支援熱線：</span>
@@ -171,6 +192,9 @@ export const Footer: React.FC<FooterProps> = ({
             <span>📞 香港撒瑪利亞防止自殺會：2389 2222</span>
             <span>📞 醫院管理局精神健康專線 (24小時)：2466 7350</span>
           </div>
+          <p className="mt-2 text-[11px] text-[#12344D] font-medium">
+            本平台只做自我反思工具，如有情緒困擾，請聯絡香港心理專業機構。
+          </p>
         </div>
 
         <div className="pt-6 border-t border-sky-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1E4A6D] text-[11px]">
