@@ -357,11 +357,36 @@ export function dreamRecordToEntry(record) {
   };
 }
 
+function analysisAuthHeaders() {
+  return {
+    'Content-Type': 'application/json',
+    ...getAuthHeader(),
+  };
+}
+
 export async function getDreamAnalysis(payload) {
   try {
     const body = { ...(payload || {}) };
     if (!body.dreamContent) {
-      body.dreamContent = body.dream_content || body.dream || body.dreamText || '';
+      body.dreamContent = body.dream_content || body.dream || body.dreamText || body.user_dream || '';
+    }
+    const res = await axios.post('/api/dream/basic-analyze', {
+      user_dream: body.dreamContent,
+      dreamContent: body.dreamContent,
+      user_context: body.user_context,
+    }, { headers: analysisAuthHeaders() });
+    const report = extractAnalysisText(res.data) || res.data?.analysis_text || '';
+    return { ...(res.data || {}), report, deepReport: report };
+  } catch (err) {
+    throw apiError(err, '基本解夢失敗');
+  }
+}
+
+export async function getDeepDreamAnalysis(payload) {
+  try {
+    const body = { ...(payload || {}) };
+    if (!body.dreamContent) {
+      body.dreamContent = body.dream_content || body.dream || body.dreamText || body.user_dream || '';
     }
     if (!body.dreamContent && (body.answers || body.quizAnswers)) {
       const answers = body.answers || body.quizAnswers || {};
@@ -372,14 +397,20 @@ export async function getDreamAnalysis(payload) {
         answers.q3 && `問題3：${answers.q3}`,
       ].filter(Boolean).join('\n');
     }
-    const res = await axios.post(`${API_BASE_URL}/analyze`, body);
-    const report = extractAnalysisText(res.data);
+    const res = await axios.post('/api/dream/deep-analyze', {
+      user_dream: body.dreamContent,
+      dreamContent: body.dreamContent,
+      reading_id: body.reading_id || body.preliminary_reading_id,
+      preliminary_interpretation: body.preliminary_interpretation || body.simple_analysis || body.basicReport,
+      quizAnswers: body.quizAnswers || body.answers,
+      user_context: body.user_context,
+    }, { headers: analysisAuthHeaders() });
+    const report = extractAnalysisText(res.data) || res.data?.analysis_text || '';
     return { ...(res.data || {}), report, deepReport: report };
   } catch (err) {
-    throw apiError(err, '解夢API請求失敗');
+    throw apiError(err, '深度解夢失敗');
   }
 }
-export const getDeepDreamAnalysis = getDreamAnalysis;
 
 export async function saveDreamRecord(data) {
   try {
@@ -542,8 +573,39 @@ export async function submitLogout() {
   return true;
 }
 
-export const submitDreamQuiz = getDreamAnalysis;
-export const deepDreamAnalyze = getDreamAnalysis;
+export const submitDreamQuiz = getDeepDreamAnalysis;
+export const deepDreamAnalyze = getDeepDreamAnalysis;
+export async function startAdWatch(adId) {
+  try {
+    const res = await axios.post('/api/dream/ad-watch/start', { ad_id: adId }, { headers: analysisAuthHeaders() });
+    return res.data;
+  } catch (err) {
+    throw apiError(err, '未能開始廣告觀看時段');
+  }
+}
+
+export async function completeAdWatch(sessionId) {
+  try {
+    const res = await axios.post('/api/dream/ad-watch/complete', { session_id: sessionId }, { headers: analysisAuthHeaders() });
+    return res.data;
+  } catch (err) {
+    throw apiError(err, '未能領取廣告星星幣');
+  }
+}
+
 export async function watchAdGetStars() {
-  return { ok: true };
+  throw {
+    status: 410,
+    message: '未開始廣告觀看時段，不能增加星星幣。',
+  };
+}
+
+export async function getMembershipStatus() {
+  const res = await axios.get('/api/membership/status', { headers: analysisAuthHeaders() });
+  return res.data;
+}
+
+export async function activateMembershipPlan(plan) {
+  const res = await axios.post('/api/membership/activate', { plan }, { headers: analysisAuthHeaders() });
+  return res.data;
 }

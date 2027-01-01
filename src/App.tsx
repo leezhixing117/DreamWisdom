@@ -525,11 +525,9 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     setBooks(newBooks);
   };
 
-  const handleEarnStar = () => {
-    if (!currentUser) return;
-    const currentStars = currentUser.stars ?? 0;
-    const nextStars = currentStars + 1;
-    const updatedUser: User = { ...currentUser, stars: nextStars };
+  const handleEarnStar = (remainingStars: number) => {
+    if (!currentUser || typeof remainingStars !== 'number') return;
+    const updatedUser: User = { ...currentUser, stars: remainingStars };
     setCurrentUser(updatedUser);
     setUsers((prev) => prev.map((u) => (u.id === currentUser.id ? updatedUser : u)));
   };
@@ -565,19 +563,13 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
   };
 
-  // Upgrade to paid membership
-  const handleUpgradeToPaid = () => {
+  // A member click is not a completed payment. Paid plans are not self-activated.
+  const handleUpgradeToPaid = async (_plan: 'monthly' | 'yearly' | 'lifetime' = 'monthly') => {
     if (!currentUser) {
       setIsLoginOpen(true);
       return;
     }
-    const updatedUser: User = {
-      ...currentUser,
-      role: 'paid',
-      storage_quota: 99999,
-    };
-    setCurrentUser(updatedUser);
-    setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
+    window.alert('目前沒有付款完成確認，會員不能自行開通付費方案。請完成付款或聯絡管理員。');
   };
 
   // Clear all dream records (Privacy right)
@@ -820,6 +812,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                 onDreamAdded={handleDreamAdded}
                 onUpdateUserStars={handleUpdateUserStars}
                 onOpenEarnStars={() => setIsStarVideoOpen(true)}
+                onOpenLogin={() => setIsLoginOpen(true)}
                 onGoToPricing={() => handleNavigate('pricing')}
                 onGoToStore={(prodId) => {
                   setTargetProductId(prodId);

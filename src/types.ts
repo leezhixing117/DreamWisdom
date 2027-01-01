@@ -28,6 +28,9 @@ export interface User {
   role: UserRole;
   password?: string; // 不再使用；密碼只存在 Flask 後端的 password_hash
   stars?: number; // 一般會員透過隨機彈出片儲備之星星數
+  membership_plan?: 'monthly' | 'yearly' | 'lifetime' | null;
+  membership_expires_at?: string | null;
+  membership_active?: boolean;
   storage_quota?: number; // 免費預設 3 條，星星幣可兌換至上限 10 條，付費版為無限
   privacy_local_only?: boolean; // 本地模式概念：數據只留存瀏覽器 LocalStorage
   created_at?: string;
@@ -389,7 +392,11 @@ export interface DreamMasterAnalysisResult {
   compressed_summary_for_followup: string;
   cleaned_dream: string;
   is_follow_up: boolean;
-  source: 'gemini' | 'fallback';
+  source: 'gemini' | 'fallback' | 'database';
+  reading_id?: string;
+  model_called?: boolean;
+  stars_deducted?: number;
+  remaining_stars?: number;
 }
 
 // -------------------------------------------------------------

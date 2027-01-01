@@ -46,6 +46,13 @@ import {
   DREAM_TAGS,
   DREAM_SYMBOLS,
 } from './server/dreamAstraData';
+import {
+  applyLedgerToAuthPayload,
+  issueLocalSession,
+  registerDreamAnalysisRoutes,
+  syncAdminStarSet,
+} from './server/dreamAnalysis';
+import { syncWalletFromAuthoritativeStars } from './server/starLedger';
 
 dotenv.config();
 
@@ -657,12 +664,48 @@ async function proxyFlaskAdmin(req: express.Request, res: express.Response) {
 // Email/password login and session restore must work on this origin.
 // Flask CORS only allows the production site, so the browser cannot read a
 // cross-origin login response from localhost or other hosts.
-app.post('/api/login', proxyFlaskAdmin);
-app.get('/api/me', proxyFlaskAdmin);
+async function proxyFlaskAuthWithLedger(req: express.Request, res: express.Response) {
+  try {
+    const flaskPath = req.originalUrl.replace(/^\/api/, '');
+    const headers: Record<string, string> = {};
+    if (req.headers.authorization) {
+      headers.Authorization = String(req.headers.authorization);
+    }
+    if (req.headers['content-type']) {
+      headers['Content-Type'] = String(req.headers['content-type']);
+    }
+    const upstream = await fetch(`${FLASK_API_BASE}${flaskPath}`, {
+      method: req.method,
+      headers,
+      body: req.method === 'GET' || req.method === 'HEAD' ? undefined : JSON.stringify(req.body ?? {}),
+    });
+    const text = await upstream.text();
+    res.status(upstream.status);
+    const contentType = upstream.headers.get('content-type') || '';
+    if (upstream.ok && contentType.includes('application/json')) {
+      try {
+        const parsed = JSON.parse(text);
+        const adjusted = await applyLedgerToAuthPayload(parsed);
+        return res.json(adjusted);
+      } catch {
+        // Fall through to the original payload if it is not JSON.
+      }
+    }
+    if (contentType) res.setHeader('Content-Type', contentType);
+    return res.send(text);
+  } catch (err: any) {
+    res.status(502).json({ message: '無法連接會員資料庫', details: err?.message });
+  }
+}
+
+app.post('/api/login', proxyFlaskAuthWithLedger);
+app.get('/api/me', proxyFlaskAuthWithLedger);
 app.get('/api/admin/users', proxyFlaskAdmin);
 app.put('/api/admin/users/:id/role', proxyFlaskAdmin);
 app.patch('/api/admin/users/:id/role', proxyFlaskAdmin);
 app.delete('/api/admin/users/:id', proxyFlaskAdmin);
+
+registerDreamAnalysisRoutes(app, antiScrapeRateLimiter);
 
 // Database API Routes: Users & RBAC
 app.get('/api/users', async (req, res) => {
@@ -704,7 +747,9 @@ app.put('/api/users/:id/stars', async (req, res) => {
   try {
     const { id } = req.params;
     const { stars } = req.body;
-    const updated = sanitizeUserRecord(await updateUserStars(id, typeof stars === 'number' ? stars : 0));
+    const nextStars = typeof stars === 'number' ? stars : 0;
+    const updated = sanitizeUserRecord(await updateUserStars(id, nextStars));
+    await syncAdminStarSet(id, nextStars);
     res.json({ success: true, user: updated });
   } catch (err: any) {
     res.status(500).json({ error: 'Failed to update user stars', details: err.message });
@@ -771,14 +816,26 @@ app.post('/api/auth/verify-code', async (req, res) => {
         email: cleanEmail,
         display_name: defaultName,
         role: 'free',
-        stars: 6,
+        stars: 3,
         email_verified: true,
         created_at: new Date().toISOString(),
       };
       user = await upsertUser(newUser);
     }
 
-    res.json({ success: true, user: sanitizeUserRecord(user), message: 'E-mail 認證成功！正式成為會員' });
+    const localToken = issueLocalSession(String(user.id), String(user.email || cleanEmail));
+    await syncWalletFromAuthoritativeStars({
+      userId: String(user.id),
+      email: String(user.email || cleanEmail),
+      stars: Number(user.stars ?? 3),
+      source: 'local',
+    });
+    res.json({
+      success: true,
+      token: localToken,
+      user: sanitizeUserRecord(user),
+      message: 'E-mail 認證成功！正式成為會員',
+    });
   } catch (err: any) {
     res.status(500).json({ error: '驗證過程出錯', details: err.message });
   }
@@ -925,207 +982,18 @@ app.delete('/api/audit/clear', async (req, res) => {
   }
 });
 
-// 2. Quick Simple Dream Analysis API (Step 1: 簡單基本分析，先從 Book Brain 查理論，再出值得留意嘅訊息)
-app.post('/api/dream/quick-analyze', antiScrapeRateLimiter, async (req, res) => {
-  try {
-    const { dream, pastDreams } = req.body;
-    const preprocessed = preprocessDreamText(dream || '');
-    if (!preprocessed.isValid) {
-      return res.status(400).json({
-        error: preprocessed.errorMessage,
-        charCount: preprocessed.charCount,
-        minLength: 15,
-      });
-    }
-
-    const cleanDream = preprocessed.cleanedText;
-
-    const ai = getGeminiClient();
-    if (!ai) {
-      const quickReport = fallbackQuickAnalyze(cleanDream, pastDreams);
-      return res.json({ report: quickReport, source: 'fallback' });
-    }
-
-    const systemInstruction = `
-你是一位精通現代夢境象徵與心理學的專業解夢助手。
-【核心原則】：DreamWisdom 唔係憑空估，而係先從 Book Brain 找出相關理論，再由 AI 結合用戶過往夢境，整理可能值得留意嘅訊息。
-請保持版面簡單、文字精煉！字數宜少而精，切忌冗長廢話。
-同時產出 3 條與此夢境直接相關的進一步問題，以便用戶決定是否進行進一步 AI 深度解夢。
-必須輸出繁體中文，格式嚴格符合 JSON Schema。
-`;
-
-    let prompt = `請針對以下夢境作簡明的第一步基本分析，引述 Book Brain 理論並整理可能值得留意嘅訊息，同時提供 3 條針對性的進一步探索問題：\n\n"${dream}"`;
-    if (pastDreams && Array.isArray(pastDreams) && pastDreams.length > 0) {
-      prompt += `\n\n【用戶過往夢境參考】：\n${JSON.stringify(pastDreams.slice(0, 3), null, 2)}`;
-    }
-
-    const responsePromise = ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents: prompt,
-      config: {
-        systemInstruction,
-        temperature: 0.3,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            title: { type: Type.STRING, description: '5-12字清雅夢境標題' },
-            simpleSummary: { type: Type.STRING, description: '2句簡潔通透的基本心理意涵分析' },
-            primarySymbol: {
-              type: Type.OBJECT,
-              properties: {
-                symbol: { type: Type.STRING, description: '核心象徵物（帶emoji）' },
-                meaning: { type: Type.STRING, description: '1句簡明象徵寓意' },
-              },
-              required: ['symbol', 'meaning'],
-            },
-            bookBrainSnippet: {
-              type: Type.OBJECT,
-              properties: {
-                bookTitle: { type: Type.STRING, description: 'Book Brain 書籍名稱' },
-                theory: { type: Type.STRING, description: '相關理論依據摘要（1句）' },
-              },
-              required: ['bookTitle', 'theory'],
-            },
-            noteworthyMessage: { type: Type.STRING, description: 'AI整理出可能值得留意嘅訊息（1-2句）' },
-            quickTakeaway: { type: Type.STRING, description: '1句日常行動或心靈溫暖提示' },
-            suggestedQuestions: {
-              type: Type.ARRAY,
-              description: '3條針對該夢境的進一步確認問題（用於進一步AI深度解夢）',
-              items: {
-                type: Type.OBJECT,
-                properties: {
-                  id: { type: Type.STRING },
-                  question: { type: Type.STRING },
-                  options: {
-                    type: Type.ARRAY,
-                    items: { type: Type.STRING },
-                  },
-                },
-                required: ['id', 'question', 'options'],
-              },
-            },
-          },
-          required: ['title', 'simpleSummary', 'primarySymbol', 'bookBrainSnippet', 'noteworthyMessage', 'quickTakeaway', 'suggestedQuestions'],
-        },
-      },
-    });
-
-    const result = await Promise.race([
-      responsePromise,
-      new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('AI 生成超時')), 12000)
-      ),
-    ]);
-
-    const text = result.text;
-    if (!text) throw new Error('AI 生成內容為空');
-    const quickReport = JSON.parse(text);
-    return res.json({ report: quickReport, source: 'gemini' });
-  } catch (err: any) {
-    console.warn('Quick analyze fallback triggered:', err.message);
-    const quickReport = fallbackQuickAnalyze(req.body.dream || '', req.body.pastDreams);
-    return res.json({ report: quickReport, source: 'fallback' });
-  }
+// 2. Quick analyze is no longer a free model path. Basic readings must go
+// through /api/dream/basic-analyze so stars or an active paid plan are checked first.
+app.post('/api/dream/quick-analyze', antiScrapeRateLimiter, async (_req, res) => {
+  return res.status(410).json({
+    success: false,
+    error: 'use_basic_analyze',
+    message: '基本解夢請改用 /api/dream/basic-analyze。非收費會員要先扣除星星幣，而且呢一步只會用資料庫資料。',
+    model_called: false,
+  });
 });
 
-// 2.5 Dream Master SQL Retrieval SOP API (SOP 流程：預處理 -> SQL檢索過濾 -> 最小化Prompt -> 輸出過濾與輪次管理)
-app.post('/api/dream/master-analyze', antiScrapeRateLimiter, async (req, res) => {
-  try {
-    const { user_dream, user_context, follow_up } = req.body;
 
-    // SOP Step 1 & 2: 接收使用者輸入與後端預處理使用者文本
-    const preprocessed = preprocessDreamText(user_dream || '');
-    if (!preprocessed.isValid) {
-      return res.status(400).json({
-        success: false,
-        error: 'insufficient_text',
-        message: preprocessed.errorMessage,
-        charCount: preprocessed.charCount,
-        minLength: 15,
-      });
-    }
-
-    const cleanedDream = preprocessed.cleanedText;
-
-    // SOP Step 3, 4, 5: 執行 SQL 檢索查詢，查詢表 books、dream_themes、dream_symbols、analysis_rules
-    // 強制檢索結果上限：意象最多 8 項，主題最多 3 項，參考書籍規則片段最多 4 本
-    const pool = getDbPool();
-    const retrieved = await executeSqlRetrieval(cleanedDream, pool);
-    const retrievedData = retrieved.formattedSnippet;
-
-    // SOP Step 6: 組裝請求內容，使用固定最小化系統提示詞，替換變數 {{retrieved_data}}、{{user_dream}}、{{user_context}}
-    const { systemInstruction, contents } = assembleDreamMasterPrompt(
-      retrievedData,
-      cleanedDream,
-      user_context,
-      follow_up
-    );
-
-    const ai = getGeminiClient();
-    let analysisText = '';
-    let source: 'gemini' | 'fallback' = 'gemini';
-
-    if (ai) {
-      try {
-        const responsePromise = ai.models.generateContent({
-          model: 'gemini-3.8-flash',
-          contents,
-          config: {
-            systemInstruction,
-            temperature: 0.35,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          },
-        });
-
-        const resp = await withTimeout(responsePromise, 15000, null);
-        if (resp && resp.text) {
-          analysisText = resp.text.trim();
-        }
-      } catch (err: any) {
-        console.warn('Gemini master-analyze failed, falling back:', err.message);
-      }
-    }
-
-    // 若未配置 API Key 或超時，啟動符合 SOP 的高品質本地心理學 Fallback
-    if (!analysisText) {
-      source = 'fallback';
-      analysisText = generateFallbackMasterAnalysis(cleanedDream, retrieved, user_context, follow_up);
-    }
-
-    // SOP Step 8: 輸出過濾規則
-    // - 禁止玄學算命、吉凶預言
-    // - 輸出必須包含備註「解夢僅心理參考，非命運預測」
-    // - 輸出字數控制 600-900 字
-    analysisText = postProcessAndFilterAnalysis(analysisText, cleanedDream);
-
-    // SOP Step 9: 對話輪次管理（壓縮上一輪解析摘要至 200token 以內，追問時不再重複傳送完整檢索數據）
-    const matchedSymbolNames = retrieved.symbols.map((s) => s.symbol_name);
-    const compressedSummary = compressSummaryForFollowup(analysisText, matchedSymbolNames);
-
-    return res.json({
-      success: true,
-      analysis_text: analysisText,
-      word_count: analysisText.length,
-      disclaimer: '本工具提供啟發思考的心理角度解讀，不是絕對答案，最終感受由你自己判斷',
-      retrieved_data_used: retrievedData,
-      retrieved_books: retrieved.booksAndRules.map((b) => b.source_title),
-      retrieved_counts: {
-        symbols: retrieved.symbols.length,
-        themes: retrieved.themes.length,
-        books_and_rules: retrieved.booksAndRules.length,
-      },
-      compressed_summary_for_followup: compressedSummary,
-      cleaned_dream: cleanedDream,
-      is_follow_up: Boolean(follow_up?.is_follow_up),
-      source,
-    });
-  } catch (err: any) {
-    console.error('Master analyze error:', err);
-    return res.status(500).json({ success: false, error: 'Internal server error', details: err.message });
-  }
-});
 
 // 2.6 Inspect SQL Dream Knowledge Base (受保護的核心知識庫端點)
 app.get('/api/dream/master-knowledge', async (req, res) => {

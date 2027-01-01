@@ -30,7 +30,7 @@ interface StarCoinsViewProps {
   onOpenEarnStars: () => void;
   onGoToWorkspace: () => void;
   onGoToPricing: () => void;
-  onUpgradeToPaid?: () => void;
+  onUpgradeToPaid?: (plan?: 'monthly' | 'yearly' | 'lifetime') => void;
 }
 
 export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
@@ -51,7 +51,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
   const pricingFaqs = [
     {
       q: '⭐ 星星幣主要是用來做什麼的？',
-      a: '星星幣是專為「一般會員（免費用戶）」量身打造的探索代幣，核心用途如下：\n1. 【初步解夢分析】：消耗 3 顆星星幣，獲取主意象象徵解析、心理狀態與日常啟示。\n2. 【Dream Master 深度解夢】：直接執行四大維度深度解剖（榮格潛意識原型、弗洛伊德精神分析、東方周公吉凶、現代認知腦科學）需 6 顆星星幣。\n3. 【初析後智能升級補差額】：若已執行過初步分析，再升級深度解密時自動折抵，只需加 3 顆星星幣（絕不重覆扣費）！\n4. 【解鎖 CONSTELLATION™️ 夢境星圖與 DREAM DNA】：串聯潛意識關聯圖譜與情緒軌跡。\n5. 【解鎖紀錄永久保存】：凡扣星解鎖之夢境報告永久儲存於個人帳戶，星星幣亦永久有效不作廢！',
+      a: '用電郵及密碼登記成為會員後，一般會員會先得到 3 顆星星幣，用作第一次基本解夢。基本解夢只用資料庫資料，並會扣除 3 顆星星幣。之後如要深度解夢，或再做第二次解夢，一般會員需要觀看廣告賺取更多星星幣。\n1. 【基本解夢】：消耗 3 顆星星幣。\n2. 【深度解夢】：未做基本解夢而直接執行需 6 顆星星幣。\n3. 【基本解夢後升級深度】：再加 3 顆星星幣。\n4. 【月費／年費／終身付費會員】：月費喺當月、年費喺當年、終身其後，都可以免費解夢。一般會員用完登記贈送嘅星星幣之後，唔屬於免費解讀會員。',
     },
     {
       q: '睇廣告短片攞到嘅星星幣，會唔會過期？',
@@ -63,11 +63,11 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
     },
     {
       q: '付費會員還需要消耗星星幣嗎？',
-      a: '不需要！付費會員（VIP）享有「全免扣星尊享特權」，無論是初步解夢還是 Dream Master 深度解讀均可無限次直接解鎖，完全免睇片、免扣星。之前累積的星星幣也會繼續永久保留在帳戶中。',
+      a: '月費付費會員喺當月、年費付費會員喺當年、終身付費會員其後，都可以免費解夢，期間唔使扣星星幣。一般會員（用電郵登入、透過睇廣告賺星星幣）唔屬於免費解讀會員，基本解夢同深度解夢都要先扣除星星幣。付費期完結之後，亦要再消耗星星幣。',
     },
     {
       q: '免費探索、星星幣體驗與付費 VIP 的核心區別是什麼？',
-      a: '1. 【免費探索】：可即時免費輸入夢境獲得基礎意象分析，但「不可儲存夢境」，解讀結果僅供當次即時瀏覽，不佔存檔亦不存入日記。\n2. 【星星幣體驗】：免費用戶睇短片賺幣，3 星解鎖初步分析、6 星解鎖 Dream Master 深度解夢，凡扣星解鎖之夢境報告永久保存於帳戶日記中！\n3. 【付費 VIP 會員】：全面免廣告、免扣星無限次解夢、享有無限夢境存檔、CONSTELLATION™️ 互動星圖、30 日全息總結報告、可進入「👑 付費會員專區」探索潛意識天體星盤，並可一鍵匯出 PDF 隨身珍藏。',
+      a: '1. 【一般會員】：用電郵及密碼登入後，先獲贈 3 顆星星幣做第一次基本解夢。之後要觀看廣告賺星星幣，先可以深度解夢或再解另一個夢。\n2. 【星星幣】：基本解夢 3 星、直接深度解夢 6 星、基本解夢後升級再加 3 星。\n3. 【付費會員】：月費當月、年費當年、終身其後可免費解夢；並可使用無限夢境存檔、CONSTELLATION™️ 互動星圖、30 日全息總結報告，以及付費會員專區天體星盤。',
     },
     {
       q: '升級付費會員後，如何進入「付費會員專區」體驗天體星盤？',
@@ -87,7 +87,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
           星星幣中心 · 方案定價與權益全覽
         </h1>
         <p className="text-xs sm:text-sm text-slate-800 mt-2.5 max-w-2xl mx-auto leading-relaxed">
-          免費用戶可透過睇身心靈隨機短片免費賺取「星星幣」解鎖深度解析；亦可隨時開通付費會員，享受全站免廣告、免扣星與天體星盤尊貴特權！
+          一般會員用電郵登記後先獲 3 顆星星幣做第一次基本解夢，之後要睇廣告賺星星幣。月費、年費或終身付費會員喺有效期內可以免費解夢。
         </p>
 
         {/* Current user status indicator */}
@@ -151,8 +151,8 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
             </div>
             <p className="text-xs text-[#aab3d2] mt-1">
               {isPaid
-                ? '💎 尊貴 VIP 會員：享有「免扣星」無限次深度解夢，星星幣永保留存！'
-                : '⭐ 一般會員：可自由扣星解鎖深度心理學剖析，解鎖紀錄永久保存。'}
+                ? '💎 付費會員：月費當月、年費當年、終身其後可免費解夢。'
+                : '⭐ 一般會員：登記先獲 3 顆星星幣做第一次基本解夢，之後要睇廣告賺星星幣。'}
             </p>
           </div>
         </div>
@@ -312,7 +312,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 <ul className="space-y-2 text-slate-800">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
-                    <span><b>初步解夢分析（3 顆星 ⭐）</b>：一般會員執行時扣除 3 顆星星幣，獲取核心象徵解讀與關鍵指引。</span>
+                    <span><b>基本解夢（3 顆星 ⭐）</b>：一般會員執行時扣除 3 顆星星幣，只用資料庫資料，用簡單文字對照夢境。</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
@@ -469,7 +469,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 <ul className="space-y-2 text-slate-800">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
-                    <span><b>全站免睇廣告 · 免扣星星幣</b>：所有夢境初步與深度解讀無限次暢玩。</span>
+                    <span><b>有效期內免費解夢</b>：月費當月、年費當年、終身其後，基本解夢同深度解夢都唔使扣星星幣。</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
@@ -519,7 +519,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
               ) : (
                 <button
                   type="button"
-                  onClick={onUpgradeToPaid || onGoToPricing}
+                  onClick={() => (onUpgradeToPaid ? onUpgradeToPaid(billingCycle) : onGoToPricing())}
                   className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-black font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-amber-400/20 hover:brightness-110 transition-all hover:scale-[1.01]"
                   id="pricing-upgrade-btn"
                 >
@@ -587,10 +587,10 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
                 🚀
               </div>
               <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-1.5">
-                全站免看廣告 · 免扣星
+                有效期內免費解夢
               </h3>
               <p className="text-xs text-slate-800 leading-relaxed">
-                無論是初步分析還是 Dream Master 深度解夢，均享有全免睇片、免扣星星幣直通四大維度解密。
+                月費當月、年費當年、終身其後，基本解夢同深度解夢都唔使扣星星幣。一般會員仍然要先消耗星星幣。
               </p>
             </div>
             <div className="pt-3 mt-3 border-t border-slate-200 text-[11px] font-bold text-blue-800">
@@ -738,32 +738,32 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
             </thead>
             <tbody className="divide-y divide-white/5 text-slate-800">
               <tr>
-                <td className="py-3 px-3 font-semibold text-slate-900">單次免費探索（簡易解析）</td>
-                <td className="py-3 px-3 text-emerald-800 font-mono">0 星</td>
-                <td className="py-3 px-3 text-slate-700">無需睇片</td>
-                <td className="py-3 px-3 text-[#ff8b9d]">❌ 不存檔（當次瀏覽）</td>
-                <td className="py-3 px-3 text-emerald-800">免費支援</td>
+                <td className="py-3 px-3 font-semibold text-slate-900">一般會員第一次基本解夢</td>
+                <td className="py-3 px-3 text-amber-800 font-mono font-bold">3 星 ⭐</td>
+                <td className="py-3 px-3 text-slate-700">登記先獲 3 星</td>
+                <td className="py-3 px-3 text-emerald-800">✅ 登入後可保存</td>
+                <td className="py-3 px-3 text-emerald-800">有效期內免費</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">初步意象與情緒分析</td>
                 <td className="py-3 px-3 text-amber-800 font-mono font-bold">3 星 ⭐</td>
                 <td className="py-3 px-3">睇 3 段心靈短片</td>
                 <td className="py-3 px-3 text-emerald-800">✅ 永久保存該報告</td>
-                <td className="py-3 px-3 text-emerald-800">免扣星解鎖</td>
+                <td className="py-3 px-3 text-emerald-800">有效期內免費</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">直接執行 Dream Master 深度解夢</td>
                 <td className="py-3 px-3 text-amber-800 font-mono font-bold">6 星 ⭐</td>
                 <td className="py-3 px-3">睇 6 段心靈短片</td>
                 <td className="py-3 px-3 text-emerald-800">✅ 永久保存四大維度報告</td>
-                <td className="py-3 px-3 text-emerald-800">免扣星解鎖</td>
+                <td className="py-3 px-3 text-emerald-800">有效期內免費</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">初步分析後 ➔ 升級深度解夢</td>
                 <td className="py-3 px-3 text-amber-800 font-mono font-bold">加 3 星 ⭐</td>
                 <td className="py-3 px-3">補 3 段短片差額</td>
                 <td className="py-3 px-3 text-emerald-800">✅ 完整四層報告永久保存</td>
-                <td className="py-3 px-3 text-emerald-800">免扣星解鎖</td>
+                <td className="py-3 px-3 text-emerald-800">有效期內免費</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-slate-900">CONSTELLATION™️ 夢境星圖</td>

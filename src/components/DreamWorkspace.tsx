@@ -37,7 +37,7 @@ import { DreamJournalManager } from './DreamJournalManager';
 import { NightmareCareModal } from './NightmareCareModal';
 import { AnonymizedShareModal } from './AnonymizedShareModal';
 import { CelestialRotatingAstrolabe } from './CelestialRotatingAstrolabe';
-import { deleteDreamRecord, extractAnalysisText, getDreamAnalysis, saveDreamRecord } from '../services/dreamApi';
+import { deleteDreamRecord, extractAnalysisText, getDeepDreamAnalysis, getDreamAnalysis, getStoredLoginToken, saveDreamRecord } from '../services/dreamApi';
 import {
   Sparkles,
   Brain,
@@ -92,6 +92,7 @@ interface DreamWorkspaceProps {
   onDreamAdded?: (entry: DreamEntry) => void;
   onUpdateUserStars?: (newStars: number) => void;
   onOpenEarnStars?: () => void;
+  onOpenLogin?: () => void;
   onGoToPricing?: () => void;
   onGoToStore?: (productId?: string) => void;
   onTabChange?: (tab: 'workspace' | 'dna' | 'constellation' | 'mystery' | 'history') => void;
@@ -108,6 +109,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
   onDreamAdded,
   onUpdateUserStars,
   onOpenEarnStars,
+  onOpenLogin,
   onGoToPricing,
   onGoToStore,
   onTabChange,
@@ -199,6 +201,10 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
 
   // AI 解夢報告生成結果
   const [masterAnalysis, setMasterAnalysis] = useState<DreamMasterAnalysisResult | null>(null);
+  const [readingId, setReadingId] = useState<string>('');
+  const [basicReportText, setBasicReportText] = useState<string>('');
+  const [deepReportText, setDeepReportText] = useState<string>('');
+  const [isDeepSubmitting, setIsDeepSubmitting] = useState(false);
   const [structuredSections, setStructuredSections] = useState<{
     subconsciousMessage: string;
     emotionalAdvice: string;
@@ -266,62 +272,49 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
 
     setCantoneseError(null);
     setIsSubmitting(true);
+    setDeepReportText('');
 
     try {
-      let data: DreamMasterAnalysisResult | null = null;
-
-      try {
-        const flaskResult = await getDreamAnalysis({ dreamContent: dream.trim() });
-        const flaskText = extractAnalysisText(flaskResult);
-        if (flaskText) {
-          data = {
-            analysis_text: flaskText,
-            cleaned_dream: dream.trim(),
-          } as DreamMasterAnalysisResult;
-          if (localStorage.getItem('token')) {
-            try {
-              await saveDreamRecord({
-                dreamContent: dream.trim(),
-                analysis: flaskText,
-                tags: [...customSymbolTags, ...customMoodTags],
-              });
-            } catch (saveErr) {
-              console.warn('Flask dream record save skipped', saveErr);
-            }
-          }
-        }
-      } catch (flaskErr) {
-        console.warn('Flask analyze unavailable, falling back to site analyzer', flaskErr);
+      if (!getStoredLoginToken()) {
+        setCantoneseError('請先用電郵登入。一般會員要先觀看廣告賺取星星幣，成功扣除星星幣之後先會做基本解夢。');
+        onOpenLogin?.();
+        return;
       }
 
-      if (!data) {
-        const response = await fetch('/api/dream/master-analyze', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user_dream: dream.trim(),
-            include_astrolabe: includeAstrolabe,
-            category: selectedCategory,
-            user_context: {
-              tags: [...customSymbolTags, ...customMoodTags],
-              moodTags: customMoodTags,
-              symbolTags: customSymbolTags,
-              category: selectedCategory,
-            },
-          }),
-        });
-
-        if (!response.ok) {
-          throw new Error('504');
-        }
-
-        data = await response.json();
+      const data = await getDreamAnalysis({
+        dreamContent: dream.trim(),
+        user_context: {
+          tags: [...customSymbolTags, ...customMoodTags],
+          moodTags: customMoodTags,
+          symbolTags: customSymbolTags,
+          category: selectedCategory,
+        },
+      }) as DreamMasterAnalysisResult;
+      const basicText = extractAnalysisText(data) || data.analysis_text || '';
+      if (!basicText) {
+        throw new Error('基本解夢未有返回內容');
       }
+      if (typeof data.remaining_stars === 'number') {
+        onUpdateUserStars?.(data.remaining_stars);
+      }
+      setReadingId(data.reading_id || '');
+      setBasicReportText(basicText);
+      setMasterAnalysis({ ...data, analysis_text: basicText, source: 'database' });
 
-      setMasterAnalysis(data);
+      if (localStorage.getItem('token')) {
+        try {
+          await saveDreamRecord({
+            dreamContent: dream.trim(),
+            analysis: basicText,
+            tags: [...customSymbolTags, ...customMoodTags],
+          });
+        } catch (saveErr) {
+          console.warn('Flask dream record save skipped', saveErr);
+        }
+      }
 
       // 固定結構解析：【潛意識訊息】、【情緒反思建議】、（可選星圖）
-      const rawText = data.analysis_text || '';
+      const rawText = basicText;
       let subconscious = '這場夢境反映出你內心深處正經歷一段情感重整期。夢中的象徵符號是潛意識向意識發出的溫和信號，提示你關注平日被理性壓抑的真實渴望。';
       let emotionalAdvice = '建議在日常生活中給自己保留每天15分鐘無目的放空時間；覺察當焦慮湧現時身體的緊繃部位，溫和接納它，不急於批判自己。';
       let astrolabeText: string | undefined = undefined;
@@ -402,9 +395,71 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
       }, 100);
     } catch (err: any) {
       console.error(err);
-      setCantoneseError('拆解夢境時遇到網絡或逾時問題，唔使擔心，你嘅夢境內容仲喺度。請稍後再試。');
+      const message = err?.message || '';
+      if (err?.status === 401 || /登入/.test(message)) {
+        setCantoneseError(message || '請先登入。一般會員要先觀看廣告賺取星星幣。');
+        onOpenLogin?.();
+      } else if (err?.status === 402 || /星星幣不足/.test(message)) {
+        setCantoneseError(message || '星星幣不足。一般會員請先觀看廣告賺取星星幣。');
+        onOpenEarnStars?.();
+      } else {
+        setCantoneseError(message || '拆解夢境時遇到網絡或逾時問題，唔使擔心，你嘅夢境內容仲喺度。請稍後再試。');
+      }
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleDeepDream = async () => {
+    if (!basicReportText) return;
+    setCantoneseError(null);
+    setIsDeepSubmitting(true);
+    try {
+      if (!getStoredLoginToken()) {
+        setCantoneseError('請先用電郵登入。一般會員要先觀看廣告賺取星星幣，成功扣除星星幣之後先會做深度解夢。');
+        onOpenLogin?.();
+        return;
+      }
+      const data = await getDeepDreamAnalysis({
+        dreamContent: dream.trim(),
+        reading_id: readingId,
+        preliminary_interpretation: basicReportText,
+        user_context: {
+          tags: [...customSymbolTags, ...customMoodTags],
+          category: selectedCategory,
+        },
+      });
+      const deepText = extractAnalysisText(data) || data.analysis_text || '';
+      if (!deepText) throw new Error('深度解夢未有返回內容');
+      if (typeof data.remaining_stars === 'number') {
+        onUpdateUserStars?.(data.remaining_stars);
+      }
+      setDeepReportText(deepText);
+      setMasterAnalysis((prev) => prev ? { ...prev, analysis_text: deepText, source: data.source } : prev);
+      if (localStorage.getItem('token')) {
+        try {
+          await saveDreamRecord({
+            dreamContent: dream.trim(),
+            analysis: deepText,
+            tags: [...customSymbolTags, ...customMoodTags],
+          });
+        } catch (saveErr) {
+          console.warn('Flask dream record save skipped', saveErr);
+        }
+      }
+    } catch (err: any) {
+      const message = err?.message || '';
+      if (err?.status === 401 || /登入/.test(message)) {
+        setCantoneseError(message || '請先登入。');
+        onOpenLogin?.();
+      } else if (err?.status === 402 || /星星幣不足/.test(message)) {
+        setCantoneseError(message || '星星幣不足。一般會員請先觀看廣告賺取星星幣。');
+        onOpenEarnStars?.();
+      } else {
+        setCantoneseError(message || '深度解夢暫時未能完成，請稍後再試。');
+      }
+    } finally {
+      setIsDeepSubmitting(false);
     }
   };
 
@@ -1100,17 +1155,17 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                     : 'bg-blue-700 hover:bg-blue-800 text-white active:scale-98'
                 }`}
                 id="workspace-analyze-btn"
-                title={charCount < 30 ? '最少需輸入 30 字方可提交' : '提交給 AI 進行拆解'}
+                title={charCount < 30 ? '最少需輸入 30 字方可提交' : '基本解夢：只用資料庫資料'}
               >
                 {isSubmitting ? (
                   <>
                     <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>AI正在拆解你嘅夢境，請稍候</span>
+                    <span>正在用資料庫對照你嘅夢境，請稍候</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>提交拆解夢境 (DreamWisdom AI)</span>
+                    <span>提交基本解夢（資料庫 · 一般會員 3 星）</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </>
                 )}
@@ -1134,7 +1189,7 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-base sm:text-lg">
-                      DreamWisdom 榮格心理自我反思報告
+                      DreamWisdom 基本解夢
                     </h3>
                     <div className="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
                       <span>類型標籤：<strong className="text-blue-700">{selectedCategory}</strong></span>
@@ -1180,27 +1235,44 @@ export const DreamWorkspace: React.FC<DreamWorkspaceProps> = ({
                 <p className="leading-relaxed font-sans italic">「{dream}」</p>
               </div>
 
-              {/* 固定結構章節 1：【潛意識訊息】 */}
               <div className="space-y-2 p-4 rounded-2xl bg-sky-50/40 border border-sky-100">
                 <h4 className="font-bold text-sky-900 text-sm flex items-center gap-2">
                   <Brain className="w-4 h-4 text-sky-600" />
-                  <span>【潛意識訊息】</span>
+                  <span>【基本解夢 · 資料庫對照】</span>
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                  {structuredSections.subconsciousMessage}
+                  {basicReportText || structuredSections.subconsciousMessage}
                 </p>
               </div>
 
-              {/* 固定結構章節 2：【情緒反思建議】 */}
-              <div className="space-y-2 p-4 rounded-2xl bg-emerald-50/40 border border-emerald-100">
-                <h4 className="font-bold text-emerald-900 text-sm flex items-center gap-2">
-                  <Heart className="w-4 h-4 text-emerald-600" />
-                  <span>【情緒反思建議】</span>
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                  {structuredSections.emotionalAdvice}
-                </p>
-              </div>
+              {deepReportText && (
+                <div className="space-y-2 p-4 rounded-2xl bg-emerald-50/40 border border-emerald-100">
+                  <h4 className="font-bold text-emerald-900 text-sm flex items-center gap-2">
+                    <Heart className="w-4 h-4 text-emerald-600" />
+                    <span>【深度解夢同分析】</span>
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                    {deepReportText}
+                  </p>
+                </div>
+              )}
+
+              {!deepReportText && (
+                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+                  <p className="text-xs text-amber-950 leading-relaxed">
+                    基本解夢只用資料庫資料。一般會員要再扣除 3 顆星星幣，先會用模型做深度解夢同分析。月費、年費或終身付費會員喺有效期內可以免費深度解夢。
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleDeepDream}
+                    disabled={isDeepSubmitting}
+                    className="py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-60"
+                    id="workspace-deep-analyze-btn"
+                  >
+                    {isDeepSubmitting ? '深度解夢進行中…' : '深度解夢同分析（一般會員加 3 星）'}
+                  </button>
+                </div>
+              )}
 
               {/* 可選章節：只有勾選星圖才顯示星圖章節 */}
               {structuredSections.astrolabeSection && (

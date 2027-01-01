@@ -64,10 +64,10 @@ export function DreamActionButtons({
   onDeepAnalyze,
   onWatchAd
 }) {
-  const { stars = 0, adWatchCount = 0 } = userInfo || {};
+  const { stars = 0, adWatchCount = 0, membership_active: membershipActive = false } = userInfo || {};
   const hasFinishedBasicAndQuiz = dreamStep === "quizDone";
-  const enoughBasic = stars >= 3;
-  const enoughDeep = stars >= 3;
+  const enoughBasic = membershipActive || stars >= 3;
+  const enoughDeep = membershipActive || stars >= 3;
   const canDeepAnalyze = hasFinishedBasicAndQuiz && enoughDeep;
 
   return (
@@ -107,7 +107,7 @@ export function DreamActionButtons({
                 cursor:"pointer"
               }}
             >
-              記錄夢境開始分析 →
+              基本解夢（資料庫 · 3 星） →
             </button>
           )}
 
@@ -127,7 +127,7 @@ export function DreamActionButtons({
                     cursor:"pointer"
                   }}
                 >
-                  ✨ 提交拆解夢境 (DreamWisdom AI) →
+                  ✨ 深度解夢同分析（加 3 星） →
                 </button>
               ) : (
                 <div>

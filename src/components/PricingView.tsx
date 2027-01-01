@@ -13,7 +13,7 @@ import { CelestialRotatingAstrolabe, Archetype } from './CelestialRotatingAstrol
 interface PricingViewProps {
   currentUser?: User | null;
   onOpenEarnStars: () => void;
-  onUpgradeToPaid: () => void;
+  onUpgradeToPaid: (plan?: 'monthly' | 'yearly' | 'lifetime') => void;
   onGoToApp: (tab?: 'workspace' | 'dna' | 'constellation' | 'mystery', prefill?: string) => void;
   onOpenLogin?: () => void;
   onGoToStars?: () => void;
@@ -44,7 +44,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
           付費會員專區 · 潛意識天體星盤
         </h1>
         <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-2xl mx-auto leading-relaxed">
-          付費會員專屬天體軌道共振空間。輕按撥動星盤，感應榮格 12 原型意象頻率，並享全站免看廣告、免扣星無限次深度解夢特權。
+          付費會員專屬天體軌道共振空間。輕按撥動星盤，感應榮格 12 原型意象頻率。月費當月、年費當年、終身其後可免費解夢。
         </p>
 
         {/* VIP 會員資格橫幅 */}
@@ -66,7 +66,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
           {!isPaid && (
             <button
               type="button"
-              onClick={onUpgradeToPaid}
+              onClick={() => onUpgradeToPaid('monthly')}
               className="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs shadow-xs flex items-center gap-1 cursor-pointer transition-all active:scale-95"
             >
               <Crown className="w-3.5 h-3.5" />
@@ -99,7 +99,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
             ) : (
               <button
                 type="button"
-                onClick={onUpgradeToPaid}
+                onClick={() => onUpgradeToPaid('monthly')}
                 className="btn-primary-cta px-5 py-2.5 text-xs shadow-md shadow-amber-500/20"
               >
                 <Crown className="w-4 h-4 text-amber-300" />
@@ -190,7 +190,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
           {!isPaid && (
             <button
               type="button"
-              onClick={onUpgradeToPaid}
+              onClick={() => onUpgradeToPaid('monthly')}
               className="btn-primary-cta px-6 py-2.5 text-xs flex-1 sm:flex-initial shadow-md"
             >
               <Crown className="w-3.5 h-3.5" />
