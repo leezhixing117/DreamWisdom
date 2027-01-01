@@ -576,12 +576,10 @@ export async function submitLogout() {
 export const submitDreamQuiz = getDeepDreamAnalysis;
 export const deepDreamAnalyze = getDeepDreamAnalysis;
 export async function watchAdGetStars() {
-  try {
-    const res = await axios.post('/api/dream/earn-star', {}, { headers: analysisAuthHeaders() });
-    return res.data;
-  } catch (err) {
-    throw apiError(err, '觀看廣告獎星失敗');
-  }
+  throw {
+    status: 410,
+    message: '廣告完成情況未能在伺服器核實，因此不會自行增加星星幣。',
+  };
 }
 
 export async function getMembershipStatus() {

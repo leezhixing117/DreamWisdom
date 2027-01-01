@@ -27,7 +27,7 @@ import { trackLoginEvent } from './utils/auditLogger';
 import DreamDeepAnalyze from './DreamDeepAnalyze';
 // ✅ 新增 import 我哋新建嘅解夢主頁 DreamPage
 import DreamPage from './components/DreamPage';
-import { activateMembershipPlan, dreamRecordToEntry, getDreamHistory, getMe, getStoredLoginToken, normalizeUser, watchAdGetStars } from './services/dreamApi';
+import { dreamRecordToEntry, getDreamHistory, getMe, getStoredLoginToken, normalizeUser } from './services/dreamApi';
 
 export default function App() {
   // Load or initialize state from localStorage
@@ -526,18 +526,9 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
   };
 
   const handleEarnStar = async () => {
-    if (!currentUser) return;
-    try {
-      const earned = await watchAdGetStars();
-      const nextStars = typeof earned?.remaining_stars === 'number'
-        ? earned.remaining_stars
-        : (currentUser.stars ?? 0) + 1;
-      const updatedUser: User = { ...currentUser, stars: nextStars };
-      setCurrentUser(updatedUser);
-      setUsers((prev) => prev.map((u) => (u.id === currentUser.id ? updatedUser : u)));
-    } catch (err) {
-      console.warn('Star credit was not saved on the server', err);
-    }
+    // Ad completion is only a browser countdown. The server cannot prove it,
+    // so this click must not credit stars.
+    console.warn('Ad completion cannot be proven server-side; stars were not credited.');
   };
 
   const handleUpdateUserStars = (newStars: number) => {
@@ -571,29 +562,13 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
   };
 
-  // Upgrade to paid membership. Ordinary email members stay on the star path
-  // until a monthly, yearly, or lifetime plan is activated on the server.
-  const handleUpgradeToPaid = async (plan: 'monthly' | 'yearly' | 'lifetime' = 'monthly') => {
+  // A member click is not a completed payment. Paid plans are not self-activated.
+  const handleUpgradeToPaid = async (_plan: 'monthly' | 'yearly' | 'lifetime' = 'monthly') => {
     if (!currentUser) {
       setIsLoginOpen(true);
       return;
     }
-    try {
-      const activated = await activateMembershipPlan(plan);
-      const membership = activated?.membership || {};
-      const updatedUser: User = {
-        ...currentUser,
-        role: 'paid',
-        storage_quota: 99999,
-        membership_plan: membership.plan || plan,
-        membership_expires_at: membership.expires_at || null,
-        membership_active: Boolean(membership.active),
-      };
-      setCurrentUser(updatedUser);
-      setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
-    } catch (err) {
-      console.warn('Paid membership activation failed', err);
-    }
+    window.alert('目前沒有付款完成確認，會員不能自行開通付費方案。請完成付款或聯絡管理員。');
   };
 
   // Clear all dream records (Privacy right)

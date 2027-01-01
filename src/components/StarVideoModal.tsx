@@ -350,7 +350,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
               {hasClaimed ? (
                 <>
                   <CheckCircle className="w-4 h-4 text-[#78e1b5]" />
-                  <span>已成功入帳！星星 +{currentAd?.rewardStars || 1} ⭐（現有 {currentStars + (currentAd?.rewardStars || 1)} 顆）</span>
+                  <span>廣告倒數已完成。伺服器未能核實觀看，星星幣沒有增加。</span>
                 </>
               ) : (
                 <>
@@ -361,7 +361,7 @@ export const StarVideoModal: React.FC<StarVideoModalProps> = ({
             </button>
           ) : (
             <div className="flex items-center justify-between text-xs text-[#8d97b5] px-1">
-              <span>倒數完成後立即派發星星幣。一般會員基本解夢需 3 星，深度解夢直接執行需 6 星，基本解夢後升級再加 3 星。</span>
+              <span>廣告倒數只在瀏覽器進行。伺服器未能核實觀看完成，因此不會自行派發星星幣。</span>
               <button
                 type="button"
                 onClick={onClose}

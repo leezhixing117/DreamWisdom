@@ -7,9 +7,10 @@
  * - lifetime: free readings with no expiry
  *
  * Flask and the previous local user records store only `role=paid`.
- * They do not store billing cycle or expiry. This module records plan and
- * expiry on this server when a plan is activated. A bare `role=paid` without
- * a stored plan and expiry is not treated as an active paying membership.
+ * They do not store billing cycle or expiry. When a stored plan exists, that
+ * plan and its expiry decide entitlement. When no plan is stored, an account
+ * already marked `role=paid` keeps free readings, because the plan cannot be
+ * told apart. A member cannot activate a paid plan for themselves.
  */
 
 import { getDbPool } from './db';

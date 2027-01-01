@@ -22,7 +22,6 @@ import {
   DEEP_STAR_COST,
   UPGRADE_STAR_COST,
   createReadingTicket,
-  creditStars,
   deductStars,
   getReadingTicket,
   getRemainingStars,
@@ -132,7 +131,14 @@ export async function applyLedgerToAuthPayload(payload: any): Promise<any> {
     stars,
     source: 'flask',
   });
-  const membership = publicMembershipStatus(await getMembership(id || email, email));
+  const stored = await getMembership(id || email, email);
+  const membership = stored
+    ? publicMembershipStatus(stored)
+    : {
+        ...publicMembershipStatus(null),
+        active: isLegacyPaidRole(user.role),
+        free_readings: isLegacyPaidRole(user.role),
+      };
   const adjustedUser = {
     ...user,
     stars: wallet.remaining,
@@ -146,13 +152,61 @@ export async function applyLedgerToAuthPayload(payload: any): Promise<any> {
   return next;
 }
 
+function normalizeMemberRole(role?: string) {
+  return String(role || '').trim().toLowerCase();
+}
+
+function isAdminRole(role?: string) {
+  const normalized = normalizeMemberRole(role);
+  return normalized === 'admin' || normalized === 'super_admin';
+}
+
+function isLegacyPaidRole(role?: string) {
+  return normalizeMemberRole(role) === 'paid';
+}
+
 async function entitlementFor(user: AnalysisUser) {
   const membership = await getMembership(user.id, user.email);
-  const active = isMembershipActive(membership);
+  if (membership) {
+    const active = isMembershipActive(membership);
+    return {
+      membership,
+      active,
+      status: {
+        ...publicMembershipStatus(membership),
+        recognized_as: active ? 'stored_plan' : 'expired_stored_plan',
+        legacy_paid_role: false,
+      },
+    };
+  }
+
+  // Existing paid accounts have role=paid but no stored plan or expiry.
+  // Keep their free readings until a plan can actually be identified.
+  if (isLegacyPaidRole(user.role)) {
+    return {
+      membership: null,
+      active: true,
+      status: {
+        active: true,
+        plan: null,
+        started_at: null,
+        expires_at: null,
+        expiry_stored: false,
+        free_readings: true,
+        recognized_as: 'legacy_paid_role',
+        legacy_paid_role: true,
+      },
+    };
+  }
+
   return {
-    membership,
-    active,
-    status: publicMembershipStatus(membership),
+    membership: null,
+    active: false,
+    status: {
+      ...publicMembershipStatus(null),
+      recognized_as: 'ordinary_member',
+      legacy_paid_role: false,
+    },
   };
 }
 
@@ -209,25 +263,43 @@ export function registerDreamAnalysisRoutes(app: Express, rateLimiter: any) {
   });
 
   app.post('/api/membership/activate', async (req, res) => {
-    const user = await resolveAnalysisUser(req);
-    if (!user) return unauthorized(res);
+    const actor = await resolveAnalysisUser(req);
+    if (!actor) return unauthorized(res);
+    if (!isAdminRole(actor.role)) {
+      return res.status(403).json({
+        success: false,
+        error: 'payment_or_admin_required',
+        message: '會員不能自行開通付費方案。目前沒有付款完成確認，只有管理員可以為會員記錄月費、年費或終身方案。',
+      });
+    }
     const plan = String(req.body?.plan || '') as MembershipPlan;
     if (!['monthly', 'yearly', 'lifetime'].includes(plan)) {
       return res.status(400).json({ success: false, message: '請選擇月費、年費或終身方案。' });
     }
-    const record = await activateMembership({ userId: user.id, email: user.email, plan });
+    const targetId = String(req.body?.user_id || req.body?.userId || '').trim();
+    const targetEmail = String(req.body?.email || '').trim().toLowerCase();
+    if (!targetId && !targetEmail) {
+      return res.status(400).json({ success: false, message: '管理員開通方案時需要指定會員。' });
+    }
+    const record = await activateMembership({
+      userId: targetId || targetEmail,
+      email: targetEmail,
+      plan,
+    });
     return res.json({
       success: true,
       membership: publicMembershipStatus(record),
-      remaining_stars: await getRemainingStars(user.id),
+      remaining_stars: await getRemainingStars(record.userId),
     });
   });
 
-  app.post('/api/dream/earn-star', async (req, res) => {
-    const user = await resolveAnalysisUser(req);
-    if (!user) return unauthorized(res);
-    const remaining = await creditStars(user.id, 1);
-    return res.json({ success: true, remaining_stars: remaining, credited: 1 });
+  app.post('/api/dream/earn-star', async (_req, res) => {
+    return res.status(410).json({
+      success: false,
+      error: 'ad_completion_unproven',
+      credited: 0,
+      message: '廣告完成情況未能在伺服器核實，因此不會自行增加星星幣。',
+    });
   });
 
   app.post('/api/dream/basic-analyze', rateLimiter, async (req, res) => {

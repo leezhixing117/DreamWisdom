@@ -126,14 +126,7 @@ export default function DreamPage({ initialDream = '' }) {
   const handleWatchAd = async () => {
     setLoading(true);
     try {
-      const earned = await watchAdGetStars();
-      setUserInfo((prev) => ({
-        ...prev,
-        stars: typeof earned?.remaining_stars === 'number' ? earned.remaining_stars : (prev?.stars || 0) + 1,
-        star_coins: typeof earned?.remaining_stars === 'number' ? earned.remaining_stars : (prev?.star_coins || 0) + 1,
-        adWatchCount: (prev?.adWatchCount || 0) + 1,
-      }));
-      fetchProfile();
+      await watchAdGetStars();
     } catch (err) {
       alert(err.message || '觀看廣告獎星失敗');
     } finally {
