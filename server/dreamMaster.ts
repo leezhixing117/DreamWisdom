@@ -1031,7 +1031,8 @@ export function assembleDreamMasterPrompt(
   retrievedData: string,
   userDream: string,
   userContext?: UserContext,
-  followUp?: FollowUpContext
+  followUp?: FollowUpContext,
+  preliminaryInterpretation?: string
 ): { systemInstruction: string; contents: string } {
   const contextStrings: string[] = [];
   if (userContext?.gender) contextStrings.push(`性別：${userContext.gender}`);
@@ -1086,6 +1087,12 @@ ${followUp.follow_up_question}
 5. 全文以典雅精煉之繁體中文撰寫。
 `;
 
+  const preliminaryBlock = preliminaryInterpretation?.trim()
+    ? `【初步資料庫解夢（必須結合，不可忽略）】：
+${preliminaryInterpretation.trim()}
+`
+    : '';
+
   const contents = `
 【SQL 意象與書籍檢索結果（最小化注入）】：
 ${retrievedData}
@@ -1096,7 +1103,8 @@ ${contextFormatted}
 【夢境記錄】：
 ${userDream}
 
-請開始進行 400-800 字 AI 專業心理分析（文末附免責備註）：
+${preliminaryBlock}
+請結合以上初步資料庫解夢與夢境記錄，開始進行 400-800 字 AI 專業心理分析（文末附免責備註）：
 `;
 
   return { systemInstruction, contents };

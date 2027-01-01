@@ -3,7 +3,6 @@ import { DreamActionButtons, QuestionForm } from '../DreamUIComponents.jsx';
 import {
   getDreamAnalysis,
   saveDreamRecord,
-  submitDreamQuiz,
   deepDreamAnalyze,
   watchAdGetStars,
   getMe,
@@ -14,8 +13,9 @@ export default function DreamPage({ initialDream = '' }) {
   const [dreamContent, setDreamContent] = useState(initialDream || '');
   const [quizAnswers, setQuizAnswers] = useState({ q1: '', q2: '', q3: '' });
   const [dreamStep, setDreamStep] = useState('input');
-  const [userInfo, setUserInfo] = useState({ stars: 6, adWatchCount: 3, star_coins: 6 });
+  const [userInfo, setUserInfo] = useState({ stars: 0, adWatchCount: 0, star_coins: 0, membership_active: false });
   const [currentDreamId, setCurrentDreamId] = useState(null);
+  const [readingId, setReadingId] = useState('');
   const [basicReport, setBasicReport] = useState('');
   const [deepReport, setDeepReport] = useState('');
   const [loading, setLoading] = useState(false);
@@ -31,10 +31,11 @@ export default function DreamPage({ initialDream = '' }) {
       const res = await getMe();
       const user = res.user || res;
       setUserInfo({
-        stars: user.star_coins ?? user.stars ?? 6,
-        star_coins: user.star_coins ?? user.stars ?? 6,
-        adWatchCount: 3,
+        stars: user.star_coins ?? user.stars ?? 0,
+        star_coins: user.star_coins ?? user.stars ?? 0,
+        adWatchCount: 0,
         email: user.email,
+        membership_active: Boolean(user.membership_active),
       });
     } catch (err) {
       console.error('載入用戶資料失敗', err);
@@ -64,6 +65,7 @@ export default function DreamPage({ initialDream = '' }) {
 
   const handleBasicAnalyze = async () => {
     if (!dreamContent.trim()) return alert('請輸入你的夢境內容');
+    if (!localStorage.getItem('token')) return alert('請先用電郵登入。一般會員要先觀看廣告賺取星星幣。');
     setLoading(true);
     setSaveHint('');
     try {
@@ -71,6 +73,10 @@ export default function DreamPage({ initialDream = '' }) {
       const report = extractAnalysisText(res) || res.report || '';
       if (!report) throw { message: '解夢服務未有返回報告內容' };
       setBasicReport(report);
+      setReadingId(res.reading_id || '');
+      if (typeof res.remaining_stars === 'number') {
+        setUserInfo((prev) => ({ ...prev, stars: res.remaining_stars, star_coins: res.remaining_stars }));
+      }
       await persistRecord(report);
       setDreamStep('basicDone');
       fetchProfile();
@@ -89,19 +95,7 @@ export default function DreamPage({ initialDream = '' }) {
     if (!quizAnswers.q1 || !quizAnswers.q2 || !quizAnswers.q3) {
       return alert('請填妥全部3條問題');
     }
-    setLoading(true);
-    try {
-      await submitDreamQuiz({
-        dreamContent: `${dreamContent}\n\n補充回答：\n1. ${quizAnswers.q1}\n2. ${quizAnswers.q2}\n3. ${quizAnswers.q3}`,
-        dreamId: currentDreamId,
-        answers: quizAnswers,
-      });
-      setDreamStep('quizDone');
-    } catch (err) {
-      alert(err.message || '提交問卷失敗');
-    } finally {
-      setLoading(false);
-    }
+    setDreamStep('quizDone');
   };
 
   const handleDeepAnalyze = async () => {
@@ -109,11 +103,16 @@ export default function DreamPage({ initialDream = '' }) {
     try {
       const res = await deepDreamAnalyze({
         dreamId: currentDreamId,
+        reading_id: readingId,
+        preliminary_interpretation: basicReport,
         dreamContent: `${dreamContent}\n\n請根據以下補充回答作深入解讀：\n1. ${quizAnswers.q1}\n2. ${quizAnswers.q2}\n3. ${quizAnswers.q3}`,
         quizAnswers,
       });
       const report = extractAnalysisText(res) || res.deepReport || res.report || '';
       if (!report) throw { message: '深度解夢未有返回報告內容' };
+      if (typeof res.remaining_stars === 'number') {
+        setUserInfo((prev) => ({ ...prev, stars: res.remaining_stars, star_coins: res.remaining_stars }));
+      }
       setDeepReport(report);
       await persistRecord(report);
       fetchProfile();
@@ -127,11 +126,12 @@ export default function DreamPage({ initialDream = '' }) {
   const handleWatchAd = async () => {
     setLoading(true);
     try {
-      await watchAdGetStars();
+      const earned = await watchAdGetStars();
       setUserInfo((prev) => ({
         ...prev,
-        stars: Math.max(prev?.stars || 0, 3),
-        adWatchCount: 3,
+        stars: typeof earned?.remaining_stars === 'number' ? earned.remaining_stars : (prev?.stars || 0) + 1,
+        star_coins: typeof earned?.remaining_stars === 'number' ? earned.remaining_stars : (prev?.star_coins || 0) + 1,
+        adWatchCount: (prev?.adWatchCount || 0) + 1,
       }));
       fetchProfile();
     } catch (err) {
@@ -159,7 +159,7 @@ export default function DreamPage({ initialDream = '' }) {
 
       {dreamStep === 'basicDone' && (
         <div style={{ marginTop: '20px' }}>
-          <h4>初步解夢報告</h4>
+          <h4>基本解夢（資料庫對照）</h4>
           <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '8px', whiteSpace: 'pre-wrap' }}>
             {basicReport}
           </div>
@@ -177,7 +177,7 @@ export default function DreamPage({ initialDream = '' }) {
 
       {dreamStep === 'quizDone' && basicReport && (
         <div style={{ marginTop: '20px' }}>
-          <h4>初步解夢報告</h4>
+          <h4>基本解夢（資料庫對照）</h4>
           <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '8px', whiteSpace: 'pre-wrap' }}>
             {basicReport}
           </div>
@@ -193,13 +193,19 @@ export default function DreamPage({ initialDream = '' }) {
         </div>
       )}
 
-      <DreamActionButtons
-        userInfo={userInfo}
-        dreamStep={dreamStep}
-        onBasicAnalyze={handleBasicAnalyze}
-        onDeepAnalyze={handleDeepAnalyze}
-        onWatchAd={handleWatchAd}
-      />
+      {!localStorage.getItem('token') ? (
+        <p style={{ textAlign: 'center', marginTop: '16px', color: '#475569' }}>
+          請先用電郵登入。一般會員登記後會先得到 3 顆星星幣，用作第一次基本解夢。
+        </p>
+      ) : (
+        <DreamActionButtons
+          userInfo={userInfo}
+          dreamStep={dreamStep}
+          onBasicAnalyze={handleBasicAnalyze}
+          onDeepAnalyze={handleDeepAnalyze}
+          onWatchAd={handleWatchAd}
+        />
+      )}
 
       {loading && <p style={{ textAlign: 'center', marginTop: '12px' }}>處理中...</p>}
     </div>

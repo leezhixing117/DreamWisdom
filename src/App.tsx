@@ -27,7 +27,7 @@ import { trackLoginEvent } from './utils/auditLogger';
 import DreamDeepAnalyze from './DreamDeepAnalyze';
 // ✅ 新增 import 我哋新建嘅解夢主頁 DreamPage
 import DreamPage from './components/DreamPage';
-import { dreamRecordToEntry, getDreamHistory, getMe, getStoredLoginToken, normalizeUser } from './services/dreamApi';
+import { activateMembershipPlan, dreamRecordToEntry, getDreamHistory, getMe, getStoredLoginToken, normalizeUser, watchAdGetStars } from './services/dreamApi';
 
 export default function App() {
   // Load or initialize state from localStorage
@@ -525,13 +525,19 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     setBooks(newBooks);
   };
 
-  const handleEarnStar = () => {
+  const handleEarnStar = async () => {
     if (!currentUser) return;
-    const currentStars = currentUser.stars ?? 0;
-    const nextStars = currentStars + 1;
-    const updatedUser: User = { ...currentUser, stars: nextStars };
-    setCurrentUser(updatedUser);
-    setUsers((prev) => prev.map((u) => (u.id === currentUser.id ? updatedUser : u)));
+    try {
+      const earned = await watchAdGetStars();
+      const nextStars = typeof earned?.remaining_stars === 'number'
+        ? earned.remaining_stars
+        : (currentUser.stars ?? 0) + 1;
+      const updatedUser: User = { ...currentUser, stars: nextStars };
+      setCurrentUser(updatedUser);
+      setUsers((prev) => prev.map((u) => (u.id === currentUser.id ? updatedUser : u)));
+    } catch (err) {
+      console.warn('Star credit was not saved on the server', err);
+    }
   };
 
   const handleUpdateUserStars = (newStars: number) => {
@@ -565,19 +571,29 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
   };
 
-  // Upgrade to paid membership
-  const handleUpgradeToPaid = () => {
+  // Upgrade to paid membership. Ordinary email members stay on the star path
+  // until a monthly, yearly, or lifetime plan is activated on the server.
+  const handleUpgradeToPaid = async (plan: 'monthly' | 'yearly' | 'lifetime' = 'monthly') => {
     if (!currentUser) {
       setIsLoginOpen(true);
       return;
     }
-    const updatedUser: User = {
-      ...currentUser,
-      role: 'paid',
-      storage_quota: 99999,
-    };
-    setCurrentUser(updatedUser);
-    setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
+    try {
+      const activated = await activateMembershipPlan(plan);
+      const membership = activated?.membership || {};
+      const updatedUser: User = {
+        ...currentUser,
+        role: 'paid',
+        storage_quota: 99999,
+        membership_plan: membership.plan || plan,
+        membership_expires_at: membership.expires_at || null,
+        membership_active: Boolean(membership.active),
+      };
+      setCurrentUser(updatedUser);
+      setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
+    } catch (err) {
+      console.warn('Paid membership activation failed', err);
+    }
   };
 
   // Clear all dream records (Privacy right)
@@ -820,6 +836,7 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
                 onDreamAdded={handleDreamAdded}
                 onUpdateUserStars={handleUpdateUserStars}
                 onOpenEarnStars={() => setIsStarVideoOpen(true)}
+                onOpenLogin={() => setIsLoginOpen(true)}
                 onGoToPricing={() => handleNavigate('pricing')}
                 onGoToStore={(prodId) => {
                   setTargetProductId(prodId);
