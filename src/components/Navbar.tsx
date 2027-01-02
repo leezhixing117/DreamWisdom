@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, normalizeRole, getRoleDisplayName } from '../types';
+import { User, hasActivePaidAccess, normalizeRole, getRoleDisplayName } from '../types';
 import {
   Sparkles,
   BookOpen,
@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const normRole = currentUser ? normalizeRole(currentUser.role) : null;
-  const isPaid = normRole === 'paid' || normRole === 'admin' || normRole === 'super_admin';
+  const isPaid = hasActivePaidAccess(currentUser);
   const isManagement = normRole === 'admin' || normRole === 'super_admin';
 
   const handleNav = (target: 'workspace' | 'history' | 'dna' | 'mystery' | 'store' | 'faq') => {

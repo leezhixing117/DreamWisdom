@@ -7,6 +7,19 @@ export function normalizeRole(role?: string): 'free' | 'paid' | 'admin' | 'super
   return 'free';
 }
 
+export function hasActivePaidAccess(user?: {
+  role?: string;
+  membership_active?: boolean;
+  membership_plan?: string | null;
+} | null): boolean {
+  if (!user) return false;
+  const role = normalizeRole(user.role);
+  if (role === 'admin' || role === 'super_admin') return true;
+  if (user.membership_active) return true;
+  if (user.membership_plan && user.membership_active === false) return false;
+  return role === 'paid';
+}
+
 export function getRoleDisplayName(role?: string): string {
   const norm = normalizeRole(role);
   switch (norm) {

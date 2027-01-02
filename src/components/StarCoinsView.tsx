@@ -23,7 +23,7 @@ import {
   Lock,
   Compass,
 } from 'lucide-react';
-import { User, normalizeRole } from '../types';
+import { User, hasActivePaidAccess } from '../types';
 
 interface StarCoinsViewProps {
   currentUser: User | null;
@@ -43,8 +43,7 @@ export const StarCoinsView: React.FC<StarCoinsViewProps> = ({
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly' | 'lifetime'>('yearly');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
-  const normRole = currentUser ? normalizeRole(currentUser.role) : 'free';
-  const isPaid = normRole === 'paid' || normRole === 'admin' || normRole === 'super_admin';
+  const isPaid = hasActivePaidAccess(currentUser);
   const stars = currentUser?.stars ?? 0;
   const currentQuota = isPaid ? '無限存檔 (VIP)' : '不可儲存（免費探索）/ 扣星解鎖報告永久存檔';
 

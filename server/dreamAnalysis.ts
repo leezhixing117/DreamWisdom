@@ -145,8 +145,15 @@ export async function applyLedgerToAuthPayload(payload: any): Promise<any> {
         active: isLegacyPaidRole(user.role),
         free_readings: isLegacyPaidRole(user.role),
       };
+  const roleNorm = normalizeMemberRole(user.role);
+  let nextRole = user.role;
+  if (roleNorm !== 'admin' && roleNorm !== 'super_admin') {
+    if (membership.active) nextRole = 'paid';
+    else if (stored && isLegacyPaidRole(user.role)) nextRole = 'free';
+  }
   const adjustedUser = {
     ...user,
+    role: nextRole,
     stars: wallet.remaining,
     star_coins: wallet.remaining,
     membership_plan: membership.plan,
@@ -275,7 +282,7 @@ export function registerDreamAnalysisRoutes(app: Express, rateLimiter: any) {
       return res.status(403).json({
         success: false,
         error: 'payment_or_admin_required',
-        message: '會員不能自行開通付費方案。目前沒有付款完成確認，只有管理員可以為會員記錄月費、年費或終身方案。',
+        message: '會員不能自行開通付費方案。請完成 Stripe 付款，或由管理員記錄月費、年費或終身方案。',
       });
     }
     const plan = String(req.body?.plan || '') as MembershipPlan;
