@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, normalizeRole, getRoleDisplayName } from '../types';
+import { User, hasActivePaidAccess, normalizeRole, getRoleDisplayName } from '../types';
 import { Sparkles, Dna, Compass, Key, Clock, Brain, Settings, ArrowLeft, LogOut, Star, Crown, ShieldCheck } from 'lucide-react';
 
 interface SidebarProps {
@@ -20,6 +20,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenLogin,
 }) => {
   const normRole = currentUser ? normalizeRole(currentUser.role) : null;
+  const isPaid = hasActivePaidAccess(currentUser);
+  const displayRole = isPaid && normRole === 'free' ? 'paid' : normRole;
   const isManagement = normRole === 'admin' || normRole === 'super_admin';
 
   return (
@@ -38,16 +40,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     ? 'bg-blue-100 text-blue-800 border-blue-300 font-semibold'
                     : normRole === 'admin'
                     ? 'bg-sky-100 text-sky-800 border-sky-300'
-                    : normRole === 'paid'
+                    : displayRole === 'paid'
                     ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                     : 'bg-amber-100 text-amber-900 border-amber-300'
                 }`}
               >
-                {getRoleDisplayName(normRole || 'free')}
+                {getRoleDisplayName(displayRole || 'free')}
               </span>
             </div>
 
-            {normRole === 'free' ? (
+            {!isPaid ? (
               <div className="pt-1.5 border-t border-[#BAE6FD]/60 flex items-center justify-between">
                 <span className="text-[11px] text-amber-800 font-mono flex items-center gap-1 font-semibold">
                   <Star className="w-3 h-3 fill-amber-500 text-amber-500" />

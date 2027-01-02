@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { User, BookBrainItem, EngineSettings, DreamEntry, AdVideoItem, TherapistItem, ProductItem, BannedRecord, normalizeRole, getRoleDisplayName } from './types';
+import { User, BookBrainItem, EngineSettings, DreamEntry, AdVideoItem, TherapistItem, ProductItem, BannedRecord, normalizeRole, getRoleDisplayName, hasActivePaidAccess } from './types';
 import { INITIAL_USERS, INITIAL_BOOKS, INITIAL_SETTINGS, INITIAL_AD_VIDEOS } from './data';
 import { INITIAL_THERAPISTS } from './data/therapists';
 import { Navbar } from './components/Navbar';
@@ -27,7 +27,7 @@ import { trackLoginEvent } from './utils/auditLogger';
 import DreamDeepAnalyze from './DreamDeepAnalyze';
 // ✅ 新增 import 我哋新建嘅解夢主頁 DreamPage
 import DreamPage from './components/DreamPage';
-import { dreamRecordToEntry, getDreamHistory, getMe, getStoredLoginToken, normalizeUser } from './services/dreamApi';
+import { confirmMembershipCheckout, createMembershipCheckout, dreamRecordToEntry, getDreamHistory, getMe, getStoredLoginToken, normalizeUser } from './services/dreamApi';
 
 export default function App() {
   // Load or initialize state from localStorage
@@ -563,14 +563,89 @@ const [currentView, setCurrentView] = useState<'home' | 'app' | 'pricing' | 'pri
     setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
   };
 
-  // A member click is not a completed payment. Paid plans are not self-activated.
-  const handleUpgradeToPaid = async (_plan: 'monthly' | 'yearly' | 'lifetime' = 'monthly') => {
+  const refreshCurrentUserFromServer = async () => {
+    const me = await getMe();
+    if (!me?.user) return null;
+    const restored = normalizeUser(me.user) as User;
+    delete restored.password;
+    setCurrentUser(restored);
+    try {
+      localStorage.setItem('dreamwisdom_current_user', JSON.stringify(restored));
+    } catch {}
+    setAuthRevision((value) => value + 1);
+    return restored;
+  };
+
+  // Checkout starts payment. Membership is granted only after the server confirms Stripe.
+  const handleUpgradeToPaid = async (plan: 'monthly' | 'yearly' | 'lifetime' = 'monthly') => {
     if (!currentUser) {
       setIsLoginOpen(true);
       return;
     }
-    window.alert('目前沒有付款完成確認，會員不能自行開通付費方案。請完成付款或聯絡管理員。');
+    if (hasActivePaidAccess(currentUser)) {
+      window.alert('你已經是有效付費會員。');
+      return;
+    }
+    try {
+      const checkout = await createMembershipCheckout(plan);
+      if (!checkout?.checkout_url) {
+        window.alert(checkout?.message || '未能開始 Stripe 付款。');
+        return;
+      }
+      window.location.href = checkout.checkout_url;
+    } catch (err: any) {
+      window.alert(err?.message || '未能開始 Stripe 付款。');
+    }
   };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const checkoutState = params.get('checkout');
+    const sessionId = params.get('session_id');
+    if (!checkoutState) return;
+
+    const cleanUrl = () => {
+      params.delete('checkout');
+      params.delete('session_id');
+      const next = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', next);
+    };
+
+    if (checkoutState === 'cancel') {
+      window.alert('付款已取消，帳戶仍是一般會員。');
+      cleanUrl();
+      return;
+    }
+
+    if (checkoutState !== 'success' || !sessionId) {
+      cleanUrl();
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const result = await confirmMembershipCheckout(sessionId);
+        if (cancelled) return;
+        await refreshCurrentUserFromServer();
+        if (result?.membership?.active) {
+          window.alert('付款已確認，付費會員已開通。');
+        } else {
+          window.alert('付款尚未完成確認，帳戶仍未升級。如已扣款，請稍後重新整理或聯絡管理員。');
+        }
+      } catch (err: any) {
+        if (!cancelled) {
+          window.alert(err?.message || '未能確認付款，帳戶仍未升級。');
+        }
+      } finally {
+        if (!cancelled) cleanUrl();
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Clear all dream records (Privacy right)
   const handleClearAllDreams = () => {

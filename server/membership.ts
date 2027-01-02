@@ -10,7 +10,8 @@
  * They do not store billing cycle or expiry. When a stored plan exists, that
  * plan and its expiry decide entitlement. When no plan is stored, an account
  * already marked `role=paid` keeps free readings, because the plan cannot be
- * told apart. A member cannot activate a paid plan for themselves.
+ * told apart. A member cannot activate a paid plan for themselves. Paid access
+ * is recorded only after Stripe confirms payment, or by an admin.
  */
 
 import { getDbPool } from './db';

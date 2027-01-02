@@ -7,7 +7,7 @@ import {
   ArrowRight,
   Coins,
 } from 'lucide-react';
-import { User, normalizeRole } from '../types';
+import { User, hasActivePaidAccess } from '../types';
 import { CelestialRotatingAstrolabe, Archetype } from './CelestialRotatingAstrolabe';
 
 interface PricingViewProps {
@@ -29,8 +29,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
   const [selectedArchetype, setSelectedArchetype] = React.useState<Archetype | null>(null);
   const [isAddedToDream, setIsAddedToDream] = React.useState<boolean>(false);
 
-  const normRole = currentUser ? normalizeRole(currentUser.role) : 'free';
-  const isPaid = normRole === 'paid' || normRole === 'admin' || normRole === 'super_admin';
+  const isPaid = hasActivePaidAccess(currentUser);
 
   return (
     <div className="shell py-8 sm:py-14 max-w-5xl mx-auto" id="vip-exclusive-page-root">

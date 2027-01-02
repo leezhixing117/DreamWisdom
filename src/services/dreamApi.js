@@ -609,3 +609,25 @@ export async function activateMembershipPlan(plan) {
   const res = await axios.post('/api/membership/activate', { plan }, { headers: analysisAuthHeaders() });
   return res.data;
 }
+
+export async function createMembershipCheckout(plan) {
+  try {
+    const res = await axios.post('/api/membership/checkout', { plan }, { headers: analysisAuthHeaders() });
+    return res.data;
+  } catch (err) {
+    throw apiError(err, '未能開始 Stripe 付款');
+  }
+}
+
+export async function confirmMembershipCheckout(sessionId) {
+  try {
+    const res = await axios.post(
+      '/api/membership/checkout/confirm',
+      { session_id: sessionId },
+      { headers: analysisAuthHeaders() }
+    );
+    return res.data;
+  } catch (err) {
+    throw apiError(err, '未能確認付款');
+  }
+}
